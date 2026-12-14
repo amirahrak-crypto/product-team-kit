@@ -20,6 +20,7 @@ unless the owner's profile is developer.>
 | **Risk** | <low / medium / high, and why> |
 | **Appetite vs actual** | <what it was worth · what it took> |
 | **Proved** | <criteria passed out of total, gates with real numbers> |
+| **Work used** | <level · N agent runs (who, how many times) · fix rounds · estimate was S/M/L. The exact figure: `/usage` in Claude Code> |
 
 <screenshots, embedded: ![what it shows](../screenshots/<pass>/<file>.png)>
 

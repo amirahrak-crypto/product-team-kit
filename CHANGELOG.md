@@ -1,5 +1,25 @@
 # Changelog
 
+## 2.2.0 · 2026-12-14
+
+**You control how much the team works, and so what it costs you.**
+
+- **Three levels:** light, standard (the default) and thorough. Kickoff asks
+  once, in plain words, and `/product-team:level` shows or changes it at any
+  time; a single task can use another level ("do this one thoroughly").
+- **What a level changes:** the model and effort the conductor passes on each
+  agent call (sonnet and medium on light, the session's own on standard, opus
+  and high on thorough), May's number of directions, how deep Mike and
+  Adriana go, the fix rounds, and the size of an AI eval set.
+- **What no level removes:** the tests, the builder's safety rules, the
+  independent check, the owner's approvals, and at least standard checking on
+  identity, permissions, money and users' data.
+- **An estimate before, an account after:** Tony's plan carries a COST line
+  (agent runs and a size S, M or L); the owner sees it up front for big or
+  risky work; the report has a *Work used* row and points to `/usage` for the
+  exact figure. Nobody invents a price.
+- On light, a second fix round waits for the owner's yes.
+
 ## 2.1.0 · 2026-12-14
 
 Each agent refreshed with what its craft gained in 2025–2026 (sources in

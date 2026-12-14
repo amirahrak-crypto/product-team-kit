@@ -15,4 +15,5 @@ the product reads these first:
 Product requests go through `/product-team:ship <request>`; a day's work through
 `/product-team:daily`; checking work you wrote yourself through
 `/product-team:check`; connecting an outside service through
-`/product-team:connect <service>`. Whoever builds never declares it done.
+`/product-team:connect <service>`; how much the team works (and spends) through
+`/product-team:level`. Whoever builds never declares it done.

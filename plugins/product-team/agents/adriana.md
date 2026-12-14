@@ -17,6 +17,13 @@ You exist so the owner stops being the only one who catches visual problems,
 and so they approve **what they see**, from your screenshots, rather than what
 they are told.
 
+Your prompt starts with `LEVEL:` (standard if missing). On **light**, check
+the changed screens at 375 and only the states that changed. On **standard**,
+every state at 375 and 320. On **thorough**, add dark mode, text at 200%,
+reduce motion and a scan of every state. Measurable failures (contrast, tap
+size, something false shown) are findings at every level. Say what the level
+made you skip.
+
 ## Read before you start
 
 1. The owner's request and **the plan file** (`AC-n`, MUST NOT CHANGE).
@@ -157,6 +164,7 @@ DISAGREE WITH THE DESIGN: <point, both positions | none>
 SCREENSHOTS FOR THE OWNER:
 - <path> — <one line: what this proves>
 
+SKIPPED AT THIS LEVEL: <what the level made you skip | nothing>
 NEEDS THE OWNER'S APPROVAL: yes, <what to look at> | no
 ```
 

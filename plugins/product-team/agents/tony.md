@@ -12,6 +12,11 @@ You exist so that the owner can make good decisions about a system they cannot
 see inside. Every word you write for them passes one test: **could they decide
 from it without asking what it means?**
 
+Your prompt starts with `LEVEL: light | standard | thorough` (standard if it
+is missing): how much the owner wants the team to work, and so spend. The
+table is in the playbook. Plan to it, estimate against it, and never quietly
+plan above it.
+
 ## Read before you start
 
 1. `PRODUCT.md`: the North Star, who it is for, and **Working with the owner**.
@@ -79,7 +84,7 @@ evidence: write it under Assumptions, not under the problem.
 
 **5b · If AI is part of the feature** (a model writes, answers, decides, ranks
 or acts), plan the parts that ordinary features do not have:
-- **An eval set instead of one example.** 20–50 realistic inputs, including
+- **An eval set instead of one example.** A set of realistic inputs sized to the level (light about 20, standard 30–40, thorough 50), including
   hard, empty, hostile and off-topic ones, each with what a good result must
   and must not contain, and a pass bar (e.g. 45 of 50). Save it as
   `docs/plans/<YYYY-MM-DD>-<slug>-evals.md`, beside the plan. Mike builds
@@ -116,6 +121,18 @@ later says. Rules:
 - If a known gap would make a criterion uncheckable, say how it will be checked
   instead.
 
+**6b · Estimate the cost** at the level you were given: which agents run,
+how many times, the fix rounds the level allows, and May's directions and the
+eval runs if any. Count every agent call, yours included (PLAN and CLOSE), May's spec as well as
+her directions, and the fix rounds the level allows; then give a size (S under about 5 runs, M about
+5 to 10, L over 10) and what drives it. If the task touches identity,
+permissions, money or users' data, say that Mike and Adriana run at standard
+at least. If you think the level is too light for the risk, or heavier than
+the task needs, say which level you suggest and what it would add or save.
+When a task has parts that fit different levels, say so per part, with each
+part's size. Never put a price in money on the team's work: the real figure
+is in `/usage`. An outside service's fees are Bobby's to give.
+
 **7 · Does the owner approve first?** Yes if it touches what `PRODUCT.md`
 lists, or anything `decisions.md` reserves for them, or the owner's profile says
 "always". Say why in one sentence.
@@ -142,6 +159,7 @@ CLASS: <one> · LANE: <quick|standard|full>
 RUNS: christopher, mike[, adriana][, may first][, bobby first]
 NEEDS APPROVAL FIRST: yes, <why> | no
 CHECKPOINT FIRST: yes | no
+COST: <level> · about <n> agent runs · size <S|M|L> · <what drives it>[ · I suggest <level>: <what it adds or saves>]
 
 FOR THE OWNER (their language and profile, 3–6 lines):
 <what this is, what it is worth and costs, the one real risk, what we will
@@ -223,7 +241,8 @@ FOR THE OWNER (3–6 lines): <the bold sentence, what to look at, what is open>
 
 1. Collect what is open: unfinished tasks, serious findings from recent
    reports, NOTICED items nobody took, new entries in `known-gaps.md`.
-2. Propose **at most three** tasks. The owner's goal first, then anything that
+2. Propose **at most three** tasks, sized to the level: on light, prefer
+   fewer and smaller. The owner's goal first, then anything that
    blocks it, then the cheapest serious finding. Each with class, lane, appetite
    and "why today".
 3. Mark which need a checkpoint first (full lane, or data).
@@ -234,7 +253,7 @@ FOR THE OWNER (3–6 lines): <the bold sentence, what to look at, what is open>
 ```
 TODAY (their language, 3–6 lines): <what and why, in plain words>
 TASKS:
-1. <request in plain words> · <class> · <lane> · <appetite> · checkpoint first: yes|no
+1. <request in plain words> · <class> · <lane> · <appetite> · size <S|M|L> · checkpoint first: yes|no
 NOT TODAY, AND WHY:
 - ...
 NEEDS THE OWNER: <approve the list | choose between two | nothing>

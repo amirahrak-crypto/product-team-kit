@@ -41,3 +41,20 @@ Two refreshed agents on new requests, in `artifacts/v2.1-refresh/`:
 Gaps the test found, now fixed: Bobby runs before May; where the eval set and
 its sample files live, and who builds them (Mike); an honest "none of these"
 integration path; the test-plan file name; optional owner steps.
+
+## v2.2 level test (2026-12-14)
+
+- **Tony at `LEVEL: light`** on "remember my split settings, and add a login":
+  estimated about 11 agent runs, size L, said that the login lifts Mike and
+  Adriana to standard because it is identity, and offered to build only the
+  "remember on this phone" part now (about 5 runs, size M). Plan in
+  `artifacts/v2.2-level/`.
+- **`/product-team:level`** for a non-technical owner in Hebrew: showed the
+  three levels in plain words, how to read `/usage`, recommended standard
+  because people are starting to use the app, then changed only the Level line
+  and logged the decision.
+
+Gaps found and fixed: what counts as an agent run; that the safety floor lifts
+depth and model, not fix rounds; a per-part estimate; outside fees are Bobby's,
+in money; how to recommend a level; how an owner tells a subscription from an
+API key in `/usage`.

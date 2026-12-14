@@ -15,8 +15,8 @@ Today's goal: **$ARGUMENTS**
 
 ## 1 · Plan the day
 
-Call `product-team:tony` with `MODE: DAY`, today's date and the goal above
-verbatim (or "none given"). Show the owner his TODAY block and TASKS, and ask
+Call `product-team:tony` with `MODE: DAY`, `LEVEL: <the Level in PRODUCT.md>`,
+today's date and the goal above verbatim (or "none given"). Show the owner his TODAY block and TASKS, and ask
 them once to approve, cut or reorder, **together with** any up-front questions
 or approvals the tasks will need, so the rest of the day can run without
 interrupting them. **Wait.** Their answer is the day's scope.
@@ -44,4 +44,5 @@ AWAITING YOUR APPROVAL, and the report path.
 2. Run the `product-team:checkpoint` skill with `day-<YYYY-MM-DD>-end`.
 3. Tell the owner, in their language, in at most six lines: what is DONE, what
    is waiting for them (exactly what to look at), what broke or stayed open,
-   and the checkpoint names they can return to.
+   and the checkpoint names they can return to, plus one line on the work
+   used today (level, agent runs, and that `/usage` has the exact figure).

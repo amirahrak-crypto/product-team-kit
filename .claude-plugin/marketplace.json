@@ -8,8 +8,8 @@
     {
       "name": "product-team",
       "source": "./plugins/product-team",
-      "description": "Run product work through a small team of agents with separated roles: plan → (design, integrate) → build → verify ‖ user view → close, in lanes scaled to risk, with gentle step-by-step setup help, daily iterations, checkpoints and rollback.",
-      "version": "2.1.0"
+      "description": "Run product work through a small team of agents with separated roles: plan → (design, integrate) → build → verify ‖ user view → close, in lanes scaled to risk, with gentle step-by-step setup help, a level of work and spend the owner controls, daily iterations, checkpoints and rollback.",
+      "version": "2.2.0"
     }
   ]
 }

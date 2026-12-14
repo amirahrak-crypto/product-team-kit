@@ -126,3 +126,20 @@ check the current official page before relying on them.
 - Stripe agentic commerce and shared payment tokens.
 - GitHub secret scanning push protection; OIDC short-lived credentials.
 - Passkeys (FIDO Alliance).
+
+## Cost control (v2.2)
+
+Checked in December 2026 against the Claude Code docs.
+- Subagent model resolution: a per-call `model` alias on the Agent tool wins,
+  then the agent's `model` field, then `CLAUDE_CODE_SUBAGENT_MODEL`, then the
+  session's model; `CLAUDE_CODE_SUBAGENT_MODEL_FORCE` overrides the agent
+  field. A per-call `effort` parameter exists from v2.1.292.
+  <https://code.claude.com/docs/en/sub-agents>
+- Subagents spend their own tokens against the same limits as the main
+  conversation; `/usage` shows plan bars and, on a subscription, the share of
+  usage that went to subagents and plugins; on an API key, an estimated cost.
+  `--max-budget-usd` caps a headless run. Lower effort and a lighter model for
+  simple subagent work are the documented ways to spend less.
+  <https://code.claude.com/docs/en/costs>
+- → The kit leaves the agents' `model` field empty (so the owner's own model
+  choice holds on standard) and passes model and effort per call by level.

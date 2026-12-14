@@ -98,6 +98,62 @@ is stated in the user's terms, every criterion is observable and testable, the
 empty and error paths each have a criterion, no-gos are written, and every open
 question is either answered or written down as an assumption.
 
+## How much the team works: the level
+
+Every run of an agent uses the owner's plan or money. The owner picks how much
+the team works, once, in plain words, and can change it at any time. It is
+written in `PRODUCT.md` under *Working with the owner* as **Level**. The
+conductor passes it to every agent as a `LEVEL:` line, together with a model
+and an effort for that call.
+
+| | **light** | **standard** (default) | **thorough** |
+| --- | --- | --- | --- |
+| **for** | trying ideas, small fixes, a tight plan or budget | everyday work | launches, money, anything users rely on |
+| **model per agent** | `sonnet` for everyone | the session's own model (no override) | `opus` for everyone |
+| **effort per agent** | `medium` | the session's own effort (no override) | `high` |
+| **May's directions** | 1, with the reason | 2 | 3, and Adriana reviews the mockups first |
+| **Mike** | the gates, the real flow, the attacks the risks call for | everything in his prompt | + a planted-bug check and repeated runs on every task |
+| **Adriana** | changed screens at 375, changed states only | every state at 375 and 320 | + dark mode, settings, and a scan of every state |
+| **fix rounds** | 1, then the owner decides whether to pay for another | 2 | 2 |
+| **AI eval set** | 20 cases, must-always rules run 2 times | 30–40 cases, 3 runs | 50 cases, 5 runs |
+| **roughly** | about half of standard | | about two to three times standard |
+
+**What no level removes.** Christopher's tests and the safety he builds in,
+Mike's independent check, the acceptance criteria, Bobby reading the current
+docs, and the owner's approvals. When a task touches identity, permissions,
+money or users' data, Mike and Adriana run at least at **standard** depth and
+model, whatever the level; Tony says so in one line, with what it adds. The
+floor lifts only their depth and model: the fix rounds still follow the level.
+
+**Counting runs.** Every agent call counts: Tony's PLAN and CLOSE, May's
+directions and her spec, Bobby, Christopher, each check, and the fix rounds the
+level allows.
+
+**The estimate.** Tony's plan carries a `COST:` line: the level, how many agent
+runs the task should take, a size (S under about 5 runs, M about 5 to 10, L
+over 10) and what drives it. Sizes are relative; the real figure is in Claude
+Code's `/usage` (plan bars and a per-subagent and per-plugin share on a
+subscription, an estimated cost on an API key). Nobody invents a price in
+money for the team's work. An outside service's own fees are different: Bobby
+gives them in money, because the owner pays them.
+
+**Before costly steps.** The owner sees the `COST:` line in the one message
+up front whenever the size is L, the lane is full, or Tony thinks the level is
+too light for the risk. On **light**, a second fix round waits for the owner's
+yes. Nothing else adds a question.
+
+**Changing it.** `/product-team:level` shows the current level and changes it.
+For one task only, the owner says it in the request ("light: …", "do this one
+thoroughly"). The new level applies from the next agent call.
+
+**What Claude Code decides, not us.** The model and effort are passed on each
+agent call; Claude Code applies a per-call effort from v2.1.292. If the
+environment forces one model on every subagent
+(`CLAUDE_CODE_SUBAGENT_MODEL_FORCE`), the level changes only how deep the team
+goes, and the conductor says so once. The kit never picks a more expensive
+model than `opus`; the owner can choose another for their whole session with
+`/model`.
+
 ## The rules every agent and every session follows
 
 **1 · Whoever wrote it does not declare it done.** Christopher never validates
@@ -168,6 +224,9 @@ the content they read. A prompt change is a code change.
 Before relying on how a library, a service's screen or a standard works, check
 its current official page and note the date. What each agent was taught, and
 when, is in the kit's `docs/RESEARCH.md`.
+
+**15 · The owner controls how much the team works.** The level is theirs,
+the estimate comes before the cost, and the report says what was used.
 
 ## Delivery principles
 

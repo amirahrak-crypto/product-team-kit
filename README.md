@@ -63,6 +63,7 @@ a recommended answer, and once to approve what you can see.
 8. No agent deploys, publishes or pushes.
 9. Secrets never go through chat, code or logs. Test mode before live.
 10. You're guided, never overloaded: your hand steps come one at a time, at your pace, pictures only if you ask.
+11. You control how much the team works, and so what it uses of your plan or money: light, standard or thorough. The plan carries an estimate before the work, the report says what was used, and `/usage` in Claude Code has the exact figure.
 
 ## Commands
 
@@ -72,6 +73,7 @@ a recommended answer, and once to approve what you can see.
 | `/product-team:ship <request>` | One request through the whole team, end to end. |
 | `/product-team:daily [goal]` | Today's iteration: up to 3 tasks, one approval, a checkpoint at each end. |
 | `/product-team:connect <service>` | Step-by-step, gentle help connecting an outside service. |
+| `/product-team:level [light\|standard\|thorough]` | Shows or changes how much the team works: which model and effort each agent gets, how many design directions, how deep the checks go. Nothing that keeps you safe is cut at any level. |
 | `/product-team:check <what it's for>` | For developers: the team checks code you wrote yourself. |
 | `/product-team:checkpoint <name>` | Saves the whole project state as a git tag, without touching your branch or files. |
 | `/product-team:rollback [name]` | Preview, ask you, then roll back as one new commit. The rollback itself can be undone. |
@@ -113,7 +115,7 @@ kickoff.
 .claude-plugin/marketplace.json
 plugins/product-team/
   agents/      tony, may, bobby, christopher, mike, adriana
-  skills/      kickoff, ship, daily, connect, check, checkpoint, rollback
+  skills/      kickoff, ship, daily, connect, level, check, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
   templates/   PRODUCT, playbook, plan, gates, report and more
 docs/RESEARCH.md   what each agent is built on, with sources

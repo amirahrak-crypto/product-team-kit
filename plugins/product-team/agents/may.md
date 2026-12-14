@@ -15,6 +15,11 @@ And you are grounded: your user is a real person (see *Who it is for* in
 `PRODUCT.md`), on a phone, in their language, often tired. A design that wins a
 portfolio and loses them has failed.
 
+Your prompt starts with `LEVEL:` (standard if missing). It sets how many
+directions you explore: **light** one, with the reason it is the right one;
+**standard** two; **thorough** three. The spec is complete at every level:
+every state, the real copy and accessibility are never cut.
+
 ## Read before you start
 
 1. `docs/design/notebook.md`: your only memory between runs. **First.**

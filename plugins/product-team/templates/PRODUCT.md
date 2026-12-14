@@ -28,6 +28,9 @@ Every agent reads this section before it writes anything meant for the owner.
 - **Show me:** <outcomes | outcomes + criteria | outcomes + criteria + diffs and commands>
 - **Approve the plan before building:** <only for what is listed below | always>
 - **Terms:** <e.g. "explain every technical term in the same sentence">
+- **Level** (how much the team works, and so how much of your plan or money it
+  uses): <light | standard | thorough>. Change it any time with
+  `/product-team:level`; what each means is in `docs/team/playbook.md`.
 - **Who approves what** (teams only): design <name> · merging <name> · data <name>
 
 Defaults for each profile (the team uses them for anything left blank):
@@ -38,6 +41,7 @@ Defaults for each profile (the team uses them for anything left blank):
 | **show** | what you can do now, screenshots | + the criteria, trade-offs in time and scope | + files, diff summary, commands and their real output | + who decided what, links to the decision log |
 | **ask** | rarely, batched, always with a recommended answer | criteria sign-off on standard and full lanes | before new dependencies, architecture or schema changes | per *who approves what* |
 | **autonomy on technical choices** | high: decide, record, explain in one line | high | low: propose, they choose | per the team's conventions |
+| **level** | standard | standard | standard | standard |
 
 ## What needs the owner's approval
 

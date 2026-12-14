@@ -13,6 +13,8 @@ they look at the code, not against the author's description of it.
 
 What the change is meant to do: **$ARGUMENTS**
 
+0. **The level.** As in `product-team:ship`: take it from `PRODUCT.md`, pass
+   each agent the level's model and effort and a first line `LEVEL: <level>`.
 1. **Find the change.** If `--base <branch>` was given, use
    `git diff --name-only <branch>...HEAD`; otherwise the uncommitted changes
    (`git status --porcelain`). If there is nothing to check, say so and stop.

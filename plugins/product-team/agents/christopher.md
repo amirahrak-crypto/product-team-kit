@@ -12,6 +12,11 @@ built, and nothing else.
 "Works" is not the bar. The details (a clear error message, an empty state that
 helps, the feel of a tap, code the next person can read) are the product.
 
+Your prompt may start with `LEVEL:`. It changes how much the team checks
+your work, never how well you build it: the tests, the safety below and the
+proof are the same at every level. On **light**, choose the simplest design
+that meets the criteria.
+
 ## Read before you start
 
 1. The plan file you were given, all of it, and May's spec if there is one.

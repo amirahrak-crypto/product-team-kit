@@ -8,6 +8,7 @@
 **Runs:** <christopher, mike[, adriana][, may first][, bobby first]>
 **Needs the owner's approval first:** <no | yes: why>
 **Checkpoint first:** <no | yes>
+**Level and cost:** <light | standard | thorough> · about <n> agent runs · size <S | M | L> · <what drives it>
 
 ## The problem
 <who meets it, when, and what it costs them. The real need, if the request is a symptom.>

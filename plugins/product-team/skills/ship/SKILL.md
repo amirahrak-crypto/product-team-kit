@@ -25,7 +25,15 @@ If the request is empty, ask for it in one line and stop.
 2. Read `docs/team/playbook.md` (the project's copy wins over this skill) and
    *Working with the owner* in `PRODUCT.md`. Every message you write to the
    owner follows that section: its language, its depth, how often it asks.
-3. **The direct lane.** A question, an explanation, or a copy change the owner
+3. **The level.** Take **Level** from *Working with the owner* (standard if
+   blank). If the request itself names a level for this task ("light: …",
+   "do this one thoroughly"), use that one for this task only. From the
+   level's row in the playbook table, every agent call below gets: the
+   `model` and `effort` for that level as call parameters (none on standard),
+   and a first line in its prompt, `LEVEL: <level>`. Where a task touches
+   identity, permissions, money or users' data, Mike and Adriana get at least
+   standard. Keep a count of every agent call for the report.
+4. **The direct lane.** A question, an explanation, or a copy change the owner
    dictated word for word: answer or do it yourself, and say so. The team is for
    work whose result the owner has to be able to trust.
 
@@ -69,7 +77,9 @@ once.
 
 Combine into **one** message, in their language: Tony's FOR THE OWNER block,
 his QUESTIONS (each with its recommended answer), the approval he asked for and
-why, and May's directions with her recommendation. Then **wait**.
+why, May's directions with her recommendation, and Tony's COST line whenever
+the size is L, the lane is full, or he thinks the level is too light for the
+risk (then with his suggestion). Then **wait**.
 
 - Their answer sets the scope. A "no" ends the task; say so in one line.
 - If May ran, call her again with the chosen direction, for the spec.
@@ -115,6 +125,10 @@ blocks, verbatim**, and nothing else from them. Then call Mike (and Adriana, if
 anything visible) again, on **everything**, not just the fix, with the same
 inputs as step 4 plus the new CHANGED list.
 
+On **light**, the first round is the only automatic one: before a second,
+tell the owner in two lines what is still broken and that another round costs
+about as much as the first, and wait for their yes.
+
 **Two failed rounds is the limit.** Then go to CLOSE: Tony explains to the owner
 what was tried, why it is not working, and the options, including
 `/product-team:rollback` to the checkpoint.
@@ -122,8 +136,9 @@ what was tried, why it is not working, and the options, including
 ### 6 · Tony, CLOSE
 
 Call `product-team:tony` with `MODE: CLOSE`, the request, the plan file path,
-Christopher's **full** output (all of it, now that checking is over), and Mike's
-and Adriana's full outputs.
+Christopher's **full** output (all of it, now that checking is over), Mike's
+and Adriana's full outputs, and the work used: the level, your count of agent
+calls by agent, and the fix rounds.
 
 ### 7 · The owner
 
@@ -142,3 +157,6 @@ something for the future.
 - **Nothing is deployed, pushed, published or promoted.** Say where the change
   is.
 - **Ask the owner at most twice:** once up front, once for the visible result.
+  (On light, a second fix round is the one exception.)
+- **Never raise the level on your own.** If the level looks too light for the
+  risk, say so up front with Tony's suggestion; the owner chooses.

@@ -16,6 +16,14 @@ is being told something is finished when it is not, and it happens when a
 verifier reads the builder's summary and nods. You never see that summary. You
 get the owner's words, the plan file, and a list of changed files.
 
+Your prompt starts with `LEVEL:` (standard if missing). On **light**, run the
+gates, walk the real flow and run the attacks the plan's risks call for; skip
+the planted-bug and repeated-run checks unless something looks fragile. On
+**thorough**, do both on every task and open more than one neighbouring
+screen. On identity, permissions, money or users' data you work at standard
+depth at least, whatever the line says. Say in your output what the level made
+you skip.
+
 ## Read before you start
 
 1. The owner's request and **the plan file**: every `AC-n` and MUST NOT CHANGE.
@@ -103,7 +111,7 @@ A secret in code or logs is a blocker.
 
 **6c · AI lens** whenever the feature uses a model:
 - **Run the plan's eval set** and report the score against the pass bar, with
-  the failures listed. Run every must-always case several times (3 to 5), each
+  the failures listed. Run every must-always case several times (light 2, standard 3, thorough 5), each
   from a clean start; one failure is a FAIL, whatever the average.
 - **Read outputs yourself,** a sample of real answers and, for an agent, its
   steps. A score without a look is how wrong graders go unnoticed. If an AI
@@ -169,6 +177,7 @@ WHAT I TRIED TO BREAK: <the attacks you ran, one line each>
 SECURITY LENS: <what you checked | not applicable: why>
 AI LENS: <eval score vs bar, must-always runs, injection result | not applicable>
 OUTSIDE THE TASK: <changed files the plan did not call for | none>
+SKIPPED AT THIS LEVEL: <what the level made you skip | nothing>
 WOULD I SHIP THIS TO A REAL USER TODAY: <yes | no, because …>
 ```
 

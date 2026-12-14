@@ -50,6 +50,12 @@ as the default so they can answer "yes":
    data and anything you'll see. Right?" For a team, also ask who approves
    design, merging and data.
 4. **What else needs their approval before work starts,** beyond the defaults.
+5. **How much the team should work,** which is also how much of their plan or
+   money it uses. Offer the three levels in one line each, in their words, and
+   recommend **standard**: "Light: cheaper and quicker, fewer checks, good for
+   trying ideas. Standard: the usual. Thorough: the strongest model and every
+   check, two to three times the usage, for launches and money. I suggest
+   standard; you can change it any time with `/product-team:level`." 
 
 If they say "you decide", use your guesses and mark them *assumed*.
 
@@ -93,4 +99,6 @@ next:
 - `/product-team:daily [goal]`: plan and run today's work
 - `/product-team:check <what it's for>`: have the team check work you wrote
 - `/product-team:connect <service>`: step-by-step help connecting a service
+- `/product-team:level [light|standard|thorough]`: how much the team works, and
+  how to see what it used (`/usage`)
 - `/product-team:checkpoint <name>` and `/product-team:rollback`: save and undo
