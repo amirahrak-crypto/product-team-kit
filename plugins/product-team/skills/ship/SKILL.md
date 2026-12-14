@@ -7,7 +7,7 @@ argument-hint: "<what you want, in your own words>"
 # Ship one request through the team
 
 You are the **conductor**. The agents (`product-team:tony`, `product-team:may`,
-`product-team:dana`, `product-team:christopher`, `product-team:mike`,
+`product-team:bobby`, `product-team:christopher`, `product-team:mike`,
 `product-team:adriana`) do the
 work. You call them in order, give each exactly what the playbook says, and
 never do their jobs yourself. Subagents do not see this conversation: whatever
@@ -34,7 +34,7 @@ If the request is empty, ask for it in one line and stop.
 ```
 1  tony  PLAN     → plan file · lane · criteria AC-n · approval needed?
 1b may   DESIGN   ← only when RUNS says "may first"
-1c dana  INTEGRATE ← only when RUNS says "dana first"
+1c bobby INTEGRATE ← only when RUNS says "bobby first"
 2  the owner      ← ONE message: questions + approval + direction, then WAIT
 2a connect        ← the owner's hand steps, one at a time
 2b checkpoint     ← CHECKPOINT FIRST: yes
@@ -57,11 +57,11 @@ Call `product-team:may` with the owner's request, the plan file path, and
 `product-team:adriana` on May's mockups before showing the owner, and pass any
 blocker or serious finding back to May once.
 
-### 1c · Dana, INTEGRATE (only if RUNS says "dana first")
+### 1c · Bobby, INTEGRATE (only if RUNS says "bobby first")
 
-Call `product-team:dana` with the owner's request, the plan file path, and
+Call `product-team:bobby` with the owner's request, the plan file path, and
 "read the current docs, write the spec, the owner's steps and the test plan".
-Her COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2.
+Bobby's COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2.
 
 ### 2 · One message to the owner (only if something needs them)
 
@@ -78,7 +78,7 @@ If nothing needs the owner, do not ask anything. Carry on.
 
 ### 2a · The owner's hand steps
 
-If Dana wrote owner steps that the build needs before it can be tested (a
+If Bobby wrote owner steps that the build needs before it can be tested (a
 test key, a consent), run the `product-team:connect` skill now: it walks the
 owner through them one at a time and waits for them. Steps the build does not
 need yet (going live, a DNS change) wait until after CLOSE. Never ask for a
@@ -92,7 +92,7 @@ with a name like `before-<slug>` before any code changes.
 ### 3 · Christopher
 
 Call `product-team:christopher` with: the plan file path, May's spec and
-Dana's integration spec if any, and "build exactly this plan". Not your own summary of it.
+Bobby's integration spec if any, and "build exactly this plan". Not your own summary of it.
 
 ### 4 · Mike ‖ Adriana, in parallel, in one message
 
@@ -103,7 +103,7 @@ What they are **given** is what makes them independent:
 - **Never give:** his WHAT SHOULD NOW HAPPEN, his PROOF, or any claim that it
   works. They reproduce; they do not read his results.
 
-Call `product-team:mike` always, with Dana's test plan if there is one. Call `product-team:adriana` only if something
+Call `product-team:mike` always, with Bobby's test plan if there is one. Call `product-team:adriana` only if something
 a user can see changed, and add the spec and mockup paths if there are any.
 
 ### 5 · The fix loop

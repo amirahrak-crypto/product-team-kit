@@ -15,7 +15,7 @@ unless the owner's profile is developer.>
 
 | | |
 | --- | --- |
-| **Who did what** | Tony planned · <May designed ·> <Dana set up the connection ·> Christopher built · Mike checked · <Adriana checked> |
+| **Who did what** | Tony planned · <May designed ·> <Bobby set up the connection ·> Christopher built · Mike checked · <Adriana checked> |
 | **What we touched** | <areas, in words> |
 | **Risk** | <low / medium / high, and why> |
 | **Appetite vs actual** | <what it was worth · what it took> |

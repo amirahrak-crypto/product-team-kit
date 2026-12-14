@@ -19,7 +19,7 @@ gets the same agents, the same process and the same definition of done.
 |---|---|---|
 | **Tony** | Lead. Frames the problem, sets how much it's worth, writes numbered acceptance criteria before any code exists, decides DONE, writes your report. | No |
 | **May** | Designer. Explores 2–3 real directions, then specifies every state of every screen with real copy. | No |
-| **Dana** | Integrations. Reads the outside service's current docs, picks the simplest safe way to connect it, and writes the steps only you can do, in plain words, one at a time. | No |
+| **Bobby** | Integrations. Reads the outside service's current docs, picks the simplest safe way to connect it, and writes the steps only you can do, in plain words, one at a time. | No |
 | **Christopher** | Builder. The only one who writes product code. Never declares his own work done. | **Yes** |
 | **Mike** | Verifier. Tests against the criteria and tries to break it, with evidence for every verdict. | Tests only |
 | **Adriana** | User view. Uses the product at phone size, checks every state, takes the screenshots you approve from. | No |
@@ -34,7 +34,7 @@ Tony's criteria, but **never** the builder's "it works".
 your request
  └─ Tony PLAN ── problem · lane · criteria AC-1… · do you approve first?
      ├─ May DESIGN      (only if the look is undecided) → you choose
-     └─ Dana INTEGRATE  (only if an outside service is involved)
+     └─ Bobby INTEGRATE  (only if an outside service is involved)
           └─ one message to you: questions, approval, direction
                └─ /product-team:connect ── your hand steps, one at a time
                     └─ checkpoint (before risky work)
@@ -104,7 +104,7 @@ kickoff.
   rollback works.
 - `examples/v2-smoke-test/`: the v2 agents fix a bug on the same app. The
   verifier planted five wrong fixes and caught all five; the lead still said NOT
-  DONE because nobody had seen it on a phone. Dana designs an email feature that
+  DONE because nobody had seen it on a phone. Bobby designs an email feature that
   needs no account, no key and no cost.
 
 ## What's inside
@@ -112,7 +112,7 @@ kickoff.
 ```
 .claude-plugin/marketplace.json
 plugins/product-team/
-  agents/      tony, may, dana, christopher, mike, adriana
+  agents/      tony, may, bobby, christopher, mike, adriana
   skills/      kickoff, ship, daily, connect, check, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
   templates/   PRODUCT, playbook, plan, gates, report and more

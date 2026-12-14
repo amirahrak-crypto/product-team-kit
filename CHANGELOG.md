@@ -4,7 +4,7 @@
 
 Every agent rewritten from research (see `docs/RESEARCH.md`).
 
-- **New agent, Dana: integrations.** Reads a service's current docs, picks the
+- **New agent, Bobby: integrations.** Reads a service's current docs, picks the
   simplest safe path, writes the build spec and a plain-words, one-step-at-a-time
   script for whatever the owner must do by hand.
 - **New skill, `/product-team:connect`.** Walks the owner through those steps at

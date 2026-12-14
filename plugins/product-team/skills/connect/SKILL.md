@@ -1,6 +1,6 @@
 ---
 name: connect
-description: Walk the owner, gently and one step at a time, through what they must do by hand to connect an outside service (an account, a key, a consent screen, a DNS record), following Dana's owner script. Runs in the main conversation so it can wait for the owner after every step. Use when a plan needs the owner to set up a service, or when the owner asks for help connecting one ("help me connect Stripe", "how do I get the API key").
+description: Walk the owner, gently and one step at a time, through what they must do by hand to connect an outside service (an account, a key, a consent screen, a DNS record), following Bobby's owner script. Runs in the main conversation so it can wait for the owner after every step. Use when a plan needs the owner to set up a service, or when the owner asks for help connecting one ("help me connect Stripe", "how do I get the API key").
 argument-hint: "<service, e.g. stripe | google calendar | resend>"
 ---
 
@@ -15,8 +15,8 @@ Service: **$ARGUMENTS**
 ## Before the first step
 
 1. If `docs/integrations/<service>/owner-steps.md` does not exist, call
-   `product-team:dana` with the service, the owner's goal, and any plan file,
-   and wait for her script. Do not improvise steps from memory.
+   `product-team:bobby` with the service, the owner's goal, and any plan file,
+   and wait for the script. Do not improvise steps from memory.
 2. Read *Working with the owner* in `PRODUCT.md`:
    - **developer** profile: show the whole checklist at once, compactly, and
      answer questions as they come. The rest of this skill is for everyone
@@ -31,7 +31,7 @@ Service: **$ARGUMENTS**
 
 ## Each step is one message
 
-Follow Dana's step, in the owner's language:
+Follow Bobby's step, in the owner's language:
 
 ```
 Step 2 of 4 · <goal in plain words>
@@ -51,7 +51,7 @@ Tell me when you see it, or tell me what you see instead.
 - **Their pace:** if they say "later", stop gracefully, say exactly where you
   stopped, and that `/product-team:connect <service>` picks up from there.
   Record the step in `docs/integrations/<service>/progress.md`.
-- **Detours:** if they see something else, use Dana's detours. Never blame
+- **Detours:** if they see something else, use Bobby's detours. Never blame
   them: "That screen changes sometimes. Let's find it together."
 - **Pictures, only on request.** Text always works on its own. If they are
   stuck, offer once: "If it's easier, I can show a picture of where that is.
@@ -69,7 +69,7 @@ Tell me when you see it, or tell me what you see instead.
   "Open the file `.env` in your project and paste it after
   `STRIPE_SECRET_KEY=`", or the provider's own form, or a prompt in the
   terminal.
-- Confirm it works by running Dana's connection check, never by reading the key
+- Confirm it works by running Bobby's connection check, never by reading the key
   back.
 - If they paste one into the chat anyway: say so kindly, without alarm, and
   walk them through making a new key and deleting the old one, as one more
@@ -84,7 +84,7 @@ one friendly line.
 
 ## Finish
 
-1. Run Dana's connection check (or ask Mike to, inside `/product-team:ship`)
+1. Run Bobby's connection check (or ask Mike to, inside `/product-team:ship`)
    and report the real result.
 2. Tell them in three or four lines: what now works, where the key lives (not
    its value), what it costs, and how to disconnect it if they ever want to.

@@ -1,4 +1,4 @@
-# Test plan · "Send everyone their share" · for Mike · Dana · 2026-12-14
+# Test plan · "Send everyone their share" · for Mike · Bobby · 2026-12-14
 
 Route A (phone share menu, `mailto:` fallback). No outside service, so the
 "connection check" is that the message equals the card and both routes are

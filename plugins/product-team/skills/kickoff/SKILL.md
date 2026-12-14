@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Kick off the product team in this project
 
-The team (Tony, May, Dana, Christopher, Mike, Adriana) works from a few files in the
+The team (Tony, May, Bobby, Christopher, Mike, Adriana) works from a few files in the
 project. This skill writes them. It is safe to run again: it never overwrites a
 file that exists. It reports what is there and fills only what is missing. Run
 again to change *Working with the owner*, it edits only that section, after

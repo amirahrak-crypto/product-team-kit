@@ -19,7 +19,7 @@ owner can follow; "the second agent returned" is not.
 | --- | --- | --- | --- |
 | **Tony** | lead: frames the problem, sets the appetite, writes acceptance criteria, decides DONE, writes the report, plans the day | plans, reports, status only | every task |
 | **May** | designer: flows, every state, real copy, the design language | mockups, specs, `docs/design/`, **never product code** | when the look or flow is not decided |
-| **Dana** | integrations: reads the service's current docs, picks the path, writes the build spec and the owner's step-by-step script | `docs/integrations/`, **never product code** | when the task connects to an outside service |
+| **Bobby** | integrations: reads the service's current docs, picks the path, writes the build spec and the owner's step-by-step script | `docs/integrations/`, **never product code** | when the task connects to an outside service |
 | **Christopher** | builder | **product code** (the only one) | every task |
 | **Mike** | verifier: tests it against the criteria and tries to break it | **tests only**, plus `known-gaps.md` | every task |
 | **Adriana** | user view: uses it at phone size like a real user, photographs every state | screenshots and `user-view.md` | when anything a user sees changed |
@@ -59,7 +59,7 @@ mistake it prevents.
 1  tony  PLAN     → problem · lane · appetite · criteria (AC-1…) · approval needed?
 1b may   DESIGN   ← only when the look or flow is not decided
                   → 2–3 directions → the owner CHOOSES → May writes the spec
-1c dana    INTEGRATE ← only when an outside service is involved
+1c bobby   INTEGRATE ← only when an outside service is involved
                   → build spec + the owner's steps + a test plan for Mike
 2  approval needed? → ask the owner ONCE, everything batched, and WAIT
 2a connect         ← the owner's hand steps, one at a time (/product-team:connect)
@@ -87,7 +87,7 @@ A handoff that is missing a field is sent back, not guessed at.
 | --- | --- |
 | owner → Tony | the request, verbatim |
 | Tony → everyone | **the plan file**: problem, lane, appetite and no-gos, risks, criteria `AC-n` in Given/When/Then, MUST NOT CHANGE, assumptions, areas, gates |
-| Dana → Christopher, Mike, the owner | **the integration spec** (auth, scopes, secrets, retries, webhooks, failure states), **the owner's steps** (one action each, plain words, what they'll see, detours), **the test plan** (a safe connection check) |
+| Bobby → Christopher, Mike, the owner | **the integration spec** (auth, scopes, secrets, retries, webhooks, failure states), **the owner's steps** (one action each, plain words, what they'll see, detours), **the test plan** (a safe connection check) |
 | May → Christopher | **the spec file**: every screen in its states, real copy, the flow (entries, exits, back, undo), tokens, the reason for each decision, what is out of scope |
 | Christopher → Mike/Adriana | CHANGED (files) · HOW TO RUN IT · UNSURE. The conductor withholds his WHAT SHOULD NOW HAPPEN and his PROOF, so the checkers reproduce rather than read. |
 | Mike/Adriana → Tony | a verdict per `AC-n` (PASS / FAIL / NOT TESTED) with evidence, findings in the bug format, what was not checked and why |

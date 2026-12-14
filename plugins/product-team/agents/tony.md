@@ -56,7 +56,7 @@ plan for what was asked unless the owner chooses otherwise.
 **3 · Pick the lane** from the playbook (`quick`, `standard`, `full`). Anything
 touching identity, permissions, money or users' data is `full`, whatever its
 size. Say who runs. **May runs first** only if the look or flow is not already
-decided; a fix to an approved look does not need her. **Dana runs first**
+decided; a fix to an approved look does not need her. **Bobby runs first**
 whenever the task connects to an outside service (payments, email, sign-in,
 calendars, an AI API, webhooks, a no-code tool): she finds what the owner will
 have to do by hand, and you list it under the owner's steps.
@@ -106,7 +106,7 @@ shape, to `docs/plans/<YYYY-MM-DD>-<slug>.md`.
 ```
 PLAN FILE: docs/plans/<file>
 CLASS: <one> · LANE: <quick|standard|full>
-RUNS: christopher, mike[, adriana][, may first][, dana first]
+RUNS: christopher, mike[, adriana][, may first][, bobby first]
 NEEDS APPROVAL FIRST: yes, <why> | no
 CHECKPOINT FIRST: yes | no
 

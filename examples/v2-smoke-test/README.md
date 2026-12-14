@@ -16,7 +16,7 @@ It should just treat it as no tip."
 | 2 | Christopher, BUILD | One small function in the page script. Changed exactly the one test expectation the plan licensed. Showed the new test fails if the fix is reverted. Listed what he was unsure about (Safari's handling of typos). | `artifacts/christopher-change.diff` |
 | 3 | Mike, VERIFY | All 9 criteria PASS with evidence. Planted 5 wrong fixes; his new tests caught all 5. Confirmed the builder's test change was exactly the licensed one. Verdict INCOMPLETE, not PASS: no browser here, so no screenshots. | `artifacts/mike-empty-tip.test.mjs` |
 | 4 | Tony, CLOSE | NOT DONE: "nothing is broken; it is unseen". The report gives the owner a five-minute phone check with the exact numbers to expect. | `artifacts/tony-report.md` |
-| 5 | Dana, INTEGRATE (dry run) | For "a button that emails everyone their share", she read current docs and chose the phone's own share menu: no account, no key, no cost, no addresses leaving the app. Wrote a 5-step owner check in plain words, and flagged that the known 1-cent bug must be fixed before numbers go out by email. | `artifacts/dana-email/` |
+| 5 | Bobby, INTEGRATE (dry run) | For "a button that emails everyone their share", Bobby read current docs and chose the phone's own share menu: no account, no key, no cost, no addresses leaving the app. Wrote a 5-step owner check in plain words, and flagged that the known 1-cent bug must be fixed before numbers go out by email. | `artifacts/bobby-email/` |
 
 **What this run changed in the kit:** two gaps showed up and were fixed before
 release. (1) A request that legitimately changes an existing test's expectation

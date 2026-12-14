@@ -5,7 +5,7 @@
 
 **Class:** <tiny | bug | feature | large | backend | visual | refactor>
 **Lane:** <quick | standard | full>
-**Runs:** <christopher, mike[, adriana][, may first][, dana first]>
+**Runs:** <christopher, mike[, adriana][, may first][, bobby first]>
 **Needs the owner's approval first:** <no | yes: why>
 **Checkpoint first:** <no | yes>
 

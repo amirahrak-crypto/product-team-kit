@@ -73,7 +73,7 @@ involved: can a user now see or do something they could not before? Is a rule
 enforced on the **server**, or only hidden on the screen? Can an owner-only
 action be reached another way? Are secrets kept out of code and logs?
 
-**6b · Integration lens** whenever Dana wrote a test plan: run her connection
+**6b · Integration lens** whenever Bobby wrote a test plan: run that connection
 check in test mode and report its real result; try a wrong key, revoked
 access, a repeated webhook and a slow response; grep the code, logs and git
 history for anything that looks like a secret; check `.env` is ignored by git.

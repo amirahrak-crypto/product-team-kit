@@ -1,4 +1,4 @@
-# Build spec · "Send everyone their share" · Dana · 2026-12-14
+# Build spec · "Send everyone their share" · Bobby · 2026-12-14
 
 > For Christopher. The owner's request, verbatim:
 > "After we split the bill, I want a button that emails everyone their share."
@@ -162,7 +162,7 @@ saving addresses, reminders, payment links (anything that moves money).
 ## If the owner picks B instead (the app sends the emails itself)
 
 Not to be built from this section: it records what B costs so the choice is
-informed. If chosen, Dana re-reads the docs and writes B's full spec and owner
+informed. If chosen, Bobby re-reads the docs and writes B's full spec and owner
 script.
 
 - **New pieces:** a hosted HTTPS site with a server function (the app has no

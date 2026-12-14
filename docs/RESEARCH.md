@@ -12,7 +12,7 @@ multi-agent setups. The main findings, and what each changed in the kit:
   <https://code.claude.com/docs/en/sub-agents>
 - Subagents cannot ask the user questions; only the main conversation can. →
   The step-by-step setup guide is a **skill** (`connect`) that runs in the main
-  conversation, fed by Dana's script.
+  conversation, fed by Bobby's script.
 - "Each subagent needs an objective, an output format, guidance on the tools and
   sources to use, and clear task boundaries." → Every agent has a fixed output
   shape and a "never" list. <https://www.anthropic.com/engineering/multi-agent-research-system>
@@ -35,7 +35,7 @@ multi-agent setups. The main findings, and what each changed in the kit:
   right-to-left checks; real-content stress. → Adriana.
   <https://www.nngroup.com/articles/ten-usability-heuristics/>
 - Integrations: least-privilege auth, secrets out of code and chat, test mode
-  first, idempotency, retries only on transient errors, signed webhooks. → Dana.
+  first, idempotency, retries only on transient errors, signed webhooks. → Bobby.
   <https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html>
   · <https://docs.stripe.com/api/idempotent_requests>
 - Guiding a non-technical person: one step per message, say what they'll see,

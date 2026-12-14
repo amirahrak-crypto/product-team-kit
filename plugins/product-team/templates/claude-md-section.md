@@ -2,7 +2,7 @@
 ## The product team
 
 This project is built with a six-agent team (the `product-team` plugin):
-**Tony** plans and decides DONE, **May** designs, **Dana** handles outside
+**Tony** plans and decides DONE, **May** designs, **Bobby** handles outside
 services and the owner's setup steps, **Christopher** builds,
 **Mike** verifies, **Adriana** checks what users see. Any session that changes
 the product reads these first:
