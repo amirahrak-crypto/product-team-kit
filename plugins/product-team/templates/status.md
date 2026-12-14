@@ -5,4 +5,4 @@
 
 ## Log
 <!-- Tony appends here: each day's plan, each task's verdict and report path,
-     what is waiting for the founder, what is still open. Newest at the bottom. -->
+     what is waiting for the owner, what is still open. Newest at the bottom. -->

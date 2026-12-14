@@ -1,11 +1,11 @@
 {
   "name": "product-team",
   "displayName": "Product Team",
-  "version": "1.0.0",
-  "description": "A five-agent product team (lead, builder, verifier, UX/visual QA, designer) and the playbook that runs them: whoever builds never declares it done, criteria are written before code, checks are independent, the founder approves what they can see.",
+  "version": "2.0.0",
+  "description": "A six-agent product team (lead, designer, integrations guide, builder, verifier, user view) and the playbook that runs them: criteria are written before code, whoever builds never declares it done, checkers work from evidence, and the team adapts to who the owner is: a non-technical founder, a product person, a developer or a small team.",
   "author": {
     "name": "Amir Ahrak"
   },
   "license": "MIT",
-  "keywords": ["agents", "team", "workflow", "qa", "product", "playbook", "subagents"]
+  "keywords": ["agents", "team", "workflow", "qa", "product", "playbook", "subagents", "design", "acceptance-criteria"]
 }

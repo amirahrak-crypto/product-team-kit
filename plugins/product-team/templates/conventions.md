@@ -3,7 +3,7 @@
 > Christopher reads this before every change; Mike, Adriana and May before every
 > check. Most rules here should carry their **reason** — the reason is what stops
 > a correct-looking change from being wrong. Changes to this file are proposed
-> and the founder approves them.
+> and the owner approves them.
 
 ## Code
 - Language / framework: <…>

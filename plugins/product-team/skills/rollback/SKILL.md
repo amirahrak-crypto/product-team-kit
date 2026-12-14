@@ -1,6 +1,6 @@
 ---
 name: rollback
-description: Roll the project back to a saved checkpoint — after first saving the current state, so the rollback itself can be undone. Never rewrites history. Use when the founder asks to undo, go back, restore an earlier version, or when a task failed twice and the founder chooses to return to its checkpoint.
+description: Roll the project back to a saved checkpoint — after first saving the current state, so the rollback itself can be undone. Never rewrites history. Use when the owner asks to undo, go back, restore an earlier version, or when a task failed twice and the owner chooses to return to its checkpoint.
 argument-hint: "[checkpoint name]"
 disable-model-invocation: true
 ---
@@ -9,8 +9,8 @@ disable-model-invocation: true
 
 Requested checkpoint: **$ARGUMENTS**
 
-A rollback changes the founder's files, so it always goes through these steps,
-in order, with the founder's yes in the middle.
+A rollback changes the owner's files, so it always goes through these steps,
+in order, with the owner's yes in the middle.
 
 1. **List** the checkpoints:
 
@@ -27,7 +27,7 @@ in order, with the founder's yes in the middle.
    bash "${CLAUDE_PLUGIN_ROOT}/scripts/rollback.sh" --preview <name>
    ```
 
-3. **Ask the founder**, in their language, in a few lines: which checkpoint
+3. **Ask the owner**, in their language, in a few lines: which checkpoint
    (when it was taken and what it was), how many files would change, and that
    the current state will be saved first as `before-rollback-<time>` so this can
    be undone. **Wait for a clear yes.** Anything else means no.
@@ -48,9 +48,9 @@ in order, with the founder's yes in the middle.
    unit tests) and report their real numbers. A rollback that leaves the gates
    red is a finding, not a success.
 
-6. **Tell the founder:** what was rolled back, the gate results, and the exact
+6. **Tell the owner:** what was rolled back, the gate results, and the exact
    command to undo it (`/product-team:rollback before-rollback-<time>`). Add a
    line to `docs/team/status.md` under today's date.
 
-If the founder has pushed the project somewhere shared, remind them that the
+If the owner has pushed the project somewhere shared, remind them that the
 rollback commit is only local until they push it.

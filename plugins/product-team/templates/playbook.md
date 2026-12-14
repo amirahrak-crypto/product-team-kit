@@ -1,122 +1,171 @@
 # The team's playbook
 
-> This is the project's own copy. The founder may change it; **where it differs
+> This is the project's own copy. The owner may change it; **where it differs
 > from the plugin, this file wins.**
+
+**The owner** is whoever makes the product decisions here: a solo owner, a
+product person, a developer, or a small team's lead. How the team talks to them,
+what it shows them and what it asks them is set in `PRODUCT.md` under
+*Working with the owner*. Every agent reads that section before it writes a word
+meant for the owner.
 
 ## The team
 
-Five agents. A report should say who did what — "Tony handed it to Christopher,
-Mike sent it back with one blocker" is something the founder can follow; "the
-second agent returned" is not.
+Six agents with separated powers. A report always says who did what: "Tony
+handed it to Christopher, Mike sent it back with one blocker" is something the
+owner can follow; "the second agent returned" is not.
 
 | | role | writes | runs |
 | --- | --- | --- | --- |
-| **Tony** | lead — classifies, prices, writes acceptance criteria, decides DONE, writes the report, plans the day | plans and reports only | every task |
-| **Christopher** | builder — writes the code | **product code** | every task |
-| **Mike** | verifier — gates, flows, *does it do what was asked*, tries to prove it does not | **tests only** | every task |
-| **Adriana** | UX & visual QA — drives the real product at phone size, photographs it | screenshots and her study | when anything visible changed |
-| **May** | designer — UI first, deep UX; the design language; designs *with* the founder | mockups and `docs/design/` — **never product code** | when the look is not already decided |
+| **Tony** | lead: frames the problem, sets the appetite, writes acceptance criteria, decides DONE, writes the report, plans the day | plans, reports, status only | every task |
+| **May** | designer: flows, every state, real copy, the design language | mockups, specs, `docs/design/`, **never product code** | when the look or flow is not decided |
+| **Dana** | integrations: reads the service's current docs, picks the path, writes the build spec and the owner's step-by-step script | `docs/integrations/`, **never product code** | when the task connects to an outside service |
+| **Christopher** | builder | **product code** (the only one) | every task |
+| **Mike** | verifier: tests it against the criteria and tries to break it | **tests only**, plus `known-gaps.md` | every task |
+| **Adriana** | user view: uses it at phone size like a real user, photographs every state | screenshots and `user-view.md` | when anything a user sees changed |
 
-May decides what something *should* look and feel like; Adriana checks whether
-what was built *is* right. They will disagree sometimes, and that is the point of
-having both: **nobody wins by silence** — when they disagree, both positions reach
-the founder, each with its reason.
+The main session is the **conductor** (`/product-team:ship` runs it). Agents do
+not see the conversation and do not call each other, so each one gets exactly
+what this playbook says, and nobody marks their own homework.
 
-## How a task flows — the session is the conductor
+## Why it is built this way
 
-The main session calls the agents in this order (`/product-team:ship` does it):
+- **A builder grading its own work skews positive.** Separating the builder from
+  the checkers, and keeping the builder's "it works" away from them, is the
+  strongest single lever for honest results.
+- **Every hop that paraphrases loses something.** Agents pass **file paths**
+  (the plan file, the spec, the report) rather than retelling them.
+- **A checker asked to find problems will always find one.** So checkers check
+  against the written criteria first, and grade severity strictly; taste is a
+  note, never a blocker.
+- **Loops are the most expensive way to fail.** Two fix rounds, then stop and
+  re-plan with the owner.
+
+## Lanes: depth follows risk
+
+Tony picks the lane in PLAN. The machinery should never cost more than the
+mistake it prevents.
+
+| lane | for | who runs |
+| --- | --- | --- |
+| **direct** | a question, an explanation, a copy change the owner dictated word for word | the conductor answers or does it, and says so. No agents. |
+| **quick** | `tiny`, a small `bug`, a narrow `visual` | Tony (short plan) → Christopher → Mike (quick) [+ Adriana if visible] → Tony |
+| **standard** | `feature`, a `bug` with logic, `refactor`, `backend` | the full flow below; May only if the look is undecided |
+| **full** | `large`, or anything touching identity, permissions, money or users' data | the full flow, a checkpoint first, May if anything visible is new, Mike's security lens |
+
+## How a task flows
 
 ```
-1  tony  PLAN     → class · who runs · approval needed? · acceptance criteria
-1b may   DESIGN   ← only when the look is not already decided
-                  → directions + mockups → the founder CHOOSES one
-2  approval needed? → ask the founder, and WAIT
-2b checkpoint      ← before large or backend work, or anything touching data
-3  christopher    ← Tony's plan (+ May's chosen spec)
-4  mike ‖ adriana ← the founder's ORIGINAL request + Tony's criteria
-                    + May's chosen mockups, when there are any
-                    + Christopher's CHANGED list — never his "it works"
-5  blocker? → christopher again → mike (and adriana) again, on EVERYTHING
-            → after two failed rounds: stop, tony explains, offer rollback
-6  tony  CLOSE    → DONE or not, and the report
-7  show the founder the report
+1  tony  PLAN     → problem · lane · appetite · criteria (AC-1…) · approval needed?
+1b may   DESIGN   ← only when the look or flow is not decided
+                  → 2–3 directions → the owner CHOOSES → May writes the spec
+1c dana    INTEGRATE ← only when an outside service is involved
+                  → build spec + the owner's steps + a test plan for Mike
+2  approval needed? → ask the owner ONCE, everything batched, and WAIT
+2a connect         ← the owner's hand steps, one at a time (/product-team:connect)
+2b checkpoint      ← lane full, or data touched
+3  christopher    ← the plan FILE (+ May's spec file)
+4  mike ‖ adriana ← the owner's ORIGINAL words + the plan file
+                    + Christopher's CHANGED, HOW TO RUN IT and UNSURE
+                    — never his "what should now happen" or his proof
+5  blocker? → christopher gets the findings verbatim → both re-check EVERYTHING
+            → after two failed rounds: stop, Tony explains, offer rollback
+6  tony  CLOSE    → DONE or not, against the six conditions, and the report
+7  the owner sees the report, shaped by their profile
 ```
 
-**What Mike and Adriana are given is the whole point.** They get the founder's
-words and Tony's criteria, written *before* any code existed. They get
-Christopher's list of changed files so they know where to look — but never his
-account of whether it works. That is what makes their check independent.
+**One-shot by default.** The owner is asked at most twice per task: once up
+front (direction and approval, batched into one message, each question with a
+recommended answer), and once at the end (the visible result). Everything in
+between, the team settles itself and records as an assumption.
 
-**Skip the machinery when it buys nothing.** A question, an explanation, a
-one-word copy fix the founder dictated — answer or do it directly. The team is
-for work whose result the founder has to be able to trust.
+## Handoffs: what each one must contain
 
-## Daily iterations
+A handoff that is missing a field is sent back, not guessed at.
 
-The product is built in small, finished days (`/product-team:daily`): Tony
-proposes at most three tasks, the founder approves, a checkpoint is saved, each
-task goes through the flow above, and the day ends with a checkpoint and one
-short summary in `docs/team/status.md`.
+| from → to | must contain |
+| --- | --- |
+| owner → Tony | the request, verbatim |
+| Tony → everyone | **the plan file**: problem, lane, appetite and no-gos, risks, criteria `AC-n` in Given/When/Then, MUST NOT CHANGE, assumptions, areas, gates |
+| Dana → Christopher, Mike, the owner | **the integration spec** (auth, scopes, secrets, retries, webhooks, failure states), **the owner's steps** (one action each, plain words, what they'll see, detours), **the test plan** (a safe connection check) |
+| May → Christopher | **the spec file**: every screen in its states, real copy, the flow (entries, exits, back, undo), tokens, the reason for each decision, what is out of scope |
+| Christopher → Mike/Adriana | CHANGED (files) · HOW TO RUN IT · UNSURE. The conductor withholds his WHAT SHOULD NOW HAPPEN and his PROOF, so the checkers reproduce rather than read. |
+| Mike/Adriana → Tony | a verdict per `AC-n` (PASS / FAIL / NOT TESTED) with evidence, findings in the bug format, what was not checked and why |
+| Tony → owner | the report, shaped by *Working with the owner* |
 
-## The rules every agent — and every session — follows
+**Definition of Ready** (Tony checks it before anything is built): the problem
+is stated in the user's terms, every criterion is observable and testable, the
+empty and error paths each have a criterion, no-gos are written, and every open
+question is either answered or written down as an assumption.
+
+## The rules every agent and every session follows
 
 **1 · Whoever wrote it does not declare it done.** Christopher never validates
 his own work. Mike and Adriana cannot edit product code, so a problem they find
-cannot quietly disappear — it can only be reported.
+can only be reported, never quietly fixed.
 
-**2 · The founder approves BEFORE work starts** on what `PRODUCT.md` lists, and
-approves the RESULT of any visible change before it is called done. Everything
-else runs without asking.
+**2 · Evidence, not claims.** PASS needs a command and its real output, a
+screenshot, or a reproduced flow. Without evidence the verdict is NOT TESTED,
+never PASS. "Probably works" is not a verdict.
 
-**3 · Severity.** Four levels. Only **blocker** stops DONE by itself.
+**3 · Nobody moves the goalposts.** Christopher may not edit tests, the
+criteria or the plan to make something pass. When the owner's request really
+does change what an existing test expects, Tony lists that test in the plan,
+and only that change is allowed. Mike reads the diff of every test
+file and flags any change he did not make.
+
+**4 · The owner approves BEFORE work starts** on what `PRODUCT.md` lists (by
+default: identity, permissions, money, anything that deletes or changes what
+users wrote), and approves the RESULT of a visible change before it is DONE.
+
+**5 · Severity.** Four levels. Only **blocker** stops DONE by itself.
 
 | level | means |
 | --- | --- |
-| **blocker** | a user cannot complete an action, sees something false, or a gate fails |
-| **serious** | works, but looks broken or says something untrue |
-| **worth fixing** | ugly or inconsistent, not harmful |
-| **note** | taste, not a defect |
+| **blocker** | a criterion is not met · a user cannot complete the action · something false is shown · a gate fails · data can be lost or exposed |
+| **serious** | works, but confuses, misleads or looks broken to a real user |
+| **worth fixing** | inconsistent or rough, not harmful |
+| **note** | taste, or a better idea |
 
-A **serious** finding does not block — but it goes at the **top** of the report,
-never buried, so the founder decides instead of discovering.
+A **serious** finding does not block, but it goes at the **top** of the report.
 
-**4 · When QA finds a blocker,** Christopher fixes it and Mike (and Adriana, if
-it was visible) re-check **everything**, not just the fix. **After two rounds
-that still fail, stop** and explain to the founder in plain words what was tried,
-why it is not working, and what the options are — including rolling back. A loop
-of fixes is the most expensive way to fail.
+**6 · Two fix rounds, then stop.** After the second failed round Tony explains
+in plain words what was tried, why it is not working, and the options,
+including a rollback.
 
-**5 · DONE means all six:**
-  1. it does **exactly** what was asked — not less, and nothing that wasn't
-  2. the relevant gates are green, **on Mike's run, not Christopher's**
-  3. no **blocker**
-  4. if anything a user can see changed — **screenshots**, and the founder approved
-  5. the report says what is **not** closed, explicitly — never by silence
-  6. nothing was touched outside what the task required
+**7 · DONE means all six:**
+  1. it does exactly what was asked, checked against every `AC-n`, nothing more
+  2. the relevant gates are green **on Mike's run**
+  3. no blocker
+  4. for anything visible: screenshots, and the owner's approval
+  5. the report says what is still open, explicitly
+  6. nothing was touched outside the task
 
-**6 · No agent deploys, publishes or promotes.** Work happens in development.
-Moving a version anywhere a user or a demo audience will see it is the founder's
-decision, and the report says plainly where the change is.
+**8 · No agent deploys, publishes, pushes or promotes,** or changes live data.
+Work happens in development. The report says where the change is.
 
-**7 · Reports are in the founder's language**, lead with what it means for them
-before what was done, embed the screenshots, and always end with what is still
-open.
+**9 · Checkpoints before risk, rollback without fear.** Before full-lane work
+and at the start and end of every day. A rollback saves the current state
+first and never rewrites history.
 
-**8 · Checkpoints before risk, rollback without fear.** A checkpoint is saved
-before large or backend work and at the start and end of every day. A rollback
-always saves the current state first, so it can be undone, and never rewrites
-history.
+**10 · Secrets never travel through chat, code, logs or reports.** They go in
+`.env` (ignored by git) or the provider's own form. Test mode before live.
+
+**11 · The owner is guided, never overloaded.** What only they can do (an
+account, terms, a card, a consent screen, DNS) is walked through one step at a
+time at their pace, in plain words; pictures only when they ask.
+
+**12 · Shared memory lives in files, not in chat.** `decisions.md` (the owner's
+calls, which outrank the code), `status.md`, `known-gaps.md`, `user-view.md`,
+May's notebook, `docs/integrations/`. Read them first; write what the next run will need.
 
 ## Delivery principles
 
-- **Exploration is cheap; integration is strict.** While the founder is still
-  deciding how something should look, iterate fast on drafts and do not pay for
-  every gate between drafts. Once they say "approved", run every gate the change
-  touches. Viewing a draft is not approving it.
-- **Descriptions are not evidence.** Any change a user can see is not complete
-  without screenshots of the changed states, at phone size, listed in the report
-  with one line each saying what they prove.
-- **Architecture that cannot be reached through the product is unfinished
-  product work.** "It's in the model" is not a shipped feature.
-- **A green gate can lie.** When a gate cannot see what changed, say so, check it
-  another way, and write the blind spot into `docs/team/known-gaps.md`.
+- **Exploration is cheap; integration is strict.** While the owner is still
+  choosing a look, iterate on drafts without running every gate. Once they say
+  "approved", run every gate the change touches.
+- **Descriptions are not evidence.** A visible change is not complete without
+  screenshots of its changed states.
+- **Architecture a user cannot reach is unfinished product work.**
+- **A green gate can lie.** When a gate cannot see what changed, say so, check
+  it another way, and add the blind spot to `known-gaps.md`.

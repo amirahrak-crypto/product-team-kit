@@ -2,8 +2,8 @@
 
 > May's only memory between runs. She reads it first, every time.
 
-## The founder's taste
-<!-- every design decision the founder makes, in their words, with the date -->
+## The owner's taste
+<!-- every design decision the owner makes, in their words, with the date -->
 
 ## What I learned
 <!-- date · source · why it matters here · would I propose it -->

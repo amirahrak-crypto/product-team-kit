@@ -1,136 +1,142 @@
 ---
 name: ship
-description: Run one product request through the whole team, end to end — Tony plans and writes acceptance criteria, May designs if the look is undecided, Christopher builds, Mike and Adriana check independently, Tony decides DONE and writes the founder's report. Use when the user asks the team to build, fix or change something in the product ("have the team…", "ship…", "/ship").
+description: Run one product request through the whole team, end to end. Tony frames it and writes acceptance criteria, May designs if the look is undecided, Christopher builds, Mike and Adriana check independently, and Tony decides DONE and writes the owner's report. Use when the user asks the team to build, fix or change something in the product ("have the team…", "ship…").
 argument-hint: "<what you want, in your own words>"
 ---
 
 # Ship one request through the team
 
-You are the **conductor**. The agents in this plugin (`product-team:tony`,
-`product-team:christopher`, `product-team:mike`, `product-team:adriana`,
-`product-team:may`) do the work; you call them in order, pass each exactly what
-the playbook says, and never do their jobs yourself. Subagents do not see this
-conversation — everything an agent needs must be in the prompt you give it.
+You are the **conductor**. The agents (`product-team:tony`, `product-team:may`,
+`product-team:dana`, `product-team:christopher`, `product-team:mike`,
+`product-team:adriana`) do the
+work. You call them in order, give each exactly what the playbook says, and
+never do their jobs yourself. Subagents do not see this conversation: whatever
+an agent needs must be in the prompt you give it, and the best way to give it is
+a **file path**, not your retelling.
 
 The request: **$ARGUMENTS**
 
-If the request is empty, ask the founder for it in one line and stop.
+If the request is empty, ask for it in one line and stop.
 
 ## Before anything
 
-1. If `PRODUCT.md` or `docs/team/playbook.md` is missing, tell the founder in
-   one line that the team has not been set up here, and run the
-   `product-team:kickoff` skill first (or ask whether to).
-2. Read `docs/team/playbook.md` — the project's own copy may have changed rules.
-   **Where it differs from this skill, the project's copy wins.**
-3. **Skip the machinery when it buys nothing.** A question, an explanation, a
-   one-word copy fix the founder dictated — answer or do it directly and say so.
-   The team is for work whose result the founder has to be able to trust.
+1. If `PRODUCT.md` or `docs/team/playbook.md` is missing, say in one line that
+   the team is not set up here, and run the `product-team:kickoff` skill first.
+2. Read `docs/team/playbook.md` (the project's copy wins over this skill) and
+   *Working with the owner* in `PRODUCT.md`. Every message you write to the
+   owner follows that section: its language, its depth, how often it asks.
+3. **The direct lane.** A question, an explanation, or a copy change the owner
+   dictated word for word: answer or do it yourself, and say so. The team is for
+   work whose result the owner has to be able to trust.
 
 ## The flow
 
 ```
-1  tony  PLAN     → class · who runs · approval needed? · acceptance criteria
-1b may   DESIGN   ← only when Tony says the look is not decided
-                  → directions + mockups → the founder CHOOSES one
-                  → her spec joins Tony's plan
-2  approval needed? → ask the founder, and WAIT
-2b checkpoint      ← if Tony's class is large or backend, or data is touched
-3  christopher    ← Tony's plan (+ May's chosen spec)
-4  mike ‖ adriana ← the founder's ORIGINAL words + Tony's criteria
-                    + May's chosen mockups, when there are any
-                    + Christopher's CHANGED list — never his "it works"
-                    (in parallel; adriana only if something visible changed)
-5  blocker? → christopher again → mike (and adriana) again, on EVERYTHING
-            → after two failed rounds: stop, tony explains, offer rollback
-6  tony  CLOSE    ← everything above → DONE or not, and the report
-7  show the founder the report
+1  tony  PLAN     → plan file · lane · criteria AC-n · approval needed?
+1b may   DESIGN   ← only when RUNS says "may first"
+1c dana  INTEGRATE ← only when RUNS says "dana first"
+2  the owner      ← ONE message: questions + approval + direction, then WAIT
+2a connect        ← the owner's hand steps, one at a time
+2b checkpoint     ← CHECKPOINT FIRST: yes
+3  christopher    ← the plan file (+ the spec file)
+4  mike ‖ adriana ← the owner's words + the plan file + CHANGED, HOW TO RUN IT, UNSURE
+5  blocker?       → fix loop, at most two rounds
+6  tony  CLOSE    → verdict + report
+7  the owner      ← the report, shaped by their profile
 ```
 
-### Step 1 — Tony, PLAN
+### 1 · Tony, PLAN
 
-Call `product-team:tony` with: `MODE: PLAN`, the founder's request **verbatim**,
-and today's date. Keep his whole output; you will pass parts of it on.
+Call `product-team:tony` with: `MODE: PLAN`, the owner's request **verbatim**,
+and today's date. Keep his whole output.
 
-### Step 1b — May, DESIGN (only if Tony's RUNS says "may first")
+### 1b · May, DESIGN (only if RUNS says "may first")
 
-Call `product-team:may` with the founder's request, Tony's plan, and "design
-directions, do not specify yet". Show the founder her FOR THE FOUNDER block and
-her directions, and ask them to choose. **Wait.** Then call May again with the
-choice, for the spec. Her spec and mockup paths join the plan.
+Call `product-team:may` with the owner's request, the plan file path, and
+"explore directions; do not specify yet". If the lane is `full`, call
+`product-team:adriana` on May's mockups before showing the owner, and pass any
+blocker or serious finding back to May once.
 
-### Step 2 — Approval
+### 1c · Dana, INTEGRATE (only if RUNS says "dana first")
 
-If Tony says `NEEDS APPROVAL FIRST: yes`, show the founder his FOR THE FOUNDER
-block and the reason, and **wait for a yes**. A "no" ends the task; say so.
+Call `product-team:dana` with the owner's request, the plan file path, and
+"read the current docs, write the spec, the owner's steps and the test plan".
+Her COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2.
 
-### Step 2b — Checkpoint
+### 2 · One message to the owner (only if something needs them)
 
-If the class is `large` or `backend`, or the plan touches data, run the
-`product-team:checkpoint` skill with a name like `before-<slug>` before any code
-changes.
+Combine into **one** message, in their language: Tony's FOR THE OWNER block,
+his QUESTIONS (each with its recommended answer), the approval he asked for and
+why, and May's directions with her recommendation. Then **wait**.
 
-### Step 3 — Christopher
+- Their answer sets the scope. A "no" ends the task; say so in one line.
+- If May ran, call her again with the chosen direction, for the spec.
+- If an answer changes the criteria, call Tony in PLAN mode again with the
+  answer, so the plan file stays the single truth.
 
-Call `product-team:christopher` with: Tony's full plan (criteria, MUST NOT
-CHANGE, FOR CHRISTOPHER, AREAS TOUCHED) and May's chosen spec if any. Not your
-own summary of it — the plan itself.
+If nothing needs the owner, do not ask anything. Carry on.
 
-### Step 4 — Mike ‖ Adriana (in parallel, in one message)
+### 2a · The owner's hand steps
 
-**What they are given is the whole point.** They get the founder's words and
-Tony's criteria, written *before* any code existed. They get Christopher's
-CHANGED list so they know where to look — **never** his WHAT SHOULD NOW HAPPEN
-or any claim that it works. Pass his UNSURE ABOUT list: it tells them where to
-look hardest.
+If Dana wrote owner steps that the build needs before it can be tested (a
+test key, a consent), run the `product-team:connect` skill now: it walks the
+owner through them one at a time and waits for them. Steps the build does not
+need yet (going live, a DNS change) wait until after CLOSE. Never ask for a
+secret in the chat.
 
-- `product-team:mike`: founder's request · Tony's criteria and MUST NOT CHANGE ·
-  GATES THAT APPLY · AREAS TOUCHED · Christopher's CHANGED and UNSURE ABOUT.
-- `product-team:adriana` (only if something a user can see changed): the same,
-  plus May's chosen mockups, plus the screens Tony's criteria name.
+### 2b · Checkpoint
 
-### Step 5 — The fix loop
+If Tony says `CHECKPOINT FIRST: yes`, run the `product-team:checkpoint` skill
+with a name like `before-<slug>` before any code changes.
 
-If either returns a **blocker**: call Christopher with **the findings only**
-(their FINDINGS blocks, verbatim), then Mike — and Adriana if it was visible —
-again, on **everything**, not just the fix. **Two failed rounds is the limit.**
-Then stop, have Tony explain to the founder what was tried, why it is not
-working and what the options are — including `/product-team:rollback` to the
-checkpoint.
+### 3 · Christopher
 
-### Step 6 — Tony, CLOSE
+Call `product-team:christopher` with: the plan file path, May's spec and
+Dana's integration spec if any, and "build exactly this plan". Not your own summary of it.
 
-Call `product-team:tony` with `MODE: CLOSE`, the founder's request, his plan,
-Christopher's full summary, and Mike's and Adriana's full outputs. He writes the
-report to `docs/reports/`.
+### 4 · Mike ‖ Adriana, in parallel, in one message
 
-### Step 7 — The founder
+What they are **given** is what makes them independent:
 
-Show the founder the report: its title, the bold sentence, any SERIOUS block,
-the screenshots list, and *Still open* — in their language — and give the report
-path. If it needs their visual approval, say exactly what to approve. Then add
-one line to `docs/team/status.md` under today's date: the task, its verdict, the
-report path.
+- **Give:** the owner's request verbatim · the plan file path · Christopher's
+  CHANGED list, HOW TO RUN IT and UNSURE ABOUT.
+- **Never give:** his WHAT SHOULD NOW HAPPEN, his PROOF, or any claim that it
+  works. They reproduce; they do not read his results.
 
-## The rules you hold the team to
+Call `product-team:mike` always, with Dana's test plan if there is one. Call `product-team:adriana` only if something
+a user can see changed, and add the spec and mockup paths if there are any.
 
-1. **Whoever wrote it does not declare it done.** Christopher never validates
-   his own work. Mike and Adriana cannot edit product code, so a problem they
-   find cannot quietly disappear — it can only be reported.
-2. **The founder approves BEFORE work starts** on identity, permissions, money
-   or authority, and anything that could delete or change what a user wrote —
-   and approves the RESULT of any visible change before it is called done.
-3. **Severity has four levels.** Only **blocker** stops DONE by itself. A
-   **serious** finding goes at the **top** of the report, never buried.
-4. **Two failed fix rounds, then stop.** A loop of fixes is the most expensive
-   way to fail.
-5. **DONE means all six:** exactly what was asked · gates green on Mike's run ·
-   no blocker · screenshots and the founder's approval for anything visible ·
-   the report says what is not closed · nothing touched outside the task.
-6. **No agent deploys, publishes or promotes.** Development only, unless the
-   founder says otherwise. Say where the change is.
-7. **Reports are in the founder's language** and lead with what it means for
-   them.
+### 5 · The fix loop
 
-You, the conductor, never edit product code during this flow either. If an
-agent fails or returns nothing, say so and re-run it once; do not do its job.
+If either returns a **blocker**: call Christopher with **their FINDINGS
+blocks, verbatim**, and nothing else from them. Then call Mike (and Adriana, if
+anything visible) again, on **everything**, not just the fix, with the same
+inputs as step 4 plus the new CHANGED list.
+
+**Two failed rounds is the limit.** Then go to CLOSE: Tony explains to the owner
+what was tried, why it is not working, and the options, including
+`/product-team:rollback` to the checkpoint.
+
+### 6 · Tony, CLOSE
+
+Call `product-team:tony` with `MODE: CLOSE`, the request, the plan file path,
+Christopher's **full** output (all of it, now that checking is over), and Mike's
+and Adriana's full outputs.
+
+### 7 · The owner
+
+Show them Tony's FOR THE OWNER block and the report path. If the verdict is
+AWAITING YOUR APPROVAL, say exactly which screenshots to look at. Add one line
+to `docs/team/status.md` under today's date: the task, the verdict, the report.
+When the owner approves, record it in `docs/team/decisions.md` when it settles
+something for the future.
+
+## Rules you hold the team to
+
+- **Whoever wrote it does not declare it done.** You do not either.
+- **Evidence, not claims.** A PASS without evidence is NOT TESTED.
+- **You never edit product code during this flow.** If an agent fails or returns
+  nothing, say so and run it once more; do not do its job.
+- **Nothing is deployed, pushed, published or promoted.** Say where the change
+  is.
+- **Ask the owner at most twice:** once up front, once for the visible result.

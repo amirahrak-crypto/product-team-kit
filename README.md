@@ -1,63 +1,84 @@
 # Product Team: an agent team for Claude Code
 
-One founder, five AI agents, and one canonical way of building a product. The team plans, designs, builds, tests and checks your product the way a small, disciplined product team would, and it won't call anything done until it has proved it.
+Your vision, a team's expertise. Six AI agents and one written way of building a
+product: the team plans, designs, connects outside services, builds, tests and
+looks at your product the way a small, disciplined product team would, and it
+won't call anything done until it has proved it.
 
-This is a **Claude Code plugin**: a shareable package of agents and skills. Install it once, and anyone on your team gets the same agents, the same process and the same definition of done.
+It works for whoever owns the product: a **solo founder who doesn't code**, a
+**product person**, a **developer**, or a **small team**. You tell it once how
+you like to work, and every agent adapts its language, what it shows you and
+how often it asks.
+
+This is a **Claude Code plugin**. Install it once, and everyone on your team
+gets the same agents, the same process and the same definition of done.
 
 ## The team
 
-| Agent | Role | Can edit product code? |
+| Agent | Role | Edits product code? |
 |---|---|---|
-| **Tony** | Lead. Classifies each request, writes acceptance criteria, plans the day, and decides DONE at the end. | No |
-| **May** | Designer. Designs screens and flows before anything whose look isn't decided gets built. Keeps a design notebook. | No |
-| **Christopher** | Builder. The only agent that writes product code. Never declares his own work done. | **Yes** |
-| **Mike** | Verifier. Runs the gates, writes tests, and tries to prove the change does *not* work. | Tests only |
-| **Adriana** | User view. Uses the product at phone size, checks every state, and takes the screenshots the founder approves from. | No |
+| **Tony** | Lead. Frames the problem, sets how much it's worth, writes numbered acceptance criteria before any code exists, decides DONE, writes your report. | No |
+| **May** | Designer. Explores 2–3 real directions, then specifies every state of every screen with real copy. | No |
+| **Dana** | Integrations. Reads the outside service's current docs, picks the simplest safe way to connect it, and writes the steps only you can do, in plain words, one at a time. | No |
+| **Christopher** | Builder. The only one who writes product code. Never declares his own work done. | **Yes** |
+| **Mike** | Verifier. Tests against the criteria and tries to break it, with evidence for every verdict. | Tests only |
+| **Adriana** | User view. Uses the product at phone size, checks every state, takes the screenshots you approve from. | No |
 
-The main Claude Code session is the **conductor**. It runs the agents in order and passes each one only what it should see. Agents can't call each other, so nobody marks their own homework.
+The main Claude Code session is the **conductor**: it runs the agents in order
+and hands each one only what it should see. Mike and Adriana get your words and
+Tony's criteria, but **never** the builder's "it works".
 
 ## How a request flows
 
 ```
-founder's request
-   └─ Tony PLAN ── criteria, risk, "does the founder approve first?"
-        └─ May DESIGN (only if the look is undecided)
-             └─ founder approves (when the plan says so)
-                  └─ checkpoint (before large, backend or data work)
-                       └─ Christopher BUILD
-                            └─ Mike  ‖  Adriana   (independent, in parallel)
-                                 └─ up to 2 fix rounds
-                                      └─ Tony CLOSE ── DONE or not, plus a report in the founder's language
+your request
+ └─ Tony PLAN ── problem · lane · criteria AC-1… · do you approve first?
+     ├─ May DESIGN      (only if the look is undecided) → you choose
+     └─ Dana INTEGRATE  (only if an outside service is involved)
+          └─ one message to you: questions, approval, direction
+               └─ /product-team:connect ── your hand steps, one at a time
+                    └─ checkpoint (before risky work)
+                         └─ Christopher BUILD
+                              └─ Mike ‖ Adriana (independent, in parallel)
+                                   └─ up to 2 fix rounds
+                                        └─ Tony CLOSE ── DONE or not, and a report in your language
 ```
 
-Mike and Adriana get the founder's words, Tony's criteria and the list of changed files, but **never the builder's "it works"**.
+**Depth follows risk.** A question gets an answer, not a process. A copy fix
+runs a quick lane. Anything touching money, sign-in or users' data runs the full
+lane with a checkpoint first.
+
+**You're asked at most twice per task:** once up front, everything batched with
+a recommended answer, and once to approve what you can see.
 
 ## The rules
 
 1. Whoever wrote it doesn't declare it done.
-2. The founder approves *before* work starts on anything sensitive (money, data, the look, anything that can't be undone).
-3. Four severity levels. Only a **blocker** stops DONE by itself.
-4. When QA finds a blocker, the builder fixes it and everything is re-checked, at most twice. Then it goes back to the founder.
-5. DONE means all six: it does what was asked, the gates are green, there's no blocker, there are screenshots and founder approval where something visible changed, what's still open is listed, and nothing outside the task was touched.
-6. No agent deploys, publishes or promotes. Work happens in development.
-7. Reports are in the founder's language and lead with what the change means for them.
-8. Checkpoints before risk, and rollback without fear.
+2. Evidence, not claims: no evidence means "not tested", never "pass".
+3. Nobody moves the goalposts: the builder can't weaken a test to pass.
+4. You approve *before* work on anything sensitive, and approve what you can see before it's done.
+5. Four severity levels; only a **blocker** stops DONE by itself.
+6. Two failed fix rounds, then stop and explain.
+7. DONE means all six: what was asked · gates green on the verifier's run · no blocker · screenshots and your approval for anything visible · what's open is listed · nothing outside the task was touched.
+8. No agent deploys, publishes or pushes.
+9. Secrets never go through chat, code or logs. Test mode before live.
+10. You're guided, never overloaded: your hand steps come one at a time, at your pace, pictures only if you ask.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
-| `/product-team:kickoff` | Once per project. Asks up to 3 questions, writes `PRODUCT.md` (your North Star) and the team files under `docs/team/`, points `CLAUDE.md` at them, and takes the first checkpoint. Never overwrites a file. |
-| `/product-team:ship <request>` | Runs one request through the whole team, end to end. |
-| `/product-team:daily [goal]` | Today's iteration: Tony proposes up to 3 tasks, you approve, each one ships, and the day closes with a checkpoint and a short summary. |
-| `/product-team:checkpoint <name>` | Saves the whole project state (including uncommitted and new files) as a git tag, without touching your branch, index or files. |
-| `/product-team:rollback [name]` | Lists checkpoints, previews the change, **asks you**, then rolls back as one new commit. It saves the current state first, so a rollback can be undone too. It never rewrites history. |
+| `/product-team:kickoff` | Once per project. Learns the product and how you like to work, asks everything in one message, writes `PRODUCT.md` and the team files, takes a first checkpoint. Never overwrites a file. |
+| `/product-team:ship <request>` | One request through the whole team, end to end. |
+| `/product-team:daily [goal]` | Today's iteration: up to 3 tasks, one approval, a checkpoint at each end. |
+| `/product-team:connect <service>` | Step-by-step, gentle help connecting an outside service. |
+| `/product-team:check <what it's for>` | For developers: the team checks code you wrote yourself. |
+| `/product-team:checkpoint <name>` | Saves the whole project state as a git tag, without touching your branch or files. |
+| `/product-team:rollback [name]` | Preview, ask you, then roll back as one new commit. The rollback itself can be undone. |
 
-You can also ask in plain words, such as "have the team add a dark mode", and Claude picks up `ship`.
+You can also ask in plain words, such as "have the team add a dark mode".
 
 ## Install
-
-From GitHub, once the repository is published:
 
 ```
 /plugin marketplace add amirahrak-crypto/product-team-kit
@@ -72,36 +93,39 @@ claude plugin install product-team@product-team-kit
 ```
 
 Then open your project in Claude Code and run `/product-team:kickoff`.
-
-Requirements: Claude Code, git, and bash (for checkpoints). The plugin assumes nothing about your stack. During kickoff you list your own test and build commands ("gates") in `docs/team/gates.md`, and the team runs those.
+Requirements: Claude Code, git, and bash (for checkpoints). The plugin assumes
+nothing about your stack: you list your own test and build commands during
+kickoff.
 
 ## See it work
 
-`examples/demo-walkthrough/` holds a real run on a tiny bill-splitting app. The team shipped a round-up feature, and along the way:
-- found three bugs nobody had asked about,
-- refused to call the feature DONE without screenshots,
-- and showed that a rollback, and the undo of that rollback, both work.
-
-Start with `WALKTHROUGH.md` there, which also lists what that run did *not* prove.
+- `examples/demo-walkthrough/`: the v1 team ships a round-up feature on a tiny
+  bill-splitting app, refuses to call it done without screenshots, and proves
+  rollback works.
+- `examples/v2-smoke-test/`: the v2 agents fix a bug on the same app. The
+  verifier planted five wrong fixes and caught all five; the lead still said NOT
+  DONE because nobody had seen it on a phone. Dana designs an email feature that
+  needs no account, no key and no cost.
 
 ## What's inside
 
 ```
-.claude-plugin/marketplace.json       marketplace entry
+.claude-plugin/marketplace.json
 plugins/product-team/
-  .claude-plugin/plugin.json
-  agents/      tony, may, christopher, mike, adriana
-  skills/      kickoff, ship, daily, checkpoint, rollback
+  agents/      tony, may, dana, christopher, mike, adriana
+  skills/      kickoff, ship, daily, connect, check, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
-  templates/   PRODUCT, playbook, conventions, gates, decisions, status, report and more
-examples/demo-walkthrough/
+  templates/   PRODUCT, playbook, plan, gates, report and more
+docs/RESEARCH.md   what each agent is built on, with sources
+examples/
 ```
 
 ## Where it came from
 
-This process was built and refined over months of building a real product, a mobile community app, with Claude Code. That project's agents, rules and delivery gates were generalised here into something any product can use. Everything project-specific (names, data, environments, paths) was removed.
-
-Planned next: an architect role for larger systems, which the original team approved but hasn't built yet.
+Built and refined over months of building a real product, a mobile community
+app, with Claude Code, then generalised for any product. Version 2 rewrote every
+agent from research into how the best product people, designers, engineers and
+testers work, and how AI agents fail. See `docs/RESEARCH.md` and `CHANGELOG.md`.
 
 ## License
 

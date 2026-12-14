@@ -16,7 +16,7 @@ case "$name" in *[!A-Za-z0-9._-]*) echo "checkpoint name may use letters, digits
 git rev-parse --is-inside-work-tree >/dev/null 2>&1 || { echo "not a git repository — checkpoints need git (git init)" >&2; exit 3; }
 root="$(git rev-parse --show-toplevel)"; cd "$root"
 
-# Use the founder's git identity; fall back to a neutral one only if none is set.
+# Use the owner's git identity; fall back to a neutral one only if none is set.
 ident=()
 git config user.name >/dev/null || ident+=(-c user.name=product-team)
 git config user.email >/dev/null || ident+=(-c user.email=product-team@localhost)
@@ -27,7 +27,7 @@ if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
 fi
 
 # Snapshot the working tree through a throwaway index, so the real index and
-# whatever the founder has staged stay exactly as they were.
+# whatever the owner has staged stay exactly as they were.
 tmp_index="$(mktemp)"; trap 'rm -f "$tmp_index"' EXIT
 if git rev-parse -q --verify HEAD >/dev/null; then
   GIT_INDEX_FILE="$tmp_index" git read-tree HEAD
