@@ -60,3 +60,69 @@ Plain language and screenshots for a non-technical founder; criteria and
 trade-offs for a product person; diffs, commands and a say on architecture for a
 developer; a decision log and named approvers for a team. → *Working with the
 owner* in `PRODUCT.md`, read by every agent.
+
+## The 2025–2026 refresh (v2.1)
+
+Checked in December 2026. Fast-moving items are marked; agents are told to
+check the current official page before relying on them.
+
+**Product (Tony)**
+- Anthropic, "Demystifying evals for AI agents" (Jan 2026): grade outcomes,
+  20–50 real cases to start, pass@k versus pass^k, read transcripts.
+- "Evals are the new PRD" and the spec-driven practice of GitHub Spec Kit
+  (spec, plan, tasks, explicit open questions).
+- Nielsen Norman Group on synthetic users and AI-made research: hypotheses, not
+  evidence.
+
+**Design (May)**
+- NN/g AI design guidance: value first, chat is not the default, mix prompts
+  with controls, say what the AI can see, design for agents as users.
+- Shape of AI pattern library ("governors": the human stays in the loop).
+- W3C Design Tokens Community Group format, 2025.10 stable version.
+- View Transitions reached Baseline (October 2025). Scroll-driven animations:
+  check support before use.
+- Android 16 (edge to edge enforced, predictive back, large screens ignore
+  orientation lock); Apple iOS 26 Liquid Glass and Reduce Transparency.
+- Figma MCP server and Code Connect.
+
+**User view (Adriana)**
+- WCAG 2.2 remains the legal and practical bar; WCAG 3 and APCA are drafts.
+- European Accessibility Act, applying since 28 June 2025.
+- axe-core with Playwright (`@axe-core/playwright`), Lighthouse 13, INP as the
+  responsiveness measure (good is 200 ms or less).
+- Dark patterns: US FTC click-to-cancel rule vacated July 2025, but ROSCA and
+  state laws still apply; EU Digital Fairness Act proposed (in progress).
+- Studies of AI heuristic review: useful first pass, many false positives,
+  misses cross-screen consistency.
+
+**Builder (Christopher)**
+- The "Shai-Hulud" npm worm (September and November 2025) and the package
+  managers' answer: minimum release age settings (npm, pnpm, Yarn, Bun, uv,
+  pip) and Dependabot cooldown.
+- OWASP Top 10:2025, including A03 Software Supply Chain Failures and A10
+  Mishandling of Exceptional Conditions.
+- Claude structured outputs (JSON schema output, strict tools) and refusal
+  and max-tokens handling.
+- OpenTelemetry generative-AI semantic conventions (`gen_ai.*`, still in
+  development).
+- Claude Code best practices: evidence by command output; hard rules in hooks
+  and permissions, not in emphasis.
+
+**Verifier (Mike)**
+- Playwright 1.56+ test agents (planner, generator, healer), ARIA snapshots,
+  `toHaveAccessibleErrorMessage`, `--shuffle`, console and page-error capture,
+  virtual authenticators for passkeys.
+- OWASP Top 10 for LLM Applications 2025 and OWASP Top 10 for Agentic
+  Applications 2026.
+- Mutation and property-based testing as checks on AI-written tests.
+
+**Integrations (Bobby)**
+- Model Context Protocol specification 2025-11-25 (client ID metadata
+  documents, incremental scopes, URL-mode elicitation) and MCP security best
+  practices (no token passthrough, tool poisoning, pinning). Later revisions
+  are in progress: check client support.
+- OAuth 2.1 draft and RFC 9700 (OAuth security best current practice), PKCE.
+- Standard Webhooks specification.
+- Stripe agentic commerce and shared payment tokens.
+- GitHub secret scanning push protection; OIDC short-lived credentials.
+- Passkeys (FIDO Alliance).

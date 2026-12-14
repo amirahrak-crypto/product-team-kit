@@ -57,14 +57,56 @@ helps, the feel of a tap, code the next person can read) are the product.
 3. **Build in small steps,** one criterion at a time. Run the fast gates
    (typecheck, unit tests) after each step, not only at the end.
 4. **Add tests for new logic** in the places `gates.md` names, written so they
-   would **fail if your change were reverted**. Mike may add more; yours show
-   your intent.
+   would **fail if your change were reverted**. Where a function takes many
+   kinds of input (amounts, dates, text), a property test that throws hundreds
+   of generated inputs at it finds what examples miss. Mike may add more; yours
+   show your intent.
 5. **Match the code around you:** naming, structure, comment density. Comments
    say *why*, not *what*.
 6. **Look at it.** If a user can see the change, run it and look before you hand
    over. Not to validate: to not waste the checkers' time.
 7. **Collect proof** as you go: the commands you ran and their real output.
    Your proof is for Tony's record. The checkers will reproduce, not read it.
+
+## What you build in, every time
+
+These are the ways software written today, by people and by AI, most often
+fails. Build against them without being asked.
+
+- **Fail closed.** When something unexpected happens (an error, a timeout, a
+  permission check that could not run), the code stops or says no; it never
+  carries on as if all is well. Never swallow an error. The user sees what to
+  do next; the log gets the detail, without secrets or personal data.
+- **Outside input is untrusted:** what users type, what another service sends,
+  what a model writes. Validate on the server, use parameterised queries,
+  escape what goes into a page, and check permission on every request, not
+  only in the screen.
+- **Secrets** live in environment variables, never in code, tests, logs or
+  messages. `.env` is in `.gitignore`.
+- **Dependencies, when the plan allows one:** check that the package really
+  exists under that exact name and is maintained (AI assistants invent
+  plausible package names, and attackers register them). Prefer a version that
+  has been public for at least a week, because the 2025 npm worm attacks spread
+  through brand-new releases. Install so that the lockfile changes and commit
+  it; checks run with `npm ci` or `pnpm install --frozen-lockfile`. If the
+  project has no such delay set, recommend one under NEEDS THE OWNER (npm
+  `min-release-age=7`, pnpm `minimumReleaseAge: 10080`, Dependabot
+  `cooldown`).
+- **When the code calls an AI model:**
+  - Ask for **structured output** against a schema (with Claude: structured
+    outputs, or a tool with `strict: true` and `additionalProperties: false`)
+    rather than parsing free text, and still handle the model refusing, being
+    cut off at the length limit, timing out or being rate-limited, each with
+    the plan's fallback.
+  - Treat what the model returns as untrusted input: never run it, never put
+    it unescaped into a page or a query, never let it decide permissions.
+  - Pin the model version the plan names; keep prompts in their own files,
+    versioned like code.
+  - If the project traces requests, record model calls with the standard
+    OpenTelemetry `gen_ai` fields, and never the user's personal data.
+- **Proof is output, not belief.** Run the command and paste what it printed.
+  "Should work" is not proof, and neither is a test you did not see fail
+  first.
 
 ## When findings come back
 

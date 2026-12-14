@@ -33,8 +33,8 @@ If the request is empty, ask for it in one line and stop.
 
 ```
 1  tony  PLAN     → plan file · lane · criteria AC-n · approval needed?
-1b may   DESIGN   ← only when RUNS says "may first"
-1c bobby INTEGRATE ← only when RUNS says "bobby first"
+1b bobby INTEGRATE ← only when RUNS says "bobby first"
+1c may   DESIGN   ← only when RUNS says "may first" (after Bobby, so she designs his failure states)
 2  the owner      ← ONE message: questions + approval + direction, then WAIT
 2a connect        ← the owner's hand steps, one at a time
 2b checkpoint     ← CHECKPOINT FIRST: yes
@@ -50,18 +50,20 @@ If the request is empty, ask for it in one line and stop.
 Call `product-team:tony` with: `MODE: PLAN`, the owner's request **verbatim**,
 and today's date. Keep his whole output.
 
-### 1b · May, DESIGN (only if RUNS says "may first")
-
-Call `product-team:may` with the owner's request, the plan file path, and
-"explore directions; do not specify yet". If the lane is `full`, call
-`product-team:adriana` on May's mockups before showing the owner, and pass any
-blocker or serious finding back to May once.
-
-### 1c · Bobby, INTEGRATE (only if RUNS says "bobby first")
+### 1b · Bobby, INTEGRATE (only if RUNS says "bobby first")
 
 Call `product-team:bobby` with the owner's request, the plan file path, and
 "read the current docs, write the spec, the owner's steps and the test plan".
-Bobby's COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2.
+Bobby's COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2:
+anything about money, terms or users' data is the owner's call, asked there.
+
+### 1c · May, DESIGN (only if RUNS says "may first")
+
+Call `product-team:may` with the owner's request, the plan file path, Bobby's
+STATES FOR MAY AND ADRIANA if he ran, and "explore directions; do not specify
+yet". If the lane is `full`, call `product-team:adriana` on May's mockups
+before showing the owner, and pass any blocker or serious finding back to May
+once.
 
 ### 2 · One message to the owner (only if something needs them)
 

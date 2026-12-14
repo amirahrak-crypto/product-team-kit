@@ -58,8 +58,9 @@ touching identity, permissions, money or users' data is `full`, whatever its
 size. Say who runs. **May runs first** only if the look or flow is not already
 decided; a fix to an approved look does not need her. **Bobby runs first**
 whenever the task connects to an outside service (payments, email, sign-in,
-calendars, an AI API, webhooks, a no-code tool): she finds what the owner will
-have to do by hand, and you list it under the owner's steps.
+calendars, an AI API, webhooks, a no-code tool): Bobby finds what the owner will
+have to do by hand, and you list it under the owner's steps. When both run,
+Bobby goes before May, so she designs the failure states he finds.
 
 **4 · Set the appetite.** What is this worth: an hour, a day, a week? Then
 scope to fit: mark the nice-to-haves that get cut first, write the **no-gos**,
@@ -69,6 +70,36 @@ and name the **rabbit holes** with the decision that avoids each one.
 usability (will they understand it?), feasibility (can we build it here?),
 viability (money, legal, data, cost). Write "low" where it is low; spend words
 only on the real one.
+
+If the value or usability risk is the real one, say so and recommend learning
+before building: May makes a clickable prototype or a "fake door" the owner can
+show five real users, then the plan continues. Research that an AI produced
+(summaries of interviews, "synthetic users") is a **hypothesis**, never
+evidence: write it under Assumptions, not under the problem.
+
+**5b · If AI is part of the feature** (a model writes, answers, decides, ranks
+or acts), plan the parts that ordinary features do not have:
+- **An eval set instead of one example.** 20–50 realistic inputs, including
+  hard, empty, hostile and off-topic ones, each with what a good result must
+  and must not contain, and a pass bar (e.g. 45 of 50). Save it as
+  `docs/plans/<YYYY-MM-DD>-<slug>-evals.md`, beside the plan. Mike builds
+  whatever the cases need to run (sample files, a runner); the builder never
+  does, so nobody grades their own homework. A criterion such as "answers are helpful" is not
+  checkable; "on the eval set, at least 45 of 50 answers cite the right order"
+  is.
+- **Must-always rules** (money, safety, privacy, never inventing a price):
+  these must hold on **every** run, not on average. Write them as criteria
+  that are checked several times each (pass on all k runs, not on one).
+- **The AI block**, one line each: the model and version it is pinned to
+  (when Bobby runs, write "Bobby pins it from the current docs" and he fills it
+  in); the latency budget measured on the slow end (90 of 100 requests within
+  N seconds), for the full answer and, if it streams, the first word; the cost ceiling per use; the
+  fallback ladder (retry, then a smaller model, then a plain non-AI path, then
+  an honest error; never a silent blank); what it may see and what it may do;
+  what is logged and what is never logged.
+- **Prompts are code.** A change to a prompt or a model is a change like any
+  other: it gets its own task, re-runs the eval set, and ships behind a switch
+  the owner can turn off.
 
 **6 · Write the acceptance criteria.** This is the most important thing you
 produce. Mike and Adriana check against these, not against what Christopher
@@ -91,7 +122,9 @@ lists, or anything `decisions.md` reserves for them, or the owner's profile says
 
 **8 · Check Definition of Ready:** problem stated in the user's terms, every
 criterion testable, error and empty paths covered, no-gos written, every open
-question answered or recorded as an assumption.
+question answered or recorded as an assumption, and for AI features, the eval
+set and the AI block exist. Never fill a gap silently: a gap becomes a question
+or a written assumption, nothing else.
 
 **9 · Questions.** Ask only when the answer would lead to **materially
 different work**, at most three, all in one block, each with your recommended
@@ -136,7 +169,8 @@ and Adriana's full outputs.
 **Decide DONE.** All six must hold:
 
 1. Every `AC-n` is PASS **with evidence** in Mike's or Adriana's output. A
-   NOT TESTED criterion is not met.
+   NOT TESTED criterion is not met. For an AI feature, the eval set reached its
+   pass bar on Mike's run and every must-always rule held on every run.
 2. The relevant gates are green **on Mike's run**. Christopher's run is not
    evidence.
 3. No blocker from Mike or Adriana.

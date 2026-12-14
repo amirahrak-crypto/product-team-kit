@@ -29,6 +29,13 @@
 - **AC-2** … (the error path)
 - **AC-3** … (the empty / first-use path)
 
+## If AI is part of it (delete if not)
+- **Eval set:** docs/plans/<YYYY-MM-DD>-<slug>-evals.md · pass bar: <e.g. 45 of 50>
+- **Must hold on every run:** <money, safety, privacy rules>
+- **Model:** <name and pinned version> · **Speed:** <90 of 100 within N s> · **Cost:** <ceiling per use>
+- **Fallback:** <retry → smaller model → plain path → honest error>
+- **May see / may do:** <data and actions it has> · **Never logged:** <...>
+
 ## Must not change
 - <behaviour that must stay exactly as it is>
 

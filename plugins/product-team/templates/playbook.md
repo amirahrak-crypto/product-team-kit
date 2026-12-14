@@ -57,10 +57,10 @@ mistake it prevents.
 
 ```
 1  tony  PLAN     → problem · lane · appetite · criteria (AC-1…) · approval needed?
-1b may   DESIGN   ← only when the look or flow is not decided
-                  → 2–3 directions → the owner CHOOSES → May writes the spec
-1c bobby   INTEGRATE ← only when an outside service is involved
+1b bobby   INTEGRATE ← only when an outside service is involved
                   → build spec + the owner's steps + a test plan for Mike
+1c may   DESIGN   ← only when the look or flow is not decided (after Bobby)
+                  → 2–3 directions → the owner CHOOSES → May writes the spec
 2  approval needed? → ask the owner ONCE, everything batched, and WAIT
 2a connect         ← the owner's hand steps, one at a time (/product-team:connect)
 2b checkpoint      ← lane full, or data touched
@@ -158,6 +158,16 @@ time at their pace, in plain words; pictures only when they ask.
 **12 · Shared memory lives in files, not in chat.** `decisions.md` (the owner's
 calls, which outrank the code), `status.md`, `known-gaps.md`, `user-view.md`,
 May's notebook, `docs/integrations/`. Read them first; write what the next run will need.
+
+**13 · AI features are checked like AI, not like buttons.** One good example
+proves nothing: they get an eval set with a pass bar, rules that must hold on
+every run, a pinned model, a fallback, and a check for instructions hidden in
+the content they read. A prompt change is a code change.
+
+**14 · Current, not remembered.** Tools, rules and services change monthly.
+Before relying on how a library, a service's screen or a standard works, check
+its current official page and note the date. What each agent was taught, and
+when, is in the kit's `docs/RESEARCH.md`.
 
 ## Delivery principles
 

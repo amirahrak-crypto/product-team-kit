@@ -1,10 +1,41 @@
 # Changelog
 
+## 2.1.0 · 2026-12-14
+
+Each agent refreshed with what its craft gained in 2025–2026 (sources in
+`docs/RESEARCH.md`). The integrations agent is now called **Bobby**.
+
+- **Tony:** AI features get an eval set with a pass bar, must-always rules
+  checked on every run, and an AI block (pinned model, speed on the slow end,
+  cost ceiling, fallback ladder, what it may see and do). Prototype first when
+  value or usability is the real risk; AI-made research counts as a hypothesis.
+- **May:** designing AI (value before chat, AI states, the user stays in
+  charge, honest labels, screens other agents can use), W3C design tokens in
+  OKLCH, reduced-motion versions and view transitions, Android 16 and iOS 26
+  notes, Figma when it is connected.
+- **Christopher:** fail closed, untrusted input, dependency checks and a
+  one-week delay against supply-chain worms, committed lockfiles, structured
+  output and refusal handling when calling a model, `gen_ai` tracing.
+- **Mike:** console errors, role-based and ARIA-snapshot checks, repeated and
+  shuffled runs, planted bugs, never accepting a self-repaired test that
+  loosens an assertion, and an AI lens: evals, prompt injection, too much
+  power, model output as input, cost and fallback (OWASP LLM 2025 and Agentic
+  2026).
+- **Adriana:** WCAG 2.2 AA as the bar, axe-core scans with an honest limit,
+  keyboard and system settings, responsiveness under 200 ms, the European
+  Accessibility Act, tricks against the user as blockers, AI screens, AI
+  review as a first pass only.
+- **Bobby:** vetting and pinning connectors, OAuth 2.1 defaults, passkeys,
+  restricted and short-lived keys, push protection, Standard Webhooks, card
+  data never near the product or its AI, agent payment tokens.
+- **Plan template:** an *If AI is part of it* section. **Gates:** accessibility
+  scan, clean install, AI evals. **Playbook:** rules 13 and 14.
+
 ## 2.0.0 · 2026-12-14
 
 Every agent rewritten from research (see `docs/RESEARCH.md`).
 
-- **New agent, Bobby: integrations.** Reads a service's current docs, picks the
+- **New agent: integrations** (first called Dana, now Bobby). Reads a service's current docs, picks the
   simplest safe path, writes the build spec and a plain-words, one-step-at-a-time
   script for whatever the owner must do by hand.
 - **New skill, `/product-team:connect`.** Walks the owner through those steps at

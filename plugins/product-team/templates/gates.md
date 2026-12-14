@@ -11,6 +11,9 @@
 | 3 | integration / data | `<…>` | the server refuses what it should | data, permissions | |
 | 4 | end-to-end / smoke | `<…>` | it actually runs, as a user would use it | anything a user runs | |
 | 5 | visual | screenshots at 375 × 812 (and 320) | the owner can see what changed | anything visible | |
+| 6 | accessibility scan | `<e.g. axe-core in Playwright, tags wcag2a wcag2aa wcag21aa wcag22aa>` | part of WCAG 2.2 AA (a scan never proves all of it) | anything visible | |
+| 7 | clean install | `<npm ci | pnpm install --frozen-lockfile | …>` | the lockfile is complete and committed | dependencies changed | |
+| 8 | AI evals | `<command that runs docs/plans/*-evals.md>` | the AI feature still meets its pass bar | prompt, model or AI code changed | |
 
 ## How to run the product
 
@@ -18,7 +21,8 @@
 
 ## Where tests live
 
-Mike may write and edit **only** here: `<e.g. **/*.test.ts, tests/, e2e/>`.
+Mike may write and edit **only** here: `<e.g. **/*.test.ts, tests/, e2e/>`,
+plus eval sets and their sample files (`docs/plans/*-evals.md`, `<evals/>`).
 Christopher may add tests here but never weaken, skip or delete one.
 
 ## Environments

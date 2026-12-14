@@ -26,3 +26,18 @@ could not check everything had to say FAIL, so verdicts now include INCOMPLETE.
 
 **Not shown:** Adriana and May (no browser in the container), and the
 `/product-team:connect` conversation (it needs a real owner).
+
+## v2.1 refresh test (2026-12-14)
+
+Two refreshed agents on new requests, in `artifacts/v2.1-refresh/`:
+- **Tony** on "a button that suggests a fair tip using AI": full lane, an eval
+  set of 33 cases with a pass bar of 30, seven must-always rules checked on
+  99 of 99 runs, a fallback to a country table, a spending cap, and a cheaper
+  no-AI option offered.
+- **Bobby** on "let each person pay their share by card": read Stripe's current
+  rules, found that friend-to-friend payments are on its prohibited list, and
+  recommended a PayPal.Me link with no account, key or server for the product.
+
+Gaps the test found, now fixed: Bobby runs before May; where the eval set and
+its sample files live, and who builds them (Mike); an honest "none of these"
+integration path; the test-plan file name; optional owner steps.

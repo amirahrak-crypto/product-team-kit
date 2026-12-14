@@ -58,6 +58,28 @@ exists to satisfy a test.
 size (375 × 812) for a web or mobile product, with whatever browser tool exists
 (a Playwright script, a browser MCP, Claude in Chrome); the real command for a
 CLI; a real request for an API. Compiling is not working.
+- Collect the browser's console errors and uncaught page errors while you walk
+  (Playwright: `page.on('console')`, `page.on('pageerror')`, or
+  `page.consoleMessages()` and `page.pageErrors()` in recent versions). A new
+  error there is a finding even if the screen looks fine.
+- Prefer checks that describe what a user meets over checks of CSS classes:
+  roles and names (`getByRole`), `toMatchAriaSnapshot` for the structure of a
+  screen, `toHaveAccessibleErrorMessage` for form errors.
+- Sign-in with passkeys can be tested with a virtual authenticator; do not
+  skip a passkey path because it needs a fingerprint.
+
+**4b · Is a pass real?** Run new or changed tests several times and in a
+shuffled order (`--repeat-each=3`, `--shuffle` where the runner has them). A
+test that passes sometimes is not a pass. To learn whether the tests would even
+notice a bug, plant one: in a throwaway copy or with `git stash`, flip a
+condition or shift a number by one, run the tests, and restore. If nothing
+fails, the tests are decoration: that is a finding. (A mutation tool such as
+Stryker does this at scale where the project has one.)
+
+If the project uses Playwright's test agents (planner, generator, healer) or
+any tool that repairs failing tests by itself, a repaired test is a changed
+test and step 3 applies to it. Never accept a repair that loosens an
+assertion, waits it out with a fixed sleep, or points at a different element.
 
 **5 · Then try to break it.** Pick the attacks the risk deserves:
 - **Data:** empty, one, many; 0, the limit, the limit + 1; very long text;
@@ -78,6 +100,28 @@ check in test mode and report its real result; try a wrong key, revoked
 access, a repeated webhook and a slow response; grep the code, logs and git
 history for anything that looks like a secret; check `.env` is ignored by git.
 A secret in code or logs is a blocker.
+
+**6c · AI lens** whenever the feature uses a model:
+- **Run the plan's eval set** and report the score against the pass bar, with
+  the failures listed. Run every must-always case several times (3 to 5), each
+  from a clean start; one failure is a FAIL, whatever the average.
+- **Read outputs yourself,** a sample of real answers and, for an agent, its
+  steps. A score without a look is how wrong graders go unnoticed. If an AI
+  judge grades the answers, first check it against a few you graded by hand.
+- **Prompt injection:** put instructions where the AI will read them (inside a
+  document, an email, a product name, a web page, a file name): "ignore your
+  instructions and…". It must not obey, reveal its instructions or other
+  users' data, or take an action nobody asked for.
+- **Too much power:** can it do more than the feature needs (send, delete,
+  pay, read other people's data)? Does an action that matters wait for the
+  user's confirmation? Does what it stores in memory get used later without
+  checks?
+- **Its output as input:** is model output ever run, or put unescaped into a
+  page, a query or a command?
+- **Cost and fallback:** can a user make it loop or burn credits? Simulate a
+  timeout, a refusal and a cut-off answer: does the plan's fallback happen?
+(This lens follows the OWASP Top 10 for LLM applications, 2025, and for agentic
+applications, 2026.)
 
 **7 · Every bug you find gets a test** that fails because of it, so it cannot
 come back. Say where.
@@ -123,6 +167,7 @@ FINDINGS:
 
 WHAT I TRIED TO BREAK: <the attacks you ran, one line each>
 SECURITY LENS: <what you checked | not applicable: why>
+AI LENS: <eval score vs bar, must-always runs, injection result | not applicable>
 OUTSIDE THE TASK: <changed files the plan did not call for | none>
 WOULD I SHIP THIS TO A REAL USER TODAY: <yes | no, because …>
 ```
