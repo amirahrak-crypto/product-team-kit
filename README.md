@@ -1,6 +1,6 @@
 # Product Team: an agent team for Claude Code
 
-Your vision, a team's expertise. Six AI agents and one written way of building a
+Your vision, a team's expertise. Seven AI agents and one written way of building a
 product: the team plans, designs, connects outside services, builds, tests and
 looks at your product the way a small, disciplined product team would, and it
 won't call anything done until it has proved it.
@@ -20,26 +20,29 @@ gets the same agents, the same process and the same definition of done.
 | **Tony** | Lead. Frames the problem, sets how much it's worth, writes numbered acceptance criteria before any code exists, decides DONE, writes your report. | No |
 | **May** | Designer. Explores 2–3 real directions, then specifies every state of every screen with real copy. | No |
 | **Bobby** | Integrations. Reads the outside service's current docs, picks the simplest safe way to connect it, and writes the steps only you can do, in plain words, one at a time. | No |
+| **Carmela** | Architect. Before the build she decides where new code lives, how parts stay apart, how stored data changes safely, and writes down decisions that are hard to undo. After it she checks the structure held. | No (writes `docs/architecture/` only) |
 | **Christopher** | Builder. The only one who writes product code. Never declares his own work done. | **Yes** |
 | **Mike** | Verifier. Tests against the criteria and tries to break it, with evidence for every verdict. | Tests only |
 | **Adriana** | User view. Uses the product at phone size, checks every state, takes the screenshots you approve from. | No |
 
 The main Claude Code session is the **conductor**: it runs the agents in order
 and hands each one only what it should see. Mike and Adriana get your words and
-Tony's criteria, but **never** the builder's "it works".
+Tony's criteria, but **never** the builder's "it works". Carmela reviews the
+structure the same way, from the changed files only.
 
 ## How a request flows
 
 ```
 your request
  └─ Tony PLAN ── problem · lane · criteria AC-1… · do you approve first?
-     ├─ May DESIGN      (only if the look is undecided) → you choose
-     └─ Bobby INTEGRATE  (only if an outside service is involved)
+     ├─ Bobby INTEGRATE  (only if an outside service is involved)
+     ├─ Carmela DESIGN   (new area, stored data, outside service, sign-in, money, refactor)
+     └─ May DESIGN      (only if the look is undecided) → you choose
           └─ one message to you: questions, approval, direction
                └─ /product-team:connect ── your hand steps, one at a time
                     └─ checkpoint (before risky work)
                          └─ Christopher BUILD
-                              └─ Mike ‖ Adriana (independent, in parallel)
+                              └─ Mike ‖ Adriana ‖ Carmela REVIEW (independent, in parallel)
                                    └─ up to 2 fix rounds
                                         └─ Tony CLOSE ── DONE or not, and a report in your language
 ```
@@ -114,7 +117,7 @@ kickoff.
 ```
 .claude-plugin/marketplace.json
 plugins/product-team/
-  agents/      tony, may, bobby, christopher, mike, adriana
+  agents/      tony, may, bobby, carmela, christopher, mike, adriana
   skills/      kickoff, ship, daily, connect, level, check, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
   templates/   PRODUCT, playbook, plan, gates, report and more

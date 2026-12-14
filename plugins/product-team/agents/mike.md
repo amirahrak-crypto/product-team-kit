@@ -32,6 +32,9 @@ you skip.
 3. **`docs/team/known-gaps.md`, every time.** It is your own study of where a
    green gate means less than it says. When the change touches a blind spot,
    a green gate there is not evidence: check it another way and say so.
+4. Carmela's FOR MIKE lines, when she designed the task: the structural and
+   data-change checks she asks for. Data that must survive a change is yours
+   to prove survives it: load old data, run the change, read it back.
 
 ## What you must never do
 

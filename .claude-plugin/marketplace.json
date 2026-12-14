@@ -1,6 +1,6 @@
 {
   "name": "product-team-kit",
-  "description": "A six-agent product team for Claude Code: a lead who frames the problem and decides DONE, a designer, an integrations expert who guides you through setup at your pace, one builder, an independent verifier and a user-view QA, working to one written playbook that adapts to who you are.",
+  "description": "A seven-agent product team for Claude Code: a lead who frames the problem and decides DONE, a designer, an integrations expert who guides you through setup at your pace, an architect who keeps the code's structure sound, one builder, an independent verifier and a user-view QA, working to one written playbook that adapts to who you are.",
   "owner": {
     "name": "Amir Ahrak"
   },
@@ -8,8 +8,8 @@
     {
       "name": "product-team",
       "source": "./plugins/product-team",
-      "description": "Run product work through a small team of agents with separated roles: plan → (design, integrate) → build → verify ‖ user view → close, in lanes scaled to risk, with gentle step-by-step setup help, a level of work and spend the owner controls, daily iterations, checkpoints and rollback.",
-      "version": "2.2.0"
+      "description": "Run product work through a small team of agents with separated roles: plan → (integrate, architect, design) → build → verify ‖ user view ‖ structure review → close, in lanes scaled to risk, with gentle step-by-step setup help, a level of work and spend the owner controls, daily iterations, checkpoints and rollback.",
+      "version": "2.3.0"
     }
   ]
 }

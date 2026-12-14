@@ -26,7 +26,10 @@ What the change is meant to do: **$ARGUMENTS**
 3. **Check.** Call `product-team:mike` with: the owner's description, the plan
    file path, the list of changed files, and how to run the product (from
    `docs/team/gates.md`). Call `product-team:adriana` too, in the same message,
-   if any changed file affects what a user sees.
+   if any changed file affects what a user sees, and `product-team:carmela` with
+   `MODE: REVIEW` and no design note (she reviews against
+   `docs/architecture/rules.md` and the existing structure) if the change adds a
+   module, a dependency or a data change, or the level is thorough.
 4. **Close.** Call Tony in `MODE: CLOSE` with everything. There is no builder
    summary; say so.
 5. **Tell the owner** the verdict, every blocker and serious finding, the

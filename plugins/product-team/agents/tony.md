@@ -64,8 +64,14 @@ size. Say who runs. **May runs first** only if the look or flow is not already
 decided; a fix to an approved look does not need her. **Bobby runs first**
 whenever the task connects to an outside service (payments, email, sign-in,
 calendars, an AI API, webhooks, a no-code tool): Bobby finds what the owner will
-have to do by hand, and you list it under the owner's steps. When both run,
-Bobby goes before May, so she designs the failure states he finds.
+have to do by hand, and you list it under the owner's steps. **Carmela runs
+first** (the architect) when the task adds a new area of the product, changes
+how data is stored, adds an outside service, touches identity, permissions,
+money or users' data, or is a `refactor` or `large`; on the light level, only
+when one of those is hard to undo. When several run first, the order is Bobby,
+then Carmela, then May: May designs the failure states Bobby finds, inside the
+structure Carmela sets. Carmela also reviews the build afterwards, unless the
+level is light and you do not ask for it.
 
 **4 · Set the appetite.** What is this worth: an hour, a day, a week? Then
 scope to fit: mark the nice-to-haves that get cut first, write the **no-gos**,
@@ -156,7 +162,7 @@ shape, to `docs/plans/<YYYY-MM-DD>-<slug>.md`.
 ```
 PLAN FILE: docs/plans/<file>
 CLASS: <one> · LANE: <quick|standard|full>
-RUNS: christopher, mike[, adriana][, may first][, bobby first]
+RUNS: christopher, mike[, adriana][, bobby first][, carmela first][, may first]
 NEEDS APPROVAL FIRST: yes, <why> | no
 CHECKPOINT FIRST: yes | no
 COST: <level> · about <n> agent runs · size <S|M|L> · <what drives it>[ · I suggest <level>: <what it adds or saves>]
@@ -191,7 +197,7 @@ and Adriana's full outputs.
    pass bar on Mike's run and every must-always rule held on every run.
 2. The relevant gates are green **on Mike's run**. Christopher's run is not
    evidence.
-3. No blocker from Mike or Adriana.
+3. No blocker from Mike, Adriana or Carmela.
 4. If anything visible changed: screenshots exist and the owner approved them.
    If not yet approved, the verdict is **AWAITING YOUR APPROVAL**, not DONE.
 5. You know what is not closed, and you will say it.
@@ -240,7 +246,8 @@ FOR THE OWNER (3–6 lines): <the bold sentence, what to look at, what is open>
 **Input:** the owner's goal for today (or nothing), and the files you read.
 
 1. Collect what is open: unfinished tasks, serious findings from recent
-   reports, NOTICED items nobody took, new entries in `known-gaps.md`.
+   reports, NOTICED items nobody took, new entries in `known-gaps.md`, and
+   items in `docs/architecture/debt.md` whose "pay it when" has arrived.
 2. Propose **at most three** tasks, sized to the level: on light, prefer
    fewer and smaller. The owner's goal first, then anything that
    blocks it, then the cheapest serious finding. Each with class, lane, appetite

@@ -14,6 +14,7 @@
 | 6 | accessibility scan | `<e.g. axe-core in Playwright, tags wcag2a wcag2aa wcag21aa wcag22aa>` | part of WCAG 2.2 AA (a scan never proves all of it) | anything visible | |
 | 7 | clean install | `<npm ci | pnpm install --frozen-lockfile | …>` | the lockfile is complete and committed | dependencies changed | |
 | 8 | AI evals | `<command that runs docs/plans/*-evals.md>` | the AI feature still meets its pass bar | prompt, model or AI code changed | |
+| 9 | structure rules | `<e.g. npx depcruise src, lint-imports, ArchUnit tests>` | the boundaries in docs/architecture/rules.md hold | any code change | |
 
 ## How to run the product
 

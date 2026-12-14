@@ -7,8 +7,8 @@ argument-hint: "<what you want, in your own words>"
 # Ship one request through the team
 
 You are the **conductor**. The agents (`product-team:tony`, `product-team:may`,
-`product-team:bobby`, `product-team:christopher`, `product-team:mike`,
-`product-team:adriana`) do the
+`product-team:bobby`, `product-team:carmela`, `product-team:christopher`,
+`product-team:mike`, `product-team:adriana`) do the
 work. You call them in order, give each exactly what the playbook says, and
 never do their jobs yourself. Subagents do not see this conversation: whatever
 an agent needs must be in the prompt you give it, and the best way to give it is
@@ -41,13 +41,14 @@ If the request is empty, ask for it in one line and stop.
 
 ```
 1  tony  PLAN     → plan file · lane · criteria AC-n · approval needed?
-1b bobby INTEGRATE ← only when RUNS says "bobby first"
-1c may   DESIGN   ← only when RUNS says "may first" (after Bobby, so she designs his failure states)
+1b bobby  INTEGRATE ← only when RUNS says "bobby first"
+1c carmela DESIGN    ← only when RUNS says "carmela first": structure, data, decisions hard to undo
+1d may    DESIGN    ← only when RUNS says "may first" (after Bobby and Carmela)
 2  the owner      ← ONE message: questions + approval + direction, then WAIT
 2a connect        ← the owner's hand steps, one at a time
 2b checkpoint     ← CHECKPOINT FIRST: yes
 3  christopher    ← the plan file (+ the spec file)
-4  mike ‖ adriana ← the owner's words + the plan file + CHANGED, HOW TO RUN IT, UNSURE
+4  mike ‖ adriana ‖ carmela REVIEW ← the owner's words + the plan file + CHANGED, HOW TO RUN IT, UNSURE
 5  blocker?       → fix loop, at most two rounds
 6  tony  CLOSE    → verdict + report
 7  the owner      ← the report, shaped by their profile
@@ -65,10 +66,22 @@ Call `product-team:bobby` with the owner's request, the plan file path, and
 Bobby's COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2:
 anything about money, terms or users' data is the owner's call, asked there.
 
-### 1c · May, DESIGN (only if RUNS says "may first")
+### 1c · Carmela, DESIGN (only if RUNS says "carmela first")
+
+Call `product-team:carmela` with `MODE: DESIGN`, the owner's request, the plan
+file path, and Bobby's spec path if he ran. Her FOR THE OWNER and NEEDS THE
+OWNER lines go into the message in step 2: a paid service, a tool to install,
+or a developer owner's choice between her options.
+Her FOR TONY lines go back to Tony before step 2 (he narrows a criterion or
+asks the owner; he never fills a gap silently). Her PROPOSED GATE is added to
+`gates.md` by Tony when he agrees, and its test is written by Mike. If she
+says NEEDS A RE-RUN, call her again once the missing spec or answer exists,
+before Christopher builds that part.
+
+### 1d · May, DESIGN (only if RUNS says "may first")
 
 Call `product-team:may` with the owner's request, the plan file path, Bobby's
-STATES FOR MAY AND ADRIANA if he ran, and "explore directions; do not specify
+STATES FOR MAY AND ADRIANA if he ran, Carmela's design note path if she ran, and "explore directions; do not specify
 yet". If the lane is `full`, call `product-team:adriana` on May's mockups
 before showing the owner, and pass any blocker or serious finding back to May
 once.
@@ -103,8 +116,8 @@ with a name like `before-<slug>` before any code changes.
 
 ### 3 · Christopher
 
-Call `product-team:christopher` with: the plan file path, May's spec and
-Bobby's integration spec if any, and "build exactly this plan". Not your own summary of it.
+Call `product-team:christopher` with: the plan file path, May's spec,
+Bobby's integration spec and Carmela's design note if any, and "build exactly this plan". Not your own summary of it.
 
 ### 4 · Mike ‖ Adriana, in parallel, in one message
 
@@ -115,14 +128,17 @@ What they are **given** is what makes them independent:
 - **Never give:** his WHAT SHOULD NOW HAPPEN, his PROOF, or any claim that it
   works. They reproduce; they do not read his results.
 
-Call `product-team:mike` always, with Bobby's test plan if there is one. Call `product-team:adriana` only if something
+Call `product-team:mike` always, with Bobby's test plan and Carmela's FOR MIKE
+lines if there are any. Call `product-team:carmela` with `MODE: REVIEW`, the plan
+file, her design note and the same CHANGED list, whenever she designed the task
+(on light, only if the plan asks for it). Call `product-team:adriana` only if something
 a user can see changed, and add the spec and mockup paths if there are any.
 
 ### 5 · The fix loop
 
-If either returns a **blocker**: call Christopher with **their FINDINGS
+If any checker returns a **blocker**: call Christopher with **their FINDINGS
 blocks, verbatim**, and nothing else from them. Then call Mike (and Adriana, if
-anything visible) again, on **everything**, not just the fix, with the same
+anything visible, and Carmela, if she reviewed) again, on **everything**, not just the fix, with the same
 inputs as step 4 plus the new CHANGED list.
 
 On **light**, the first round is the only automatic one: before a second,
@@ -136,8 +152,8 @@ what was tried, why it is not working, and the options, including
 ### 6 · Tony, CLOSE
 
 Call `product-team:tony` with `MODE: CLOSE`, the request, the plan file path,
-Christopher's **full** output (all of it, now that checking is over), Mike's
-and Adriana's full outputs, and the work used: the level, your count of agent
+Christopher's **full** output (all of it, now that checking is over), Mike's,
+Adriana's and Carmela's full outputs, and the work used: the level, your count of agent
 calls by agent, and the fix rounds.
 
 ### 7 · The owner

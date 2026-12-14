@@ -5,7 +5,7 @@
 
 **Class:** <tiny | bug | feature | large | backend | visual | refactor>
 **Lane:** <quick | standard | full>
-**Runs:** <christopher, mike[, adriana][, may first][, bobby first]>
+**Runs:** <christopher, mike[, adriana][, bobby first][, carmela first][, may first]>
 **Needs the owner's approval first:** <no | yes: why>
 **Checkpoint first:** <no | yes>
 **Level and cost:** <light | standard | thorough> · about <n> agent runs · size <S | M | L> · <what drives it>

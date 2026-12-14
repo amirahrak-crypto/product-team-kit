@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # Kick off the product team in this project
 
-The team (Tony, May, Bobby, Christopher, Mike, Adriana) works from a few files in the
+The team (Tony, May, Bobby, Carmela, Christopher, Mike, Adriana) works from a few files in the
 project. This skill writes them. It is safe to run again: it never overwrites a
 file that exists. It reports what is there and fills only what is missing. Run
 again to change *Working with the owner*, it edits only that section, after
@@ -76,8 +76,12 @@ Never overwrite an existing file.
 | `docs/team/user-view.md` | `user-view.md` | empty; Adriana fills it |
 | `docs/team/checkpoints.md` | `checkpoints.md` | empty log |
 | `docs/design/notebook.md` | `notebook.md` | only if the product has an interface |
+| `docs/architecture/overview.md` | `architecture/overview.md` | the parts you found in step 1 and what connects them, short |
+| `docs/architecture/rules.md` | `architecture/rules.md` | as is, plus any boundary the code already keeps |
+| `docs/architecture/debt.md` | `architecture/debt.md` | empty, or the structural problems you already see |
 
-Create `docs/plans/`, `docs/reports/`, `docs/design/specs/`, `docs/integrations/` and
+Create `docs/plans/`, `docs/reports/`, `docs/design/specs/`, `docs/integrations/`,
+`docs/architecture/decisions/` and
 `docs/screenshots/` (each with a `.gitkeep`).
 
 Append `${CLAUDE_PLUGIN_ROOT}/templates/claude-md-section.md` to `CLAUDE.md`

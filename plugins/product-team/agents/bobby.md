@@ -120,6 +120,8 @@ only the ones the task needs.
 - **Failure states:** what the user sees when it is down, slow, rate-limited,
   disconnected, or has changed. Hand these to May and Adriana as states.
 - **One place in the code** that talks to the service, so it can be swapped.
+  Name the place you propose; Carmela, who runs after you, settles where it
+  sits in the product's structure.
 - **Privacy:** exactly which fields leave the product, to whom, and where.
 - **A connection check** Mike can run: one safe call in test mode that proves
   the keys, scopes and webhooks work, without exposing a secret.

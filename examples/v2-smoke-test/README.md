@@ -58,3 +58,46 @@ Gaps found and fixed: what counts as an agent run; that the safety floor lifts
 depth and model, not fix rounds; a per-part estimate; outside fees are Bobby's,
 in money; how to recommend a level; how an owner tells a subscription from an
 API key in `/usage`.
+
+## v2.3 architect test (2026-12-14)
+
+From v2.3 the plugin installs 7 agents and 8 skills.
+
+- **Carmela, `MODE: DESIGN`, standard,** on the same "remember my split
+  settings, and add a login" plan: one module (`usual.js`) is the only code
+  that touches phone storage, with one validator that reuses `split()` rather
+  than copying its rules. The stored format is versioned and readers are
+  tolerant (ADR 0001). Sign-in is framed for Part B and waits for Bobby's spec
+  and the owner's yes (ADR 0002). Her owner lines were in plain Hebrew. She
+  also found that one criterion cannot pass with today's arithmetic, and that
+  the page tests would break on a new module. Files in
+  `artifacts/v2.3-architect/architecture/`.
+- **Carmela, `MODE: REVIEW`,** on a planted Part A build with five problems
+  (`artifacts/v2.3-architect/planted-change.diff`):
+  - **Found all five:** a save that deletes the old value before it checks
+    anything (blocker), a stored format other than the ADR's (blocker), no
+    guard on storage, the page writing to storage itself and saving the bill
+    the plan forbids, and validation copied from `split.js`.
+  - **Also found:** the public functions differ from the note, Save ignores a
+    red card, the page tests now fail, a status line uses `innerHTML`, and gate
+    1 checks only `split.js`.
+  - **Verdict:** FAIL.
+
+Gaps found and fixed:
+- When she is called but not listed in the plan.
+- What to do when Bobby's spec is not there yet (NEEDS A RE-RUN).
+- Designing only what the owner has approved.
+- Unknown figures are written as unknown.
+- A conditional ADR stays `proposed`.
+- She proposes a gate rather than writing `gates.md`, preferring a
+  no-dependency test.
+- A FOR TONY line for problems in the plan, and for visible behaviour that
+  falls out of a data decision.
+- In REVIEW:
+  - a hand check when there is no gate;
+  - a FOR OTHERS line;
+  - severity rows for unhandled errors and a front door that differs from the
+    note;
+  - structure, not criteria;
+  - read-only probes allowed;
+  - Tony speaks to the owner.

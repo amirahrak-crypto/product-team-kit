@@ -143,3 +143,33 @@ Checked in December 2026 against the Claude Code docs.
   <https://code.claude.com/docs/en/costs>
 - → The kit leaves the agents' `model` field empty (so the owner's own model
   choice holds on standard) and passes model and effort per call by level.
+
+## Architecture (v2.3)
+
+- **AI-assisted code drifts toward copies, not structure.** GitClear's 2026
+  study of changed lines found duplicated blocks up 81% and moved (refactored)
+  code down from 21% in 2022 to under 4% in 2026, with copy/paste and
+  error-masking code rising.
+  <https://www.gitclear.com/the_ai_code_quality_maintainability_gap>
+- **AI amplifies what is already there.** DORA's 2025 report finds AI raises
+  throughput and instability together, and names a modular, decoupled
+  architecture among the seven capabilities that let teams benefit.
+  <https://dora.dev/dora-report-2025/>
+- **Decisions written down, briefly.** MADR is the common lightweight ADR
+  format: context, options, decision, consequences.
+  <https://adr.github.io/madr/>
+- **One deployable, clear modules, enforced boundaries.** A modular monolith
+  first; boundaries checked by a tool rather than by memory
+  (dependency-cruiser for JS/TS, import-linter for Python, ArchUnit or
+  Spring Modulith for the JVM), as fitness functions in CI.
+  <https://github.com/sverweij/dependency-cruiser> ·
+  <https://import-linter.readthedocs.io/> · <https://www.archunit.org/>
+- **Data changes that can be undone:** expand, migrate, then contract.
+  <https://martinfowler.com/bliki/ParallelChange.html>
+- **Security by design:** STRIDE as a short set of questions per new boundary.
+  <https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats>
+- **A map people read:** C4's context and container levels, drawn in mermaid
+  so it lives in the repo. <https://c4model.com/>
+- → Carmela designs before the build only where structure is at stake, reviews
+  after it from the changed files, keeps `docs/architecture/` short, and
+  proposes a boundary gate instead of installing one.

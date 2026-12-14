@@ -11,7 +11,7 @@ meant for the owner.
 
 ## The team
 
-Six agents with separated powers. A report always says who did what: "Tony
+Seven agents with separated powers. A report always says who did what: "Tony
 handed it to Christopher, Mike sent it back with one blocker" is something the
 owner can follow; "the second agent returned" is not.
 
@@ -20,6 +20,7 @@ owner can follow; "the second agent returned" is not.
 | **Tony** | lead: frames the problem, sets the appetite, writes acceptance criteria, decides DONE, writes the report, plans the day | plans, reports, status only | every task |
 | **May** | designer: flows, every state, real copy, the design language | mockups, specs, `docs/design/`, **never product code** | when the look or flow is not decided |
 | **Bobby** | integrations: reads the service's current docs, picks the path, writes the build spec and the owner's step-by-step script | `docs/integrations/`, **never product code** | when the task connects to an outside service |
+| **Carmela** | architect: where code goes, the boundaries, the data model and how it changes safely, the decisions that are hard to undo; then reviews whether the build kept that shape | `docs/architecture/`, **never product code** | new areas, stored data, outside services, identity, permissions, money, users' data, refactors |
 | **Christopher** | builder | **product code** (the only one) | every task |
 | **Mike** | verifier: tests it against the criteria and tries to break it | **tests only**, plus `known-gaps.md` | every task |
 | **Adriana** | user view: uses it at phone size like a real user, photographs every state | screenshots and `user-view.md` | when anything a user sees changed |
@@ -50,8 +51,8 @@ mistake it prevents.
 | --- | --- | --- |
 | **direct** | a question, an explanation, a copy change the owner dictated word for word | the conductor answers or does it, and says so. No agents. |
 | **quick** | `tiny`, a small `bug`, a narrow `visual` | Tony (short plan) → Christopher → Mike (quick) [+ Adriana if visible] → Tony |
-| **standard** | `feature`, a `bug` with logic, `refactor`, `backend` | the full flow below; May only if the look is undecided |
-| **full** | `large`, or anything touching identity, permissions, money or users' data | the full flow, a checkpoint first, May if anything visible is new, Mike's security lens |
+| **standard** | `feature`, a `bug` with logic, `refactor`, `backend` | the full flow below; Carmela when structure or data is at stake, May only if the look is undecided |
+| **full** | `large`, or anything touching identity, permissions, money or users' data | the full flow, a checkpoint first, Carmela, May if anything visible is new, Mike's security lens |
 
 ## How a task flows
 
@@ -59,13 +60,15 @@ mistake it prevents.
 1  tony  PLAN     → problem · lane · appetite · criteria (AC-1…) · approval needed?
 1b bobby   INTEGRATE ← only when an outside service is involved
                   → build spec + the owner's steps + a test plan for Mike
-1c may   DESIGN   ← only when the look or flow is not decided (after Bobby)
+1c carmela DESIGN ← only when structure or data is at stake
+                  → design note + records of hard-to-undo decisions + map and rules kept current
+1d may   DESIGN   ← only when the look or flow is not decided (after Bobby and Carmela)
                   → 2–3 directions → the owner CHOOSES → May writes the spec
 2  approval needed? → ask the owner ONCE, everything batched, and WAIT
 2a connect         ← the owner's hand steps, one at a time (/product-team:connect)
 2b checkpoint      ← lane full, or data touched
-3  christopher    ← the plan FILE (+ May's spec file)
-4  mike ‖ adriana ← the owner's ORIGINAL words + the plan file
+3  christopher    ← the plan FILE (+ May's spec, Bobby's spec, Carmela's design note)
+4  mike ‖ adriana ‖ carmela REVIEW ← the owner's ORIGINAL words + the plan file
                     + Christopher's CHANGED, HOW TO RUN IT and UNSURE
                     — never his "what should now happen" or his proof
 5  blocker? → christopher gets the findings verbatim → both re-check EVERYTHING
@@ -88,8 +91,10 @@ A handoff that is missing a field is sent back, not guessed at.
 | owner → Tony | the request, verbatim |
 | Tony → everyone | **the plan file**: problem, lane, appetite and no-gos, risks, criteria `AC-n` in Given/When/Then, MUST NOT CHANGE, assumptions, areas, gates |
 | Bobby → Christopher, Mike, the owner | **the integration spec** (auth, scopes, secrets, retries, webhooks, failure states), **the owner's steps** (one action each, plain words, what they'll see, detours), **the test plan** (a safe connection check) |
+| Carmela → Christopher, Mike | **the design note**: where each piece goes, the boundaries, the data and how it changes reversibly, security rules on the new surface, cost to run, when it must change, what was rejected; plus a record for each hard-to-undo decision |
 | May → Christopher | **the spec file**: every screen in its states, real copy, the flow (entries, exits, back, undo), tokens, the reason for each decision, what is out of scope |
 | Christopher → Mike/Adriana | CHANGED (files) · HOW TO RUN IT · UNSURE. The conductor withholds his WHAT SHOULD NOW HAPPEN and his PROOF, so the checkers reproduce rather than read. |
+| Carmela REVIEW → Tony | a verdict, whether the design note was followed, the boundary check's real output, findings with the structural fix |
 | Mike/Adriana → Tony | a verdict per `AC-n` (PASS / FAIL / NOT TESTED) with evidence, findings in the bug format, what was not checked and why |
 | Tony → owner | the report, shaped by *Working with the owner* |
 
@@ -114,6 +119,7 @@ and an effort for that call.
 | **May's directions** | 1, with the reason | 2 | 3, and Adriana reviews the mockups first |
 | **Mike** | the gates, the real flow, the attacks the risks call for | everything in his prompt | + a planted-bug check and repeated runs on every task |
 | **Adriana** | changed screens at 375, changed states only | every state at 375 and 320 | + dark mode, settings, and a scan of every state |
+| **Carmela** | designs only hard-to-undo tasks; reviews only if the plan asks | designs when the plan lists her, reviews what she designed | designs and reviews every standard and full task, a record for every notable choice |
 | **fix rounds** | 1, then the owner decides whether to pay for another | 2 | 2 |
 | **AI eval set** | 20 cases, must-always rules run 2 times | 30–40 cases, 3 runs | 50 cases, 5 runs |
 | **roughly** | about half of standard | | about two to three times standard |

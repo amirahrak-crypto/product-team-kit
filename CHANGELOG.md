@@ -1,5 +1,34 @@
 # Changelog
 
+## 2.3.0 · 2026-12-14
+
+**A seventh agent: Carmela, the architect.**
+
+- **Carmela DESIGN** runs after Tony's plan (and after Bobby, before May)
+  when a task adds a new area, changes stored data, adds an outside service,
+  touches identity, permissions or money, or is a refactor or large. She writes
+  a short design note: where the code goes, the boundaries between parts, how
+  stored data changes safely (expand, then contract, with a way back),
+  security by design, when it stops scaling, what it costs to run, and the
+  options she turned down. Decisions that are hard to undo get an ADR.
+- **Carmela REVIEW** runs beside Mike and Adriana, from the changed files only,
+  never the builder's account: the note was followed, boundaries held, no copied
+  code, data changes are safe, nothing unasked was added, errors fail closed.
+- **New files in a project:** `docs/architecture/overview.md` (a one-page map),
+  `rules.md` (which part may use which), `debt.md` (shortcuts taken and when to
+  pay them back) and `decisions/` (ADRs). Templates in `templates/architecture/`.
+- **Gate 9, structure rules:** a boundary check (dependency-cruiser,
+  import-linter or ArchUnit) that Carmela proposes; installing it is the
+  owner's call.
+- **Levels:** on light she designs only what is hard to undo; on standard she
+  designs when the plan calls for it and reviews what she designed; on thorough
+  she designs and reviews every standard or full task. Identity, permissions,
+  money and users' data get at least standard.
+- **Owner types:** for a non-technical owner she picks managed, boring
+  technology and explains in one line; a developer gets two options and chooses.
+- `/product-team:check` can ask Carmela for a structure review against
+  `rules.md`. Tony's DAY plan picks up debt whose time has come.
+
 ## 2.2.0 · 2026-12-14
 
 **You control how much the team works, and so what it costs you.**
