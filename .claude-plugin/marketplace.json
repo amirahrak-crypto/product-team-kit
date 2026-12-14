@@ -1,0 +1,14 @@
+{
+  "name": "product-team-kit",
+  "description": "A five-agent product team for Claude Code: a lead who plans and decides DONE, one builder, an independent verifier, a UX/visual QA, and a designer — working to one written playbook.",
+  "owner": {
+    "name": "Amir Ahrak"
+  },
+  "plugins": [
+    {
+      "name": "product-team",
+      "source": "./plugins/product-team",
+      "description": "Run product work through a small team of agents with separated roles: plan → (design) → build → verify ‖ UX check → close, with daily iterations, checkpoints and rollback."
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tip Split</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 0; padding: 24px; background: #faf7f2; color: #222; }
+  h1 { font-size: 22px; margin: 0 0 16px; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input { width: 100%; box-sizing: border-box; font-size: 18px; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+  .result { margin-top: 20px; padding: 16px; background: #fff; border-radius: 12px; }
+  .big { font-size: 28px; font-weight: 700; }
+  .error { color: #b00020; }
+  /* The checkbox row is a whole-width tap target; the general input rule would
+     stretch the box itself to 100%. */
+  .check { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 16px 0 0; cursor: pointer; }
+  .check input { width: 22px; height: 22px; margin: 0; padding: 0; flex: none; }
+</style>
+</head>
+<body>
+  <h1>Tip Split</h1>
+  <label for="total">Bill total</label>
+  <input id="total" type="number" inputmode="decimal" value="186.40">
+  <label for="people">People</label>
+  <input id="people" type="number" inputmode="numeric" value="4">
+  <label for="tip">Tip %</label>
+  <input id="tip" type="number" inputmode="decimal" value="12">
+  <!-- autocomplete="off" so a browser restoring form state on reload can't start it switched on. -->
+  <label class="check"><input id="round" type="checkbox" autocomplete="off"> Round up to whole numbers</label>
+  <div class="result" id="result" aria-live="polite"></div>
+<script type="module">
+  import { split, roundUpShares } from './split.js';
+  const $ = (id) => document.getElementById(id);
+  function render() {
+    try {
+      if ($('round').checked) return renderRounded();
+      const r = split(parseFloat($('total').value), parseInt($('people').value, 10), parseFloat($('tip').value));
+      $('result').innerHTML =
+        `<div>Each person pays</div><div class="big">${r.perPerson.toFixed(2)}</div>` +
+        `<div>Tip ${r.tip.toFixed(2)} · Total ${r.grand.toFixed(2)}</div>`;
+    } catch (e) {
+      $('result').innerHTML = `<div class="error">${e.message}</div>`;
+    }
+  }
+  // Called inside render()'s try, so invalid inputs show the same errors as when it's off.
+  function renderRounded() {
+    const r = roundUpShares(parseFloat($('total').value), parseInt($('people').value, 10), parseFloat($('tip').value));
+    const added = r.extra > 0 ? `Rounding up adds ${r.extra.toFixed(2)} to the tip` : 'Already whole, so rounding up adds nothing';
+    $('result').innerHTML =
+      `<div>Each person pays</div><div class="big">${r.perPerson.toFixed(0)}</div>` +
+      `<div>Tip ${r.tip.toFixed(2)} · Total ${r.grand.toFixed(2)}</div>` +
+      `<div>${added}</div>`;
+  }
+  ['total', 'people', 'tip'].forEach((id) => $(id).addEventListener('input', render));
+  $('round').addEventListener('change', render);
+  render();
+</script>
+</body>
+</html>
