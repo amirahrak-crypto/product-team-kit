@@ -1,0 +1,65 @@
+diff --git a/docs/team/checkpoints.md b/docs/team/checkpoints.md
+index 8d5fa1f..99bb11c 100644
+--- a/docs/team/checkpoints.md
++++ b/docs/team/checkpoints.md
+@@ -5,3 +5,4 @@
+ 
+ - **kickoff** · 2026-12-14 17:25 · `001c8fe0f4` · clean · team set up
+ - **before-round-up** · 2026-12-14 17:26 · `406fa4efbd` · included uncommitted changes · before the round-up task
++- **before-empty-tip** · 2026-12-15 00:29 · `3e505a4132` · included uncommitted changes · before the empty-tip task
+diff --git a/docs/team/known-gaps.md b/docs/team/known-gaps.md
+index 9f51ffc..c2f879b 100644
+--- a/docs/team/known-gaps.md
++++ b/docs/team/known-gaps.md
+@@ -17,3 +17,9 @@
+   Inputs with more than 2 decimals, or so large they overflow (tip % in the
+   hundreds of digits), are outside them: the switch-on card can print `NaN`
+   there. See the `todo` test in `round-up.test.mjs`.
++- Since 2026-12-15 an empty Tip % field means "No tip". The page reads the
++  field's raw value, so in a real browser anything a `type="number"` field
++  cannot parse (a lone "-" while typing "-5", "abc" in Firefox, "2,5" in some
++  locales) also reads as empty and shows the No-tip card instead of an error.
++  `page.test.mjs`'s stand-in DOM hands the script the raw text, so it cannot
++  see this. Check on a real phone; telling the two apart needs `validity.badInput`.
+diff --git a/docs/team/status.md b/docs/team/status.md
+index 506d14e..4bc5009 100644
+--- a/docs/team/status.md
++++ b/docs/team/status.md
+@@ -5,3 +5,6 @@ One screen: bill total, people and tip %, and each person's share with the tip
+ and grand total. Two unit tests.
+ 
+ ## Log
++
++### 2026-12-15
++- Empty tip shows "No tip" under the total (light, solo mode) · AWAITING YOUR APPROVAL (no browser: AC-8 not tested) · docs/reports/2026-12-15-empty-tip-no-tip.md
+diff --git a/docs/team/user-view.md b/docs/team/user-view.md
+index f5d7ae2..da6b158 100644
+--- a/docs/team/user-view.md
++++ b/docs/team/user-view.md
+@@ -28,8 +28,11 @@ no button. The checkbox row is a full 44 px tap target, the whole label tappable
+ **What confuses or misleads (as of 2026-12-14).**
+ - The default screen does not add up: 4 × 52.19 = 208.76, the card says 208.77
+   (found by Tony; a separate bug task).
+-- Clearing the Tip field shows "tip cannot be negative" — the user typed nothing
+-  negative. Clearing Bill total shows "total must be more than zero", which is
++- ~~Clearing the Tip field shows "tip cannot be negative"~~ — changed
++  2026-12-15 (seen from source only, no browser): a cleared Tip field now gives
++  the share, "Total …" and "No tip" on the line under it. With round-up on, a
++  cleared tip works like 0 %, so the card says "Tip 1.60" while the Tip field is
++  empty; the "Rounding up adds 1.60 to the tip" line is what explains it. Clearing Bill total shows "total must be more than zero", which is
+   fine.
+ - Typing 2.5 in People quietly splits between 2 (`parseInt`), with no error;
+   the field still says 2.5.
+@@ -58,8 +61,10 @@ Any change to `index.html` or to what `split.js` returns is checked at
+ 2. Default inputs, round-up **on** (extra line showing an amount).
+ 3. Round-up on with an **already-whole share** (100, 4, 20 %) — the "nothing
+    added" line, which is the longest line on the card.
+-4. Round-up on (and off) with an **error**: People 0; Tip field cleared; Bill
+-   field cleared.
++4. Round-up on (and off) with an **error**: People 0; Bill field cleared; Tip -1.
++4b. **Tip field cleared** (since 2026-12-15): off → the No-tip card ("Total …"
++   then "No tip"); on → the 0 % round-up card. Also type "-5" slowly: the field
++   reads empty for a moment (see `known-gaps.md`).
+ 5. **Long numbers**: a 7-digit bill (1234567.89, 3, 15 %) — the Tip/Total line
+    and the big share must not overflow at 320.
+ 6. **10 people** (the top of the user's range) with a small bill, round-up on —

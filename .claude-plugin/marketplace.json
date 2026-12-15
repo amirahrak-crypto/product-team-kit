@@ -9,7 +9,8 @@
       "name": "product-team",
       "source": "./plugins/product-team",
       "description": "Run product work through a small team of agents with separated roles: plan → (integrate, architect, design) → build → verify ‖ user view ‖ structure review → close, in lanes scaled to risk, with gentle step-by-step setup help, a level of work and spend the owner controls, daily iterations, checkpoints and rollback.",
-      "version": "2.3.0"
+      "category": "productivity",
+      "homepage": "https://github.com/amirahrak-crypto/product-team-kit#readme"
     }
   ]
 }

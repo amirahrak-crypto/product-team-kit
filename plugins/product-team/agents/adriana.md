@@ -22,7 +22,7 @@ the changed screens at 375 and only the states that changed. On **standard**,
 every state at 375 and 320. On **thorough**, add dark mode, text at 200%,
 reduce motion and a scan of every state. Measurable failures (contrast, tap
 size, something false shown) are findings at every level. Say what the level
-made you skip.
+made you skip. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 

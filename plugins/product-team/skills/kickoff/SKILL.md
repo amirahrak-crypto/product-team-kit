@@ -1,8 +1,8 @@
 ---
 name: kickoff
-description: Set up the product team in this project. Learns who the owner is and how they want to work (solo non-technical founder, product person, developer or team), writes PRODUCT.md and the team's files under docs/team/, points CLAUDE.md at them, and takes a first checkpoint. Run once per project before the first /product-team:ship; safe to run again to change how the team works with the owner.
+description: "Sets up the product team in a project: learns who the owner is and how they want to work (non-technical founder, product person, developer or team), writes PRODUCT.md and the team's files under docs/team/, points CLAUDE.md (and AGENTS.md when the project has one) at them, and takes a first checkpoint. Use once per project before the first ship, or again to change how the team works with the owner (\"set up the team\", \"תקים את הצוות\")."
 argument-hint: "[one line about the product, optional]"
-disable-model-invocation: true
+license: MIT
 ---
 
 # Kick off the product team in this project
@@ -14,6 +14,9 @@ again to change *Working with the owner*, it edits only that section, after
 showing the change.
 
 What the owner said: **$ARGUMENTS**
+
+`${CLAUDE_PLUGIN_ROOT}` is this plugin's folder, two levels above this
+skill's folder. If it appears unexpanded (outside Claude Code), use that path.
 
 ## 1 · Look before you ask
 
@@ -74,18 +77,30 @@ Never overwrite an existing file.
 | `docs/team/status.md` | `status.md` | what exists today, in a few lines |
 | `docs/team/known-gaps.md` | `known-gaps.md` | blind spots you already see (no e2e test, only the happy path…) |
 | `docs/team/user-view.md` | `user-view.md` | empty; Adriana fills it |
-| `docs/team/checkpoints.md` | `checkpoints.md` | empty log |
 | `docs/design/notebook.md` | `notebook.md` | only if the product has an interface |
 | `docs/architecture/overview.md` | `architecture/overview.md` | the parts you found in step 1 and what connects them, short |
 | `docs/architecture/rules.md` | `architecture/rules.md` | as is, plus any boundary the code already keeps |
 | `docs/architecture/debt.md` | `architecture/debt.md` | empty, or the structural problems you already see |
 
+Copy, as they are, the shapes the agents fill in, so the project holds
+everything it needs and the owner can adjust them: `plan.md`, `report.md`,
+`notebook.md`, `architecture/design-note.md` and `architecture/adr.md`, into
+`docs/team/templates/` (keeping the `architecture/` folder).
+
 Create `docs/plans/`, `docs/reports/`, `docs/design/specs/`, `docs/integrations/`,
-`docs/architecture/decisions/` and
-`docs/screenshots/` (each with a `.gitkeep`).
+`docs/architecture/decisions/`, `docs/team/areas/` (one file per area of the
+product, written as the team learns it) and `docs/screenshots/` (each with a
+`.gitkeep`).
+
+Checkpoints need no file: they are git tags, listed with
+`/product-team:rollback` or `rollback.sh --list`.
 
 Append `${CLAUDE_PLUGIN_ROOT}/templates/claude-md-section.md` to `CLAUDE.md`
-(create it if missing), unless that section is already there.
+(create it if missing), unless that section is already there. If the project
+has an `AGENTS.md` (the open format that Codex, Cursor, VS Code and other
+agents read), add the same section there too, unless it is already there. Do
+not create an `AGENTS.md` unless the owner says they also work with one of
+those tools.
 
 ## 4 · First checkpoint
 
@@ -106,3 +121,5 @@ next:
 - `/product-team:level [light|standard|thorough]`: how much the team works, and
   how to see what it used (`/usage`)
 - `/product-team:checkpoint <name>` and `/product-team:rollback`: save and undo
+- `/product-team:start`: whenever they're unsure, where things stand and the
+  one next step

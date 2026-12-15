@@ -1,11 +1,14 @@
 # v2 smoke test: the upgraded agents on a real task
 
+> Recorded with kit versions 2.0 to 2.3 (section by section). Today the plugin
+> installs 7 agents and 9 skills.
+
 Run on 2026-12-14 against a copy of the `tip-split` demo app, with the v2 agent
 definitions. As in the v1 demo, the Claude Code CLI could not sign in inside the
 build container, so each agent's prompt (its `agents/*.md` body) ran as a
 subagent and the main session acted as conductor. The plugin itself was
 validated and installed with the real CLI (`claude plugin validate`,
-`claude plugin install`): 6 agents and 7 skills load.
+`claude plugin install`): at 2.0, its 6 agents and 7 skills loaded.
 
 **The request:** "If someone leaves the tip box empty, the app shows an error.
 It should just treat it as no tip."
@@ -61,7 +64,7 @@ API key in `/usage`.
 
 ## v2.3 architect test (2026-12-14)
 
-From v2.3 the plugin installs 7 agents and 8 skills.
+At 2.3 the plugin installed 7 agents and 8 skills.
 
 - **Carmela, `MODE: DESIGN`, standard,** on the same "remember my split
   settings, and add a login" plan: one module (`usual.js`) is the only code

@@ -173,3 +173,48 @@ Checked in December 2026 against the Claude Code docs.
 - → Carmela designs before the build only where structure is at stake, reviews
   after it from the changed files, keeps `docs/architecture/` short, and
   proposes a boundary gate instead of installing one.
+
+## Packaging and distribution (v2.4)
+
+What the market expects from a skill or plugin that strangers install, and
+what the kit does about each.
+
+- **Agent Skills is an open standard** (agentskills.io, published by Anthropic,
+  adopted by Claude, OpenAI Codex, VS Code and GitHub Copilot). A skill is a
+  folder with `SKILL.md`: `name` (lowercase, hyphens, matches the folder, max
+  64), `description` (max 1024, what it does and when to use it), optional
+  `license`, `compatibility`, `metadata`. Bodies stay short (under 500 lines),
+  detail goes to `references/` one level deep, loaded only when needed
+  (progressive disclosure). The kit: all nine skills pass, checked by
+  `tools/check-skills.py`; the solo-mode detail sits in
+  `skills/ship/references/`.
+  https://agentskills.io/specification
+- **Anthropic's authoring guidance:** third-person descriptions that name the
+  trigger, consistent terms, one default rather than many options, no
+  time-sensitive facts, and evaluations written before the skill is trusted,
+  tested on more than one model.
+  https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices
+- **Claude Code plugins and marketplaces:** a marketplace is a git repository
+  with `.claude-plugin/marketplace.json`; users install in one step with
+  `--marketplace owner/repo`; the version lives in one place (`plugin.json`);
+  outside marketplaces don't auto-update unless the user turns it on;
+  `claude plugin validate --strict` is the check for CI; `--scope project`
+  shares a plugin through `.claude/settings.json`.
+  https://code.claude.com/docs/en/plugin-marketplaces ·
+  https://code.claude.com/docs/en/plugins-reference
+- **Plugin evals:** `claude plugin eval` runs each case with and without the
+  plugin; a `tool_used: Skill` grader shows whether a description triggers on
+  real phrasing. https://code.claude.com/docs/en/plugin-evals
+- **Where plugins run:** skills load in Claude chat, Cowork and Claude Code;
+  agents and hooks are ignored in chat; a top-level `bin/` stops the plugin
+  installing in chat and Cowork (the kit has none). Hence solo mode.
+  https://claude.com/docs/plugins/platform-support
+- **Other apps:** Codex reads `.agents/skills/` from the working folder up to
+  the repository root and `~/.agents/skills/`; VS Code reads `.github/skills/`,
+  `.claude/skills/` and `.agents/skills/`. Copying the plugin's folders into
+  `.agents/` keeps the skills' relative paths working.
+  https://code.visualstudio.com/docs/agents/reference/agent-skills-reference
+- **AGENTS.md** is the open file most coding agents read for project rules
+  (now under the Linux Foundation's Agentic AI Foundation), so kickoff adds the
+  team's pointer there when a project has one. https://agents.md
+

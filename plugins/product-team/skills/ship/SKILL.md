@@ -1,7 +1,9 @@
 ---
 name: ship
-description: Run one product request through the whole team, end to end. Tony frames it and writes acceptance criteria, May designs if the look is undecided, Christopher builds, Mike and Adriana check independently, and Tony decides DONE and writes the owner's report. Use when the user asks the team to build, fix or change something in the product ("have the team…", "ship…").
+description: "Runs one product request through the whole team, end to end: the lead (Tony) frames it and writes acceptance criteria, the designer, integrations guide and architect step in where needed, the builder (Christopher) builds, the verifier (Mike) and user view (Adriana) check independently, and Tony decides DONE and writes the owner's report. Use when the owner asks the team to build, fix or change something in the product (\"have the team add…\", \"ship…\", \"תבנו לי…\")."
 argument-hint: "<what you want, in your own words>"
+license: MIT
+compatibility: Best in Claude Code or Cowork, where the team's agents run separately; elsewhere one assistant plays the roles in turn (solo mode).
 ---
 
 # Ship one request through the team
@@ -20,11 +22,21 @@ If the request is empty, ask for it in one line and stop.
 
 ## Before anything
 
+0. **Can you call the agents?** If you have no tool for calling subagents, or
+   calling `product-team:tony` fails with "not found" (Claude chat, other
+   apps), run the whole flow in solo mode: read `references/solo-mode.md` in
+   this skill's folder first and follow it at every step below.
 1. If `PRODUCT.md` or `docs/team/playbook.md` is missing, say in one line that
    the team is not set up here, and run the `product-team:kickoff` skill first.
-2. Read `docs/team/playbook.md` (the project's copy wins over this skill) and
-   *Working with the owner* in `PRODUCT.md`. Every message you write to the
-   owner follows that section: its language, its depth, how often it asks.
+2. Read `docs/team/playbook.md` (the project's copy wins over this skill and
+   over the agents' own defaults) and *Working with the owner* in `PRODUCT.md`.
+   Every message you write to the owner follows that section: its language, its
+   depth, how often it asks. If a section the flow relies on is missing (an
+   older setup: no *Working with the owner*, no level table), use the plugin's
+   `templates/` defaults for it and say so once in the report. If the project's
+   playbook carries an older version line than the plugin's
+   `templates/playbook.md` (or none), say once in the report that a newer
+   playbook exists and the project's copy was kept.
 3. **The level.** Take **Level** from *Working with the owner* (standard if
    blank). If the request itself names a level for this task ("light: …",
    "do this one thoroughly"), use that one for this task only. From the
@@ -63,18 +75,20 @@ and today's date. Keep his whole output.
 
 Call `product-team:bobby` with the owner's request, the plan file path, and
 "read the current docs, write the spec, the owner's steps and the test plan".
-Bobby's COST, OWNER-ONLY and NEEDS A DECISION go into the message in step 2:
-anything about money, terms or users' data is the owner's call, asked there.
+Bobby's COST, OWNER-ONLY, NEEDS A DECISION and DATA THAT LEAVES THE PRODUCT go
+into the message in step 2: anything about money, terms or users' data is the
+owner's call, asked there.
 
 ### 1c · Carmela, DESIGN (only if RUNS says "carmela first")
 
 Call `product-team:carmela` with `MODE: DESIGN`, the owner's request, the plan
-file path, and Bobby's spec path if he ran. Her FOR THE OWNER and NEEDS THE
+file path, and Bobby's spec path if Bobby ran. Carmela's FOR THE OWNER and NEEDS THE
 OWNER lines go into the message in step 2: a paid service, a tool to install,
 or a developer owner's choice between her options.
 Her FOR TONY lines go back to Tony before step 2 (he narrows a criterion or
-asks the owner; he never fills a gap silently). Her PROPOSED GATE is added to
-`gates.md` by Tony when he agrees, and its test is written by Mike. If she
+asks the owner; he never fills a gap silently). Her FOR CHRISTOPHER lines go to
+Christopher in step 3, her FOR MIKE lines and PROPOSED GATE to Mike in step 4
+(he adds the gate to `gates.md` and writes its test). If she
 says NEEDS A RE-RUN, call her again once the missing spec or answer exists,
 before Christopher builds that part.
 
@@ -82,11 +96,14 @@ before Christopher builds that part.
 
 Call `product-team:may` with the owner's request, the plan file path, Bobby's
 STATES FOR MAY AND ADRIANA if he ran, Carmela's design note path if she ran, and "explore directions; do not specify
-yet". If the lane is `full`, call `product-team:adriana` on May's mockups
+yet". If the lane is `full` or the level is thorough, call `product-team:adriana` on May's mockups
 before showing the owner, and pass any blocker or serious finding back to May
 once.
 
 ### 2 · One message to the owner (only if something needs them)
+
+If the request came from `daily` with the owner's answers already given, do
+not ask those again; use them.
 
 Combine into **one** message, in their language: Tony's FOR THE OWNER block,
 his QUESTIONS (each with its recommended answer), the approval he asked for and
@@ -117,9 +134,10 @@ with a name like `before-<slug>` before any code changes.
 ### 3 · Christopher
 
 Call `product-team:christopher` with: the plan file path, May's spec,
-Bobby's integration spec and Carmela's design note if any, and "build exactly this plan". Not your own summary of it.
+Bobby's integration spec, Carmela's design note and FOR CHRISTOPHER lines if
+any, and "build exactly this plan". Not your own summary of it.
 
-### 4 · Mike ‖ Adriana, in parallel, in one message
+### 4 · Mike ‖ Adriana ‖ Carmela, in parallel, in one message
 
 What they are **given** is what makes them independent:
 
@@ -129,15 +147,23 @@ What they are **given** is what makes them independent:
   works. They reproduce; they do not read his results.
 
 Call `product-team:mike` always, with Bobby's test plan and Carmela's FOR MIKE
-lines if there are any. Call `product-team:carmela` with `MODE: REVIEW`, the plan
-file, her design note and the same CHANGED list, whenever she designed the task
-(on light, only if the plan asks for it). Call `product-team:adriana` only if something
-a user can see changed, and add the spec and mockup paths if there are any.
+lines and PROPOSED GATE if there are any. Call `product-team:carmela` with
+`MODE: REVIEW`, the plan file, her design note and the same CHANGED list. Call `product-team:adriana` only if something
+a user can see changed, and add the spec and mockup paths, and Bobby's STATES
+FOR MAY AND ADRIANA, if there are any. Carmela reviews whenever she designed
+the task, or when RUNS says `carmela review` (on light, only then).
+
+After the checkers return, run `git diff --stat` and compare it with
+Christopher's CHANGED list: a product file changed by a checker is sent back to
+that checker and reverted, never kept. The checkers are told not to edit
+product code, and this is how that is checked.
 
 ### 5 · The fix loop
 
 If any checker returns a **blocker**: call Christopher with **their FINDINGS
-blocks, verbatim**, and nothing else from them. Then call Mike (and Adriana, if
+blocks, verbatim**, and nothing else from them. Carmela's FOR OTHERS lines go
+to the agent they name, at the same time. A finding Christopher DISPUTES stays
+open and goes to Tony at CLOSE. Then call Mike (and Adriana, if
 anything visible, and Carmela, if she reviewed) again, on **everything**, not just the fix, with the same
 inputs as step 4 plus the new CHANGED list.
 
@@ -152,15 +178,17 @@ what was tried, why it is not working, and the options, including
 ### 6 · Tony, CLOSE
 
 Call `product-team:tony` with `MODE: CLOSE`, the request, the plan file path,
-Christopher's **full** output (all of it, now that checking is over), Mike's,
-Adriana's and Carmela's full outputs, and the work used: the level, your count of agent
+Christopher's **full** output (all of it, now that checking is over, with
+anything he DISPUTED), Mike's, Adriana's and Carmela's full outputs, May's
+RULES I WOULD CHANGE if she ran, and the work used: the level, your count of agent
 calls by agent, and the fix rounds.
 
 ### 7 · The owner
 
 Show them Tony's FOR THE OWNER block and the report path. If the verdict is
 AWAITING YOUR APPROVAL, say exactly which screenshots to look at. Add one line
-to `docs/team/status.md` under today's date: the task, the verdict, the report.
+to `docs/team/status.md` under today's date: the task, the verdict, the report
+(you and Tony are the only writers of that file).
 When the owner approves, record it in `docs/team/decisions.md` when it settles
 something for the future.
 

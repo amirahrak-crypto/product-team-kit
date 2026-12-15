@@ -1,5 +1,68 @@
 # Changelog
 
+## 2.4.0 · 2026-12-15
+
+**Easy to install, start and use anywhere, to the market's standards.**
+
+- **A first-run guide, `/product-team:start`.** Looks at where the owner is
+  (is the team set up, can its agents run, is there git) and gives one next
+  step in the owner's language. It also fires on plain words such as "how do I
+  start" or "איך מתחילים".
+- **Skills to the Agent Skills standard.** Every description now says, in the
+  third person, what the skill does and when to use it, with the phrases owners
+  really use in English and Hebrew. Each skill has `license` and, where it
+  matters, `compatibility`. `kickoff`, `check` and `daily` can now start from
+  plain words; `rollback` still runs only when typed.
+- **Solo mode.** Where the team's agents can't run (Claude chat, Codex, VS Code
+  and Copilot), `ship`, `check` and `daily` play each role in turn from the
+  agents' own files, keep the separations that still work (criteria before
+  code, checks from a fresh read and fresh runs), and say in the report that
+  the checks weren't independent.
+- **Works outside Claude Code.** Paths fall back to the skill's own folder when
+  `${CLAUDE_PLUGIN_ROOT}` isn't set. Kickoff also adds the team's pointer to
+  `AGENTS.md` when a project has one. The README explains installing in Claude
+  chat and Cowork (marketplace or zip upload) and in apps that read
+  `.agents/skills/`.
+- **Install, update and remove in one place:** one-step install, update,
+  automatic updates, removal, team-wide install with `--scope project`, and
+  `TROUBLESHOOTING.md` in English and Hebrew.
+- **Manifest:** homepage, repository, documentation and support links, an
+  icon, and the version kept in `plugin.json` only (the marketplace entry no
+  longer repeats it, as the docs advise).
+- **Quality checks:** `evals/` with six cases (skills fire on real phrasing in
+  both languages, first-run and connect answers stay short and gentle, nothing
+  fires on an unrelated question), `tools/check-skills.py` for the Agent Skills
+  rules, and a GitHub workflow running both validators.
+
+**Built to a higher standard, inside and out.**
+
+- **A rollback keeps the team's memory.** Plans, reports, `docs/team/` and the
+  architecture decisions stay as they are, so the team remembers why it went
+  back. Rollback also refuses a detached HEAD and explains every outcome.
+- **Checkpoints write no file.** The tags are the record, so saving a
+  checkpoint no longer leaves the project changed. Names are checked the way
+  git checks them, and the scripts are written for macOS's bash 3.2.
+- **Clearer words.** The process lane once called "standard" is now
+  **normal**, so it is never confused with the standard level. The playbook
+  defines *sensitive areas* and the INCOMPLETE verdict, and carries a version
+  line; `ship` says once when a project's copy is older.
+- **Every handoff has a reader.** Each field an agent writes now has a named
+  step that uses it: Bobby's data notes reach the owner, Carmela's notes reach
+  Tony, Christopher and Mike, disputed findings go to Tony at close, and
+  Adriana reviews May's mockups on the full lane. After every check the
+  conductor compares `git diff` with the builder's list and reverts anything a
+  checker touched.
+- **The project gets its own templates** (`docs/team/templates/`), so the
+  agents work the same when the plugin's folder can't be reached.
+- **Documentation for people who build on it:** `docs/ARCHITECTURE.md` (layers,
+  ownership, the task flow, independence, extending the kit), six decision
+  records in `docs/decisions/`, `CONTRIBUTING.md`, a "what to use when" guide in
+  the README, and an examples index with a full solo-mode run.
+- **More checks in CI:** `tools/check-consistency.py` (agent and skill names,
+  counts, versions and links agree everywhere), shellcheck, and
+  `tools/test-scripts.sh`, which tests checkpoint and rollback on Linux and on
+  macOS.
+
 ## 2.3.0 · 2026-12-14
 
 **A seventh agent: Carmela, the architect.**

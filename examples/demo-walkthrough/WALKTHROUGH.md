@@ -1,5 +1,9 @@
 # Walkthrough: the team ships one feature on a tiny app
 
+> Recorded with kit version 1.0, when the team had five agents (Bobby and Carmela
+> came later) and called the owner "the founder". The flow and
+> the rules it shows are the same today.
+
 The test project is **Tip Split**, a one-page phone app that splits a restaurant bill. It started as two commits: the first version, then `/product-team:kickoff`. The founder then asked for one thing:
 
 > "Let me round each person's share up to a whole number so nobody has to deal with coins, and show how much extra tip that adds."

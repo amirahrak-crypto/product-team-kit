@@ -1,5 +1,7 @@
 # The team's playbook
 
+Playbook version: 2.4.0
+
 > This is the project's own copy. The owner may change it; **where it differs
 > from the plugin, this file wins.**
 
@@ -22,7 +24,7 @@ owner can follow; "the second agent returned" is not.
 | **Bobby** | integrations: reads the service's current docs, picks the path, writes the build spec and the owner's step-by-step script | `docs/integrations/`, **never product code** | when the task connects to an outside service |
 | **Carmela** | architect: where code goes, the boundaries, the data model and how it changes safely, the decisions that are hard to undo; then reviews whether the build kept that shape | `docs/architecture/`, **never product code** | new areas, stored data, outside services, identity, permissions, money, users' data, refactors |
 | **Christopher** | builder | **product code** (the only one) | every task |
-| **Mike** | verifier: tests it against the criteria and tries to break it | **tests only**, plus `known-gaps.md` | every task |
+| **Mike** | verifier: tests it against the criteria and tries to break it | **tests only**, plus `known-gaps.md` and new rows in `gates.md` | every task |
 | **Adriana** | user view: uses it at phone size like a real user, photographs every state | screenshots and `user-view.md` | when anything a user sees changed |
 
 The main session is the **conductor** (`/product-team:ship` runs it). Agents do
@@ -42,7 +44,16 @@ what this playbook says, and nobody marks their own homework.
 - **Loops are the most expensive way to fail.** Two fix rounds, then stop and
   re-plan with the owner.
 
+**Sensitive areas,** one term used everywhere: identity and sign-in,
+permissions, money, and users' data (anything that stores, exposes, deletes or
+changes what users wrote). They take the full lane, need the owner's approval
+first, and never drop below the standard level's checks.
+
 ## Lanes: depth follows risk
+
+Lanes (direct, quick, normal, full) scale the **process** to the risk. Levels
+(light, standard, thorough, below) scale the **effort and spend** to the
+owner's budget. They are separate on purpose.
 
 Tony picks the lane in PLAN. The machinery should never cost more than the
 mistake it prevents.
@@ -51,8 +62,8 @@ mistake it prevents.
 | --- | --- | --- |
 | **direct** | a question, an explanation, a copy change the owner dictated word for word | the conductor answers or does it, and says so. No agents. |
 | **quick** | `tiny`, a small `bug`, a narrow `visual` | Tony (short plan) → Christopher → Mike (quick) [+ Adriana if visible] → Tony |
-| **standard** | `feature`, a `bug` with logic, `refactor`, `backend` | the full flow below; Carmela when structure or data is at stake, May only if the look is undecided |
-| **full** | `large`, or anything touching identity, permissions, money or users' data | the full flow, a checkpoint first, Carmela, May if anything visible is new, Mike's security lens |
+| **normal** | `feature`, a `bug` with logic, `refactor`, `backend` | the full flow below; Carmela when structure or data is at stake, May only if the look is undecided |
+| **full** | `large`, or anything in a sensitive area | the full flow, a checkpoint first, Carmela, May if anything visible is new, Mike's security lens |
 
 ## How a task flows
 
@@ -66,12 +77,12 @@ mistake it prevents.
                   → 2–3 directions → the owner CHOOSES → May writes the spec
 2  approval needed? → ask the owner ONCE, everything batched, and WAIT
 2a connect         ← the owner's hand steps, one at a time (/product-team:connect)
-2b checkpoint      ← lane full, or data touched
+2b checkpoint      ← when the plan says CHECKPOINT FIRST (full lane, or stored data)
 3  christopher    ← the plan FILE (+ May's spec, Bobby's spec, Carmela's design note)
 4  mike ‖ adriana ‖ carmela REVIEW ← the owner's ORIGINAL words + the plan file
                     + Christopher's CHANGED, HOW TO RUN IT and UNSURE
                     — never his "what should now happen" or his proof
-5  blocker? → christopher gets the findings verbatim → both re-check EVERYTHING
+5  blocker? → christopher gets the findings verbatim → every checker re-checks EVERYTHING
             → after two failed rounds: stop, Tony explains, offer rollback
 6  tony  CLOSE    → DONE or not, against the six conditions, and the report
 7  the owner sees the report, shaped by their profile
@@ -116,19 +127,20 @@ and an effort for that call.
 | **for** | trying ideas, small fixes, a tight plan or budget | everyday work | launches, money, anything users rely on |
 | **model per agent** | `sonnet` for everyone | the session's own model (no override) | `opus` for everyone |
 | **effort per agent** | `medium` | the session's own effort (no override) | `high` |
-| **May's directions** | 1, with the reason | 2 | 3, and Adriana reviews the mockups first |
+| **May's directions** | 1, with the reason | 2 | 3 |
+| **Adriana on May's mockups** | full lane only | full lane only | always, before the owner sees them |
 | **Mike** | the gates, the real flow, the attacks the risks call for | everything in his prompt | + a planted-bug check and repeated runs on every task |
 | **Adriana** | changed screens at 375, changed states only | every state at 375 and 320 | + dark mode, settings, and a scan of every state |
-| **Carmela** | designs only hard-to-undo tasks; reviews only if the plan asks | designs when the plan lists her, reviews what she designed | designs and reviews every standard and full task, a record for every notable choice |
+| **Carmela** | designs only hard-to-undo tasks; reviews only when RUNS says `carmela review` | designs when the plan lists her, reviews what she designed | designs and reviews every normal and full lane task, a record for every notable choice |
 | **fix rounds** | 1, then the owner decides whether to pay for another | 2 | 2 |
 | **AI eval set** | 20 cases, must-always rules run 2 times | 30–40 cases, 3 runs | 50 cases, 5 runs |
 | **roughly** | about half of standard | | about two to three times standard |
 
 **What no level removes.** Christopher's tests and the safety he builds in,
 Mike's independent check, the acceptance criteria, Bobby reading the current
-docs, and the owner's approvals. When a task touches identity, permissions,
-money or users' data, Mike and Adriana run at least at **standard** depth and
-model, whatever the level; Tony says so in one line, with what it adds. The
+docs, and the owner's approvals. When a task touches a **sensitive area**,
+Mike and Adriana run at least at the **standard** level's depth and model,
+whatever the level; Tony says so in one line, with what it adds. The
 floor lifts only their depth and model: the fix rounds still follow the level.
 
 **Counting runs.** Every agent call counts: Tony's PLAN and CLOSE, May's
@@ -152,7 +164,7 @@ yes. Nothing else adds a question.
 For one task only, the owner says it in the request ("light: …", "do this one
 thoroughly"). The new level applies from the next agent call.
 
-**What Claude Code decides, not us.** The model and effort are passed on each
+**What Claude Code decides, not us** (as of playbook 2.4.0). The model and effort are passed on each
 agent call; Claude Code applies a per-call effort from v2.1.292. If the
 environment forces one model on every subagent
 (`CLAUDE_CODE_SUBAGENT_MODEL_FORCE`), the level changes only how deep the team
@@ -163,12 +175,15 @@ model than `opus`; the owner can choose another for their whole session with
 ## The rules every agent and every session follows
 
 **1 · Whoever wrote it does not declare it done.** Christopher never validates
-his own work. Mike and Adriana cannot edit product code, so a problem they find
-can only be reported, never quietly fixed.
+his own work. Mike and Adriana never edit product code, so a problem they find
+is reported, never quietly fixed; the conductor checks `git diff` after every
+check and reverts any product file a checker touched.
 
 **2 · Evidence, not claims.** PASS needs a command and its real output, a
 screenshot, or a reproduced flow. Without evidence the verdict is NOT TESTED,
-never PASS. "Probably works" is not a verdict.
+never PASS. "Probably works" is not a verdict. Each criterion gets PASS, FAIL
+or NOT TESTED; a checker's overall verdict is PASS, FAIL, or **INCOMPLETE**
+(nothing failed, but some criterion is NOT TESTED). INCOMPLETE is never DONE.
 
 **3 · Nobody moves the goalposts.** Christopher may not edit tests, the
 criteria or the plan to make something pass. When the owner's request really
@@ -207,8 +222,9 @@ including a rollback.
 Work happens in development. The report says where the change is.
 
 **9 · Checkpoints before risk, rollback without fear.** Before full-lane work
-and at the start and end of every day. A rollback saves the current state
-first and never rewrites history.
+and at the start and end of every day. Checkpoints are git tags and write
+nothing in the project. A rollback saves the current state first, restores the
+product's files, keeps the team's memory, and never rewrites history.
 
 **10 · Secrets never travel through chat, code, logs or reports.** They go in
 `.env` (ignored by git) or the provider's own form. Test mode before live.
@@ -218,8 +234,10 @@ account, terms, a card, a consent screen, DNS) is walked through one step at a
 time at their pace, in plain words; pictures only when they ask.
 
 **12 · Shared memory lives in files, not in chat.** `decisions.md` (the owner's
-calls, which outrank the code), `status.md`, `known-gaps.md`, `user-view.md`,
-May's notebook, `docs/integrations/`. Read them first; write what the next run will need.
+calls, which outrank the code), `status.md` (written by Tony and the conductor
+only), `known-gaps.md` (Mike), `user-view.md` (Adriana), May's notebook,
+`docs/integrations/` (Bobby), `docs/architecture/` (Carmela). Read them first;
+write what the next run will need. A rollback never touches them.
 
 **13 · AI features are checked like AI, not like buttons.** One good example
 proves nothing: they get an eval set with a pass bar, rules that must hold on

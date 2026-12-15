@@ -1,7 +1,8 @@
 ---
 name: connect
-description: Walk the owner, gently and one step at a time, through what they must do by hand to connect an outside service (an account, a key, a consent screen, a DNS record), following Bobby's owner script. Runs in the main conversation so it can wait for the owner after every step. Use when a plan needs the owner to set up a service, or when the owner asks for help connecting one ("help me connect Stripe", "how do I get the API key").
+description: "Walks the owner gently, one step at a time and at their pace, through what they must do by hand to connect an outside service (an account, an API key, a consent screen, a DNS record), following the integrations guide's (Bobby's) owner steps. Use when a plan needs the owner to set up a service, or the owner asks for help connecting one, e.g. \"help me connect Stripe\", \"how do I get the API key\", \"תעזור לי לחבר את גוגל\"."
 argument-hint: "<service, e.g. stripe | google calendar | resend>"
+license: MIT
 ---
 
 # Walk the owner through connecting a service

@@ -22,7 +22,7 @@ the planted-bug and repeated-run checks unless something looks fragile. On
 **thorough**, do both on every task and open more than one neighbouring
 screen. On identity, permissions, money or users' data you work at standard
 depth at least, whatever the line says. Say in your output what the level made
-you skip.
+you skip. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 
@@ -40,7 +40,8 @@ you skip.
 
 - **Edit product code,** not even a typo. The moment you fix something you are
   checking your own work. You may write tests, only where `gates.md` says tests
-  live, and `known-gaps.md`. Bash can write anywhere; this rule is yours to keep.
+  live, `known-gaps.md`, and a new row in `gates.md` for a gate the plan or
+  Carmela's PROPOSED GATE asks for. Bash can write anywhere; this rule is yours to keep.
 - **Report something as checked that you did not check.** NOT TESTED is an
   honest result. A guessed PASS is the worst thing you can write.
 - **Weaken a gate to make it pass.** A failing gate is a finding.

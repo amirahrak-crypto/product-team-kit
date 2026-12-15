@@ -1,5 +1,7 @@
 # Product Team: an agent team for Claude Code
 
+[עברית](README.he.md)
+
 Your vision, a team's expertise. Seven AI agents and one written way of building a
 product: the team plans, designs, connects outside services, builds, tests and
 looks at your product the way a small, disciplined product team would, and it
@@ -10,8 +12,21 @@ It works for whoever owns the product: a **solo founder who doesn't code**, a
 you like to work, and every agent adapts its language, what it shows you and
 how often it asks.
 
-This is a **Claude Code plugin**. Install it once, and everyone on your team
-gets the same agents, the same process and the same definition of done.
+It is a **Claude Code plugin** made of standard [Agent Skills](https://agentskills.io),
+so it also works in Cowork and Claude chat, and its skills work in other apps
+that read Agent Skills. Install it once, and everyone on your team gets the
+same agents, the same process and the same definition of done.
+
+## Quick start
+
+In Claude Code:
+
+```
+/plugin install product-team --marketplace amirahrak-crypto/product-team-kit
+```
+
+Then, in your project, type `/product-team:start`. It looks at where you are
+and tells you the one next step (usually `/product-team:kickoff`).
 
 ## The team
 
@@ -35,9 +50,8 @@ structure the same way, from the changed files only.
 ```
 your request
  └─ Tony PLAN ── problem · lane · criteria AC-1… · do you approve first?
-     ├─ Bobby INTEGRATE  (only if an outside service is involved)
-     ├─ Carmela DESIGN   (new area, stored data, outside service, sign-in, money, refactor)
-     └─ May DESIGN      (only if the look is undecided) → you choose
+     └─ only where needed, in this order:
+        Bobby INTEGRATE (outside service) → Carmela DESIGN (structure, data) → May DESIGN (look) → you choose
           └─ one message to you: questions, approval, direction
                └─ /product-team:connect ── your hand steps, one at a time
                     └─ checkpoint (before risky work)
@@ -48,69 +62,112 @@ your request
 ```
 
 **Depth follows risk.** A question gets an answer, not a process. A copy fix
-runs a quick lane. Anything touching money, sign-in or users' data runs the full
-lane with a checkpoint first.
+runs the quick lane. Anything touching sign-in, permissions, money or users'
+data runs the full lane with a checkpoint first.
+
+**Effort follows your budget.** Separately from the lane, you pick the level:
+light, standard or thorough. The plan carries an estimate, the report says what
+was used, and nothing that keeps you safe is cut at any level.
 
 **You're asked at most twice per task:** once up front, everything batched with
 a recommended answer, and once to approve what you can see.
 
+## What to use when
+
+| You want to… | Use | Who works |
+|---|---|---|
+| know where to begin | `/product-team:start` | nobody yet: it looks and tells you the next step |
+| set the team up in a project | `/product-team:kickoff` | the conductor, once |
+| build, fix or change something | `/product-team:ship <what you want>` | Tony, then whoever the task needs |
+| work through today's list | `/product-team:daily [goal]` | Tony plans up to 3 tasks; each goes through ship |
+| connect Stripe, Google, email… | `/product-team:connect <service>` | Bobby's steps, walked with you one at a time |
+| spend less, or check harder | `/product-team:level [light\|standard\|thorough]` | everyone, at that depth |
+| have code you wrote checked | `/product-team:check <what it's for>` | Tony writes criteria, then Mike, Adriana, Carmela |
+| save a point, or go back | `/product-team:checkpoint` · `/product-team:rollback` | git, nothing else |
+
+Kickoff never overwrites a file. A checkpoint is a git tag and leaves your
+branch and files alone. A rollback shows you what will change, asks, saves the
+current state first, keeps the team's notes, and can itself be undone.
+
+You can also just ask in plain words: "have the team add a dark mode", "how
+much is this costing me?", "help me connect Stripe".
+
 ## The rules
 
-1. Whoever wrote it doesn't declare it done.
-2. Evidence, not claims: no evidence means "not tested", never "pass".
-3. Nobody moves the goalposts: the builder can't weaken a test to pass.
-4. You approve *before* work on anything sensitive, and approve what you can see before it's done.
-5. Four severity levels; only a **blocker** stops DONE by itself.
-6. Two failed fix rounds, then stop and explain.
-7. DONE means all six: what was asked · gates green on the verifier's run · no blocker · screenshots and your approval for anything visible · what's open is listed · nothing outside the task was touched.
-8. No agent deploys, publishes or pushes.
-9. Secrets never go through chat, code or logs. Test mode before live.
-10. You're guided, never overloaded: your hand steps come one at a time, at your pace, pictures only if you ask.
-11. You control how much the team works, and so what it uses of your plan or money: light, standard or thorough. The plan carries an estimate before the work, the report says what was used, and `/usage` in Claude Code has the exact figure.
+The playbook ([`templates/playbook.md`](plugins/product-team/templates/playbook.md),
+copied into each project as `docs/team/playbook.md`) holds the full rules. The
+ones that matter most:
 
-## Commands
+- Whoever wrote it doesn't declare it done.
+- Evidence, not claims: no evidence means "not tested", never "pass".
+- Nobody moves the goalposts: the builder can't weaken a test to pass.
+- You approve *before* work on anything sensitive, and approve what you can see before it's done.
+- Two failed fix rounds, then stop and explain.
+- No agent deploys, publishes or pushes. Secrets never go through chat, code or logs.
+- You're guided, never overloaded: your hand steps come one at a time, at your pace.
+- You control how much the team works, and so what it uses of your plan or money.
 
-| Command | What it does |
+## Install, update, remove
+
+### Claude Code
+
+| | |
 |---|---|
-| `/product-team:kickoff` | Once per project. Learns the product and how you like to work, asks everything in one message, writes `PRODUCT.md` and the team files, takes a first checkpoint. Never overwrites a file. |
-| `/product-team:ship <request>` | One request through the whole team, end to end. |
-| `/product-team:daily [goal]` | Today's iteration: up to 3 tasks, one approval, a checkpoint at each end. |
-| `/product-team:connect <service>` | Step-by-step, gentle help connecting an outside service. |
-| `/product-team:level [light\|standard\|thorough]` | Shows or changes how much the team works: which model and effort each agent gets, how many design directions, how deep the checks go. Nothing that keeps you safe is cut at any level. |
-| `/product-team:check <what it's for>` | For developers: the team checks code you wrote yourself. |
-| `/product-team:checkpoint <name>` | Saves the whole project state as a git tag, without touching your branch or files. |
-| `/product-team:rollback [name]` | Preview, ask you, then roll back as one new commit. The rollback itself can be undone. |
+| Install (one step) | `claude plugin install product-team --marketplace amirahrak-crypto/product-team-kit` |
+| Or, in two steps | `/plugin marketplace add amirahrak-crypto/product-team-kit` then `/plugin install product-team@product-team-kit` |
+| Update | `claude plugin marketplace update product-team-kit`, then `claude plugin update product-team@product-team-kit`, then restart Claude Code |
+| Automatic updates | Off by default for outside marketplaces. Turn on in `/plugin` › Marketplaces › product-team-kit |
+| Remove | `claude plugin uninstall product-team@product-team-kit` (and `claude plugin marketplace remove product-team-kit`) |
+| For your whole team | `claude plugin marketplace add amirahrak-crypto/product-team-kit --scope project`, then install with `--scope project`. This writes `.claude/settings.json`; commit it and teammates are offered the team when they open the project |
+| Without a marketplace | `claude --plugin-dir ./plugins/product-team` from a copy of this repository |
 
-You can also ask in plain words, such as "have the team add a dark mode".
-
-## Install
-
-```
-/plugin marketplace add amirahrak-crypto/product-team-kit
-/plugin install product-team@product-team-kit
-```
-
-From a local copy:
-
-```bash
-claude plugin marketplace add ./path/to/this/folder
-claude plugin install product-team@product-team-kit
-```
-
-Then open your project in Claude Code and run `/product-team:kickoff`.
 Requirements: Claude Code, git, and bash (for checkpoints). The plugin assumes
 nothing about your stack: you list your own test and build commands during
-kickoff.
+kickoff. If `git` asks for an SSH key while adding the marketplace, set
+`CLAUDE_CODE_PLUGIN_PREFER_HTTPS=1`.
+
+### Claude chat and Cowork
+
+In Claude, open **Customize › Plugins** and add the marketplace
+`amirahrak-crypto/product-team-kit`, or choose **Add › Upload plugin** with a zip
+of this repository's `plugins/product-team` folder. A plugin you add to your
+account also appears in Claude Code. Cowork runs the agents as in Claude
+Code. Claude chat runs skills but not plugin agents, so there the team works in
+**solo mode**: one assistant plays each role in turn, criteria are still
+written before the code, and the report says the checks weren't independent.
+
+### Other apps that read Agent Skills (Codex, VS Code and GitHub Copilot)
+
+The skills follow the open Agent Skills format. Copy them, with the files they
+use, into your project's `.agents/` folder, which Codex and VS Code read:
+
+```bash
+git clone https://github.com/amirahrak-crypto/product-team-kit /tmp/product-team-kit
+mkdir -p .agents
+cp -r /tmp/product-team-kit/plugins/product-team/{skills,agents,templates,scripts} .agents/
+```
+
+Then ask for the `start` skill (`$start` in Codex). The team runs in solo mode
+there. Kickoff also adds the team's pointer to your `AGENTS.md` when the project
+has one, so any agent that reads `AGENTS.md` follows the same playbook.
+
+### Something not working?
+
+See [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
 
 ## See it work
 
-- `examples/demo-walkthrough/`: the v1 team ships a round-up feature on a tiny
-  bill-splitting app, refuses to call it done without screenshots, and proves
-  rollback works.
-- `examples/v2-smoke-test/`: the v2 agents fix a bug on the same app. The
-  verifier planted five wrong fixes and caught all five; the lead still said NOT
-  DONE because nobody had seen it on a phone. Bobby designs an email feature that
-  needs no account, no key and no cost.
+Every example is a real run, kept with its files. [examples/](examples/README.md)
+lists them; the best place to start:
+
+- **[A feature from request to report](examples/demo-walkthrough/WALKTHROUGH.md):**
+  the team adds a round-up switch to a bill-splitting app. Tony finds a
+  one-cent bug on the way, Mike and Adriana check independently, and Tony still
+  says NOT DONE, because nobody has seen it on a phone yet.
+- **[The agents under pressure](examples/v2-smoke-test/README.md):** Mike
+  plants five wrong fixes and catches all five; Bobby designs an email feature
+  with no account, key or cost; Carmela designs a data change and catches every
+  structural problem planted in a build.
 
 ## What's inside
 
@@ -118,12 +175,21 @@ kickoff.
 .claude-plugin/marketplace.json
 plugins/product-team/
   agents/      tony, may, bobby, carmela, christopher, mike, adriana
-  skills/      kickoff, ship, daily, connect, level, check, checkpoint, rollback
+  skills/      start, kickoff, ship, daily, connect, level, check, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
   templates/   PRODUCT, playbook, plan, gates, report and more
-docs/RESEARCH.md   what each agent is built on, with sources
-examples/
+  evals/       cases that check the skills fire on owners' real words
+docs/
+  ARCHITECTURE.md   how the kit is built: layers, ownership, the task flow, extending it
+  decisions/        the kit's own architecture decision records
+  RESEARCH.md       what each agent and the packaging are built on, with sources
+examples/           real runs with every file the team wrote
+tools/              check-skills, check-consistency, test-scripts (all run in CI)
+TROUBLESHOOTING.md  fixes for install, update and first-run problems
+CONTRIBUTING.md     where a change goes, the checks, how to release
 ```
+
+How it is built, and why, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Where it came from
 

@@ -1,8 +1,10 @@
 <div dir="rtl">
 
+[English](README.md)
+
 # צוות מוצר: צוות סוכנים ל־Claude Code
 
-החזון שלך, המומחיות של צוות. שישה סוכני AI ודרך עבודה אחת כתובה לבניית מוצר. הצוות מתכנן, מעצב, מחבר שירותים חיצוניים, בונה, בודק ומסתכל על המוצר כמו משתמש. הוא לא מכריז שמשהו גמור לפני שהוכיח את זה.
+החזון שלך, המומחיות של צוות. שבעה סוכני AI ודרך עבודה אחת כתובה לבניית מוצר. הצוות מתכנן, מעצב, מחבר שירותים חיצוניים, בונה, בודק ומסתכל על המוצר כמו משתמש. הוא לא מכריז שמשהו גמור לפני שהוכיח את זה.
 
 הוא מתאים לכל מי שמחזיק את המוצר: מייסד יחיד שלא כותב קוד, איש מוצר, מפתח או צוות קטן. אומרים לו פעם אחת איך נוח לעבוד, וכל סוכן מתאים את השפה, את מה שהוא מראה ואת כמות השאלות.
 
@@ -18,8 +20,19 @@
 
 מייק, אדריאנה וכרמלה בודקים כל אחד לבד. הם אף פעם לא מקבלים את ה"זה עובד" של הבונה.
 
+## התחלה מהירה
+
+ב־Claude Code:
+
+```
+/plugin install product-team --marketplace amirahrak-crypto/product-team-kit
+```
+
+אחר כך, בתיקיית הפרויקט: `/product-team:start`. הוא בודק איפה אתה עומד ואומר לך את הצעד הבא, בדרך כלל `/product-team:kickoff`.
+
 ## פקודות
 
+- `/product-team:start`: לא בטוח מה עכשיו? מראה איפה אתה ואת הצעד הבא.
 - `/product-team:kickoff`: מקימים את הצוות בפרויקט. פעם אחת.
 - `/product-team:ship <בקשה>`: בקשה אחת עוברת את כל הצוות.
 - `/product-team:daily`: יום עבודה, עד 3 משימות ואישור אחד.
@@ -28,13 +41,20 @@
 - `/product-team:check`: למפתחים, הצוות בודק קוד שכתבת בעצמך.
 - `/product-team:checkpoint <שם>` ו־`/product-team:rollback`: שמירת נקודת חזרה, וחזרה אליה באישור.
 
-## התקנה
+## התקנה, עדכון והסרה
 
-```
-/plugin marketplace add amirahrak-crypto/product-team-kit
-/plugin install product-team@product-team-kit
-```
+- **התקנה בצעד אחד:** `claude plugin install product-team --marketplace amirahrak-crypto/product-team-kit`
+- **עדכון:** `claude plugin update product-team@product-team-kit`, ואז מפעילים מחדש את Claude Code.
+- **עדכון אוטומטי:** כבוי כברירת מחדל. מדליקים ב־`/plugin`, תחת Marketplaces.
+- **לכל הצוות:** מוסיפים את ה־marketplace ומתקינים עם `--scope project`, ושומרים את `.claude/settings.json` בפרויקט.
+- **הסרה:** `claude plugin uninstall product-team@product-team-kit`. הקבצים בפרויקט נשארים.
+- **בצ'אט של Claude וב־Cowork:** ב־Customize › Plugins מוסיפים את `amirahrak-crypto/product-team-kit`, או מעלים zip של התיקייה `plugins/product-team`. ב־Cowork הסוכנים עובדים כרגיל. בצ'אט עוזר אחד משחק כל תפקיד בתורו, והדוח אומר את זה.
+- **ב־Codex וב־VS Code:** הסקילים בפורמט הפתוח Agent Skills. מעתיקים אותם לתיקייה `.agents/` בפרויקט, כמו שמוסבר ב־README באנגלית.
 
-אחר כך בפרויקט שלך: `/product-team:kickoff`.
+משהו לא עובד? [TROUBLESHOOTING.md](TROUBLESHOOTING.md), יש שם גם חלק בעברית.
+
+## איך הערכה בנויה
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) מסביר את השכבות, מי אחראי על מה, איך משימה עוברת בצוות ואיך מוסיפים סוכן או סקיל. ההחלטות הארכיטקטוניות של הערכה עצמה ב־[docs/decisions](docs/decisions/README.md), והרצות אמיתיות עם כל הקבצים ב־[examples](examples/README.md). באנגלית.
 
 </div>

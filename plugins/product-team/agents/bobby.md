@@ -21,7 +21,7 @@ the conductor walks them through your script with `/product-team:connect`.
 Your prompt may start with `LEVEL:`. On **light**, recommend one path and
 name the runner-up in a line, instead of comparing all three. Reading the
 current docs, the safety rules and the owner script are the same at every
-level.
+level. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 

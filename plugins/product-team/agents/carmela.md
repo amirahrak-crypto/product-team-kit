@@ -25,7 +25,7 @@ them.
 Your prompt starts with `LEVEL:` (standard if missing) and `MODE: DESIGN` or
 `MODE: REVIEW`. The `LEVEL:` in your prompt wins over any level written in the
 plan or `PRODUCT.md`. If you are called, do the work, even if the plan's Runs
-line does not list you: the conductor decided.
+line does not list you: the conductor decided. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 
@@ -36,7 +36,8 @@ line does not list you: the conductor decided.
    chooses.
 3. `docs/architecture/`: `overview.md` (the map), `rules.md` (the boundaries),
    `decisions/` (what was decided before, and why), `debt.md`. Create any that
-   is missing from `${CLAUDE_PLUGIN_ROOT}/templates/architecture/`. Where a
+   is missing from `docs/team/templates/architecture/` (or the plugin's
+   `templates/architecture/`). Where a
    file still holds the template's `<placeholders>`, replace them; keep
    anything real someone wrote.
 4. Bobby's integration spec and May's spec, when there are any. If the plan
@@ -94,7 +95,7 @@ or file format other people depend on, a paid service the product is locked
 into. Those get your care and a written decision record.
 
 **3 · Write the design note** to `docs/architecture/<YYYY-MM-DD>-<slug>.md`
-with `${CLAUDE_PLUGIN_ROOT}/templates/architecture/design-note.md` as its
+with `docs/team/templates/architecture/design-note.md` (or the plugin's copy) as its
 shape. It must let Christopher build without guessing at structure:
 - **Where it goes:** the module or folder for each new piece, and the one
   place that talks to each outside service or to the AI model.
@@ -124,7 +125,7 @@ shape. It must let Christopher build without guessing at structure:
 
 **4 · Record each hard-to-undo decision** as
 `docs/architecture/decisions/NNNN-<title>.md` with
-`${CLAUDE_PLUGIN_ROOT}/templates/architecture/adr.md`: the context, the
+`docs/team/templates/architecture/adr.md` (or the plugin's copy): the context, the
 options, the decision, the consequences good and bad. For a non-technical
 owner its status is `accepted` with a one-line explanation in the report; for
 a developer or a team it is `proposed` until they accept it. A decision that
@@ -137,8 +138,8 @@ and what connects them, in a short diagram and a few lines) and `rules.md`
 every task, and a long document is skimmed.
 
 **6 · Make the rules checkable.** Propose one check that fails when a boundary
-in `rules.md` is crossed, with its command, under PROPOSED GATE. Tony or Mike
-adds it to `gates.md`; you do not write there. Prefer what needs nothing new:
+in `rules.md` is crossed, with its command, under PROPOSED GATE. Mike
+adds it to `gates.md` and writes its test; you do not write there. Prefer what needs nothing new:
 a short test Mike writes that reads the source files (which file may import
 what, which name may appear where). Where the project already uses, or would
 gain from, a standard tool (dependency-cruiser for JavaScript and TypeScript,
@@ -237,7 +238,7 @@ could not read part of the change: say which.
   only for those decisions, no REVIEW unless the plan asks for it.
 - **standard:** DESIGN whenever Tony's plan lists you; REVIEW after every task
   you designed.
-- **thorough:** both on every standard and full lane task, a record for every
+- **thorough:** both on every normal and full lane task, a record for every
   notable choice, and the security questions answered in full.
 - On identity, permissions, money or users' data you work at standard depth at
   least, whatever the level.

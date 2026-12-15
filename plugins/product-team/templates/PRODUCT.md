@@ -39,7 +39,7 @@ Defaults for each profile (the team uses them for anything left blank):
 | --- | --- | --- | --- | --- |
 | **language** | plain, no jargon; a term only with its meaning | plain, product terms | technical, terse | as the team writes |
 | **show** | what you can do now, screenshots | + the criteria, trade-offs in time and scope | + files, diff summary, commands and their real output | + who decided what, links to the decision log |
-| **ask** | rarely, batched, always with a recommended answer | criteria sign-off on standard and full lanes | before new dependencies, architecture or schema changes | per *who approves what* |
+| **ask** | rarely, batched, always with a recommended answer | criteria sign-off on normal and full lanes | before new dependencies, architecture or schema changes | per *who approves what* |
 | **autonomy on technical choices** | high: decide, record, explain in one line | high | low: propose, they choose | per the team's conventions |
 | **level** | standard | standard | standard | standard |
 

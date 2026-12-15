@@ -4,7 +4,7 @@
 > file, not against anything the builder says later. Christopher may not edit it.
 
 **Class:** <tiny | bug | feature | large | backend | visual | refactor>
-**Lane:** <quick | standard | full>
+**Lane:** <quick | normal | full>
 **Runs:** <christopher, mike[, adriana][, bobby first][, carmela first][, may first]>
 **Needs the owner's approval first:** <no | yes: why>
 **Checkpoint first:** <no | yes>

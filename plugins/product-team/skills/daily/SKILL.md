@@ -1,8 +1,9 @@
 ---
 name: daily
-description: Run today's iteration. Tony reads what is open and proposes at most three tasks, the owner approves once, each task goes through /product-team:ship with checkpoints where they matter, and the day ends with one short summary in the owner's language.
+description: "Runs today's iteration: the lead (Tony) reads what is open and proposes at most three tasks, the owner approves once, each task goes through the ship flow with checkpoints where they matter, and the day ends with one short summary in the owner's language. Use when the owner asks to plan or run today's work (\"what do we do today\", \"run the day\", \"מה עושים היום\")."
 argument-hint: "[today's goal, optional]"
-disable-model-invocation: true
+license: MIT
+compatibility: Best in Claude Code or Cowork, where the team's agents run separately; elsewhere one assistant plays the roles in turn (solo mode). Checkpoints need git.
 ---
 
 # Today's iteration
@@ -13,12 +14,15 @@ one page saying where things stand.
 
 Today's goal: **$ARGUMENTS**
 
+Can't call the agents (no subagent tool, or "not found")? Follow
+`../ship/references/solo-mode.md` from this skill's folder for the whole day.
+
 ## 1 · Plan the day
 
 Call `product-team:tony` with `MODE: DAY`, `LEVEL: <the Level in PRODUCT.md>`,
 today's date and the goal above verbatim (or "none given"). Show the owner his TODAY block and TASKS, and ask
-them once to approve, cut or reorder, **together with** any up-front questions
-or approvals the tasks will need, so the rest of the day can run without
+them once to approve, cut or reorder, **together with** his QUESTIONS FOR TODAY
+(the approvals and answers the tasks will need, each with his recommendation), so the rest of the day can run without
 interrupting them. **Wait.** Their answer is the day's scope.
 
 ## 2 · Start-of-day checkpoint
@@ -39,8 +43,9 @@ AWAITING YOUR APPROVAL, and the report path.
 
 ## 4 · Close the day
 
-1. Have Tony append to `docs/team/status.md` under today's date: done, waiting
-   for the owner, still open, and the first task for tomorrow.
+1. Append to `docs/team/status.md` under today's date yourself: done, waiting
+   for the owner, still open, and the first task for tomorrow (from Tony's
+   reports; you need no further agent call for this).
 2. Run the `product-team:checkpoint` skill with `day-<YYYY-MM-DD>-end`.
 3. Tell the owner, in their language, in at most six lines: what is DONE, what
    is waiting for them (exactly what to look at), what broke or stayed open,

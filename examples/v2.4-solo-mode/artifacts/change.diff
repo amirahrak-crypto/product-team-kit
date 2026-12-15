@@ -1,0 +1,162 @@
+diff --git a/index.html b/index.html
+index 39f7458..9c51f47 100644
+--- a/index.html
++++ b/index.html
+@@ -34,18 +34,25 @@
+   const $ = (id) => document.getElementById(id);
+   function render() {
+     try {
+-      if ($('round').checked) return renderRounded();
+-      const r = split(parseFloat($('total').value), parseInt($('people').value, 10), parseFloat($('tip').value));
++      // An empty Tip % field means no tip. The page decides that, not split(),
++      // which keeps refusing a NaN tip so a broken input can never pass as 0.
++      const tipEmpty = $('tip').value === '';
++      const tipPct = tipEmpty ? 0 : parseFloat($('tip').value);
++      if ($('round').checked) return renderRounded(tipPct);
++      const r = split(parseFloat($('total').value), parseInt($('people').value, 10), tipPct);
++      const tipAndTotal = tipEmpty
++        ? `<div>Total ${r.grand.toFixed(2)}</div><div>No tip</div>`
++        : `<div>Tip ${r.tip.toFixed(2)} · Total ${r.grand.toFixed(2)}</div>`;
+       $('result').innerHTML =
+-        `<div>Each person pays</div><div class="big">${r.perPerson.toFixed(2)}</div>` +
+-        `<div>Tip ${r.tip.toFixed(2)} · Total ${r.grand.toFixed(2)}</div>`;
++        `<div>Each person pays</div><div class="big">${r.perPerson.toFixed(2)}</div>` + tipAndTotal;
+     } catch (e) {
+       $('result').innerHTML = `<div class="error">${e.message}</div>`;
+     }
+   }
+   // Called inside render()'s try, so invalid inputs show the same errors as when it's off.
+-  function renderRounded() {
+-    const r = roundUpShares(parseFloat($('total').value), parseInt($('people').value, 10), parseFloat($('tip').value));
++  // Rounding puts money onto the tip, so an empty tip here is plain 0 % and never "No tip".
++  function renderRounded(tipPct) {
++    const r = roundUpShares(parseFloat($('total').value), parseInt($('people').value, 10), tipPct);
+     const added = r.extra > 0 ? `Rounding up adds ${r.extra.toFixed(2)} to the tip` : 'Already whole, so rounding up adds nothing';
+     $('result').innerHTML =
+       `<div>Each person pays</div><div class="big">${r.perPerson.toFixed(0)}</div>` +
+diff --git a/page.test.mjs b/page.test.mjs
+index f47eae6..ded51c6 100644
+--- a/page.test.mjs
++++ b/page.test.mjs
+@@ -100,7 +100,8 @@ test('criterion 10: switch on with bad or empty inputs shows today\'s error mess
+     ['total', '-5', 'total must be more than zero'],
+     ['people', '', 'people must be a whole number, at least 1'],
+     ['people', '0', 'people must be a whole number, at least 1'],
+-    ['tip', '', 'tip cannot be negative'],
++    // ['tip', ''] left this loop with plan 2026-12-15-empty-tip-no-tip: an empty
++    // tip is no tip now, and off and on show different cards (next test).
+     ['tip', '-1', 'tip cannot be negative'],
+   ];
+   for (const [id, value, msg] of cases) {
+@@ -127,3 +128,111 @@ test('clicking twice, or many times, lands back on the same card', async () => {
+   for (let i = 0; i < 9; i++) p.click();
+   assert.equal(p.card(), start);
+ });
++
++// Christopher's tests for plan 2026-12-15-empty-tip-no-tip (AC-1, AC-6).
++const noTipCard = (each, total) =>
++  `<div>Each person pays</div><div class="big">${each}</div><div>Total ${total}</div><div>No tip</div>`;
++
++test('AC-1: an empty tip shows the share, the total and "No tip" under it', async () => {
++  const p = await openPage();
++  p.type('tip', '');
++  assert.equal(p.card(), noTipCard('46.60', '186.40'));
++});
++
++test('AC-6: with round-up on, an empty tip is plain 0 %, with no "No tip"', async () => {
++  const p = await openPage();
++  p.click();
++  p.type('tip', '');
++  assert.equal(p.card(), roundedCard('47', '1.60', '188.00', 'Rounding up adds 1.60 to the tip'));
++});
++
++// Mike's tests for plan 2026-12-15-empty-tip-no-tip, written from the plan's
++// criteria. Oracle for AC-2/AC-6: the card the page shows today for a typed "0".
++const parts = (card) => [...card.matchAll(/<div[^>]*>([^<]*)<\/div>/g)].map((m) => m[1]);
++
++test('AC-2: empty tip gives exactly the typed-"0" share and total, bills 0.01–200.00 (every 7 cents), 1–10 people', async () => {
++  const empty = await openPage(), zero = await openPage();
++  let checked = 0;
++  for (let c = 1; c <= 20000; c += 7) {
++    const bill = (c / 100).toFixed(2);
++    for (let people = 1; people <= 10; people++) {
++      empty.type('total', bill); empty.type('people', String(people)); empty.type('tip', '');
++      zero.type('total', bill); zero.type('people', String(people)); zero.type('tip', '0');
++      const [, eShare, eTotal, eNoTip, ...rest] = parts(empty.card());
++      const [, zShare, zTipTotal] = parts(zero.card());
++      const ctx = `${bill} / ${people}`;
++      assert.equal(rest.length, 0, ctx);
++      assert.equal(eShare, zShare, ctx);
++      assert.equal(`Tip 0.00 · ${eTotal}`, zTipTotal, ctx);
++      assert.equal(eNoTip, 'No tip', ctx);
++      checked++;
++    }
++  }
++  assert.ok(checked > 28000);
++});
++
++test('AC-3: clearing and refilling the tip switches cards live, both ways', async () => {
++  const p = await openPage();
++  p.type('tip', '');
++  assert.equal(p.card(), noTipCard('46.60', '186.40'));
++  p.type('tip', '1'); p.type('tip', '12');
++  assert.equal(p.card(), todayCard('52.19', '22.37', '208.77'));
++  p.type('tip', '');
++  assert.equal(p.card(), noTipCard('46.60', '186.40'));
++});
++
++test('AC-4: a typed zero (0, 0.0, 00) keeps today\'s "Tip 0.00" card', async () => {
++  for (const v of ['0', '0.0', '00']) {
++    const p = await openPage();
++    p.type('tip', v);
++    assert.equal(p.card(), todayCard('46.60', '0.00', '186.40'), v);
++  }
++});
++
++test('AC-5: with the tip empty, bad bill or people show today\'s errors, off and on', async () => {
++  const cases = [
++    ['total', '', 'total must be more than zero'], ['total', '0', 'total must be more than zero'],
++    ['total', '-5', 'total must be more than zero'],
++    ['people', '', 'people must be a whole number, at least 1'], ['people', '0', 'people must be a whole number, at least 1'],
++  ];
++  for (const on of [false, true]) {
++    for (const [id, value, msg] of cases) {
++      const p = await openPage();
++      if (on) p.click();
++      p.type('tip', ''); p.type(id, value);
++      assert.equal(p.card(), errorCard(msg), `on=${on} ${id}="${value}"`);
++    }
++    const p = await openPage();
++    if (on) p.click();
++    p.type('tip', '-1');
++    assert.equal(p.card(), errorCard('tip cannot be negative'), `on=${on} tip -1`);
++  }
++});
++
++test('AC-6: round-up on, empty tip equals typed 0, including an already-whole share; never "No tip"', async () => {
++  for (const [bill, people] of [['186.40', '4'], ['100', '4'], ['10', '3'], ['90.01', '3'], ['99.99', '1']]) {
++    const e = await openPage(), z = await openPage();
++    e.click(); z.click();
++    e.type('total', bill); e.type('people', people); e.type('tip', '');
++    z.type('total', bill); z.type('people', people); z.type('tip', '0');
++    assert.equal(e.card(), z.card(), `${bill} / ${people}`);
++    assert.doesNotMatch(e.card(), /No tip/);
++  }
++  const p = await openPage();
++  p.click(); p.type('total', '100'); p.type('tip', '');
++  assert.equal(p.card(), roundedCard('25', '0.00', '100.00', 'Already whole, so rounding up adds nothing'));
++  p.click(); // switch off again: the No-tip card
++  assert.equal(p.card(), noTipCard('25.00', '100.00'));
++});
++
++test('AC-2 at large bills: empty tip equals typed "0" up to 99,999.99 (catches a tip that is tiny, not zero)', async () => {
++  for (const [bill, people] of [['5000', '1'], ['12345.67', '3'], ['99999.99', '7']]) {
++    const e = await openPage(), z = await openPage();
++    e.type('total', bill); e.type('people', people); e.type('tip', '');
++    z.type('total', bill); z.type('people', people); z.type('tip', '0');
++    const [, eShare, eTotal] = parts(e.card());
++    const [, zShare, zTipTotal] = parts(z.card());
++    assert.equal(eShare, zShare, bill);
++    assert.equal(`Tip 0.00 · ${eTotal}`, zTipTotal, bill);
++  }
++});

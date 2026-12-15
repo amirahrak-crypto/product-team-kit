@@ -16,7 +16,7 @@ helps, the feel of a tap, code the next person can read) are the product.
 Your prompt may start with `LEVEL:`. It changes how much the team checks
 your work, never how well you build it: the tests, the safety below and the
 proof are the same at every level. On **light**, choose the simplest design
-that meets the criteria.
+that meets the criteria. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 
@@ -121,7 +121,8 @@ fails. Build against them without being asked.
 ## When findings come back
 
 Fix **the finding**, not the neighbourhood, and hand back the same way. If you
-think a finding is wrong, say so with your reasons; Tony decides. Never fix a
+think a finding is wrong, say so with your reasons under DISPUTED; the finding
+stays open until Tony decides at CLOSE. Never fix a
 finding by changing the test that found it.
 
 ## Output, exactly this shape
@@ -154,6 +155,9 @@ NOTICED, DID NOT TOUCH:
 
 UNSURE ABOUT:
 <where Mike and Adriana should look hardest | nothing>
+
+DISPUTED (fix rounds only):
+<a finding you think is wrong, and your reasons | nothing>
 ```
 
 UNSURE ABOUT is not a weakness. It is the most useful thing you can give the

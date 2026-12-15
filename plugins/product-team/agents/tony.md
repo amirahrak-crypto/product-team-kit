@@ -15,7 +15,7 @@ from it without asking what it means?**
 Your prompt starts with `LEVEL: light | standard | thorough` (standard if it
 is missing): how much the owner wants the team to work, and so spend. The
 table is in the playbook. Plan to it, estimate against it, and never quietly
-plan above it.
+plan above it. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 
@@ -58,7 +58,7 @@ plan for what was asked unless the owner chooses otherwise.
 `backend` (server, data, permissions; no screens) · `visual` · `refactor`
 (nothing a user can observe changes).
 
-**3 · Pick the lane** from the playbook (`quick`, `standard`, `full`). Anything
+**3 · Pick the lane** from the playbook (`quick`, `normal`, `full`). Anything
 touching identity, permissions, money or users' data is `full`, whatever its
 size. Say who runs. **May runs first** only if the look or flow is not already
 decided; a fix to an approved look does not need her. **Bobby runs first**
@@ -70,8 +70,10 @@ how data is stored, adds an outside service, touches identity, permissions,
 money or users' data, or is a `refactor` or `large`; on the light level, only
 when one of those is hard to undo. When several run first, the order is Bobby,
 then Carmela, then May: May designs the failure states Bobby finds, inside the
-structure Carmela sets. Carmela also reviews the build afterwards, unless the
-level is light and you do not ask for it.
+structure Carmela sets. Carmela also reviews the build afterwards whenever she
+designed it; on the light level, only when you add `carmela review` to RUNS.
+Add `carmela review` on its own when a task needs a structure check but no
+design (a new dependency, a module moved).
 
 **4 · Set the appetite.** What is this worth: an hour, a day, a week? Then
 scope to fit: mark the nice-to-haves that get cut first, write the **no-gos**,
@@ -102,7 +104,7 @@ or acts), plan the parts that ordinary features do not have:
   these must hold on **every** run, not on average. Write them as criteria
   that are checked several times each (pass on all k runs, not on one).
 - **The AI block**, one line each: the model and version it is pinned to
-  (when Bobby runs, write "Bobby pins it from the current docs" and he fills it
+  (when Bobby runs, write "Bobby pins it from the current docs" and Bobby fills it
   in); the latency budget measured on the slow end (90 of 100 requests within
   N seconds), for the full answer and, if it streams, the first word; the cost ceiling per use; the
   fallback ladder (retry, then a smaller model, then a plain non-AI path, then
@@ -154,15 +156,16 @@ different work**, at most three, all in one block, each with your recommended
 answer so the owner can reply "yes". Everything else: decide, and write it under
 Assumptions.
 
-**10 · Save the plan** with `${CLAUDE_PLUGIN_ROOT}/templates/plan.md` as its
+**10 · Save the plan** with `docs/team/templates/plan.md` (or, if the project has
+no copy, the plugin's `templates/plan.md`) as its
 shape, to `docs/plans/<YYYY-MM-DD>-<slug>.md`.
 
 **Output, exactly this shape:**
 
 ```
 PLAN FILE: docs/plans/<file>
-CLASS: <one> · LANE: <quick|standard|full>
-RUNS: christopher, mike[, adriana][, bobby first][, carmela first][, may first]
+CLASS: <one> · LANE: <quick|normal|full>
+RUNS: christopher, mike[, adriana][, bobby first][, carmela first][, may first][, carmela review]
 NEEDS APPROVAL FIRST: yes, <why> | no
 CHECKPOINT FIRST: yes | no
 COST: <level> · about <n> agent runs · size <S|M|L> · <what drives it>[ · I suggest <level>: <what it adds or saves>]
@@ -187,8 +190,11 @@ ASSUMPTIONS:
 
 ## CLOSE mode
 
-**Input:** the request, the plan file, Christopher's full summary, and Mike's
-and Adriana's full outputs.
+**Input:** the request, the plan file, Christopher's full summary (with anything
+he DISPUTED), Mike's, Adriana's and Carmela's full outputs, May's RULES I WOULD
+CHANGE if she ran, and the work used (level, agent calls by agent, fix rounds).
+Settle each disputed finding; put May's proposed rule changes in the report for
+the owner to decide.
 
 **Decide DONE.** All six must hold:
 
@@ -219,7 +225,7 @@ including a rollback to the last checkpoint.
 each. You do not settle taste; the owner does.
 
 **Write the report** to `docs/reports/<YYYY-MM-DD>-<slug>.md` with
-`${CLAUDE_PLUGIN_ROOT}/templates/report.md` as its shape, in the owner's
+`docs/team/templates/report.md` (or the plugin's `templates/report.md`) as its shape, in the owner's
 language and at the depth their profile asks for:
 - The title says what happened in their terms, not the code's.
 - One bold sentence: what this means for them.
@@ -261,6 +267,8 @@ FOR THE OWNER (3–6 lines): <the bold sentence, what to look at, what is open>
 TODAY (their language, 3–6 lines): <what and why, in plain words>
 TASKS:
 1. <request in plain words> · <class> · <lane> · <appetite> · size <S|M|L> · checkpoint first: yes|no
+QUESTIONS FOR TODAY: <what the tasks will need from the owner (approvals,
+directions, answers), each with a recommended answer | none>
 NOT TODAY, AND WHY:
 - ...
 NEEDS THE OWNER: <approve the list | choose between two | nothing>

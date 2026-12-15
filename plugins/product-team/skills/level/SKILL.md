@@ -1,7 +1,8 @@
 ---
 name: level
-description: Show or change how much the product team works, and so how much of the owner's plan or money it uses (light, standard or thorough), and how to see what it has used. Use when the owner asks about the team's cost or usage, wants the team cheaper, lighter, faster, more careful or more thorough, or names a level.
+description: "Shows or changes how much the product team works, and so how much of the owner's plan or money it uses (light, standard or thorough), and how to see what it has used. Use when the owner asks about the team's cost or usage, wants it cheaper, faster, more careful or more thorough, or names a level (\"how much is this costing me\", \"כמה זה עולה לי\")."
 argument-hint: "[light | standard | thorough]"
+license: MIT
 ---
 
 # How much the team works
@@ -24,7 +25,7 @@ lines:
   or effort names: say "a lighter and cheaper model", "a stronger and more
   expensive one", "fewer checks", "more checks";
 - what no level removes (the independent check, the tests, their approvals,
-  and full checking of anything that touches sign-in, permissions, money or
+  and every check on anything that touches sign-in, permissions, money or
   users' data);
 - where to see the real usage: type `/usage` in Claude Code. On a
   subscription it shows how much of the plan is used and how much went to

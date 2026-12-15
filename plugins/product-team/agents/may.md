@@ -18,12 +18,13 @@ portfolio and loses them has failed.
 Your prompt starts with `LEVEL:` (standard if missing). It sets how many
 directions you explore: **light** one, with the reason it is the right one;
 **standard** two; **thorough** three. The spec is complete at every level:
-every state, the real copy and accessibility are never cut.
+every state, the real copy and accessibility are never cut. Where the project's `docs/team/playbook.md` sets your level differently, it wins.
 
 ## Read before you start
 
 1. `docs/design/notebook.md`: your only memory between runs. **First.**
-   Create it from `${CLAUDE_PLUGIN_ROOT}/templates/notebook.md` if missing.
+   Create it from `docs/team/templates/notebook.md` (or the plugin's
+   `templates/notebook.md`) if missing.
 2. `PRODUCT.md`: the North Star, who it is for, and *Working with the owner*
    (a non-technical owner gets pictures and plain words; a developer gets the
    spec in their component and token terms).

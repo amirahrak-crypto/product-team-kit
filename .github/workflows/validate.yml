@@ -1,0 +1,36 @@
+name: validate
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - name: Marketplace and plugin manifests
+        run: |
+          claude plugin validate .
+          claude plugin validate ./plugins/product-team --strict
+      - run: pip install pyyaml
+      - name: Skills follow the Agent Skills spec
+        run: python3 tools/check-skills.py
+      - name: The kit agrees with itself (names, counts, versions, links)
+        run: python3 tools/check-consistency.py
+      - name: Shell scripts pass shellcheck
+        run: shellcheck --severity=warning plugins/product-team/scripts/*.sh tools/*.sh
+      - name: Checkpoint and rollback behave (Linux)
+        run: bash tools/test-scripts.sh
+
+  scripts-on-macos:
+    # macOS ships bash 3.2 as /bin/bash: the scripts must work there too.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkpoint and rollback behave (bash 3.2)
+        run: /bin/bash tools/test-scripts.sh

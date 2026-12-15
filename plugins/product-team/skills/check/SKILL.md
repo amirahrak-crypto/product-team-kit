@@ -1,8 +1,9 @@
 ---
 name: check
-description: Have Mike (and Adriana, if anything visible changed) independently check work that already exists, such as a developer's own uncommitted changes or a branch, against acceptance criteria. Tony writes the criteria first from what the owner says the change is for. Use when the user wrote the code themselves and wants the team to verify it ("check my changes", "review this before I merge").
+description: "Has the team's verifier (Mike), and the user-view checker (Adriana) when anything visible changed, independently check code the owner already wrote, such as uncommitted changes or a branch, against acceptance criteria that the lead (Tony) writes first from what the change is for. Use when the owner wrote the code and wants it verified before merging, e.g. \"check my changes\", \"review this before I merge\", \"תבדקו את השינויים שלי\"."
 argument-hint: "<what the change is meant to do> [--base <branch>]"
-disable-model-invocation: true
+license: MIT
+compatibility: Best in Claude Code or Cowork, where the team's agents run separately; elsewhere one assistant plays the roles in turn (solo mode). Needs git.
 ---
 
 # Check existing work
@@ -12,6 +13,9 @@ The rule still holds: the checkers judge against criteria written **before**
 they look at the code, not against the author's description of it.
 
 What the change is meant to do: **$ARGUMENTS**
+
+Can't call the agents (no subagent tool, or "not found")? Follow
+`../ship/references/solo-mode.md` from this skill's folder at every step.
 
 0. **The level.** As in `product-team:ship`: take it from `PRODUCT.md`, pass
    each agent the level's model and effort and a first line `LEVEL: <level>`.

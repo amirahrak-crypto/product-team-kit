@@ -19,4 +19,11 @@ Product requests go through `/product-team:ship <request>`; a day's work through
 `/product-team:daily`; checking work you wrote yourself through
 `/product-team:check`; connecting an outside service through
 `/product-team:connect <service>`; how much the team works (and spends) through
-`/product-team:level`. Whoever builds never declares it done.
+`/product-team:level`; a save point before something risky through
+`/product-team:checkpoint`, and going back to one through
+`/product-team:rollback`; and, when unsure what to do next, `/product-team:start`.
+Whoever builds never declares it done.
+
+In an app that reads this file but has no Claude plugins (Codex, Cursor, VS Code),
+use the skills of the same names; where the team's agents can't run, those
+skills say how to work in solo mode.
