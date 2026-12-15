@@ -33,7 +33,7 @@ flowchart TB
 
 | Layer | Owns | Never owns |
 |---|---|---|
-| **Skills** (`start`, `kickoff`, `ship`, `daily`, `check`, `connect`, `level`, `checkpoint`, `rollback`) | the order of steps, what each agent is given and withheld, when the owner is asked | how a role does its job |
+| **Skills** (`start`, `kickoff`, `ship`, `daily`, `check`, `security`, `connect`, `level`, `checkpoint`, `rollback`) | the order of steps, what each agent is given and withheld, when the owner is asked | how a role does its job |
 | **Agents** (Tony, May, Bobby, Carmela, Christopher, Mike, Adriana) | how one role works: what to read, what it may write, its output format | the flow, the other roles |
 | **Playbook** (`templates/playbook.md`, copied into the project) | every rule and tunable: lanes, levels, severity, verdicts, DONE, handoff fields, who writes which file | anything specific to Claude Code's version |
 | **`PRODUCT.md`** (in the project) | the owner: North Star, profile, language, approvals, the level | rules for the team |
@@ -92,10 +92,19 @@ each produced field to the step that consumes it.
 | A PASS needs a command and its output, a screenshot or a reproduced flow; otherwise NOT TESTED | playbook rule 2 |
 | Tony decides DONE against six conditions, on the checkers' evidence, never the builder's | Tony CLOSE |
 | Two failed fix rounds, then stop | playbook rule 6 |
+| A high security risk blocks DONE; only the owner can accept it, in their own words, recorded in `decisions.md`; the conductor never suggests accepting | Mike's risk table, Tony CLOSE, playbook rule 16 |
 
 Agents don't see the conversation and can't call each other, so these rules
 can't be skipped by an agent deciding to be helpful. The one exception is
 solo mode (section 8).
+
+Security and privacy follow the same split. Carmela designs who sees what and
+where that rule is enforced, Bobby decides which keys exist and what each
+outside service receives, Christopher builds it, and Mike proves it: with two
+test accounts on every change that touches users' data, and in a full review
+on `/product-team:security`. He never attacks a live system without the
+owner's yes and never asks to see a key. Why this is Mike's job and not an
+eighth agent's: [ADR 0007](decisions/0007-security-in-mike.md).
 
 ## 5 · Two dials: lanes and levels
 
@@ -120,6 +129,7 @@ independent check, the criteria or the owner's approvals.
 | `docs/team/status.md` | Tony and the conductor only |
 | `docs/team/gates.md` | kickoff, then Mike (new gates) |
 | `docs/team/known-gaps.md` | Mike |
+| `docs/team/security.md` (the security register) | Mike |
 | `docs/team/user-view.md`, `docs/screenshots/` | Adriana |
 | `docs/design/` | May |
 | `docs/integrations/` | Bobby |

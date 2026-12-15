@@ -15,6 +15,9 @@
 | 7 | clean install | `<npm ci | pnpm install --frozen-lockfile | …>` | the lockfile is complete and committed | dependencies changed | |
 | 8 | AI evals | `<command that runs docs/plans/*-evals.md>` | the AI feature still meets its pass bar | prompt, model or AI code changed | |
 | 9 | structure rules | `<e.g. npx depcruise src, lint-imports, ArchUnit tests>` | the boundaries in docs/architecture/rules.md hold | any code change | |
+| 10 | secrets | `<a project scanner, e.g. gitleaks git; else Mike's git grep patterns>` | no key, token or password in the code or its history | any change, and every security review | |
+| 11 | dependencies | `<npm audit --omit=dev | pnpm audit | pip-audit>` | no known flaw in what the product installs | dependencies changed, and every security review | |
+| 12 | who sees what | `<the tests that sign in as two users, e.g. tests/isolation/>` | one user can't read or change another's data | users' data, permissions | |
 
 ## How to run the product
 

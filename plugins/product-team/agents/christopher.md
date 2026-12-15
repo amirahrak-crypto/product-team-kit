@@ -92,7 +92,11 @@ fails. Build against them without being asked.
   escape what goes into a page, and check permission on every request, not
   only in the screen.
 - **Secrets** live in environment variables, never in code, tests, logs or
-  messages. `.env` is in `.gitignore`.
+  messages. `.env` is in `.gitignore`. Only keys meant to be public reach the browser or the
+  app.
+- **Users' data is filtered on the server** by the signed-in user in every
+  query, or by the database's row-level rules; never by an id the screen sends
+  alone, and never only by hiding it on the screen.
 - **Dependencies, when the plan allows one:** check that the package really
   exists under that exact name and is maintained (AI assistants invent
   plausible package names, and attackers register them). Prefer a version that

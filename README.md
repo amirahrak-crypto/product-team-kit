@@ -37,7 +37,7 @@ and tells you the one next step (usually `/product-team:kickoff`).
 | **Bobby** | Integrations. Reads the outside service's current docs, picks the simplest safe way to connect it, and writes the steps only you can do, in plain words, one at a time. | No |
 | **Carmela** | Architect. Before the build she decides where new code lives, how parts stay apart, how stored data changes safely, and writes down decisions that are hard to undo. After it she checks the structure held. | No (writes `docs/architecture/` only) |
 | **Christopher** | Builder. The only one who writes product code. Never declares his own work done. | **Yes** |
-| **Mike** | Verifier. Tests against the criteria and tries to break it, with evidence for every verdict. | Tests only |
+| **Mike** | Verifier, and the team's security and privacy expert. Tests against the criteria and tries to break it, with evidence for every verdict. Checks that each of your users sees only their own data, that no key or private data leaks, and that every outside service and package is the real one. | Tests and the security register only |
 | **Adriana** | User view. Uses the product at phone size, checks every state, takes the screenshots you approve from. | No |
 
 The main Claude Code session is the **conductor**: it runs the agents in order
@@ -83,6 +83,7 @@ a recommended answer, and once to approve what you can see.
 | connect Stripe, Google, email… | `/product-team:connect <service>` | Bobby's steps, walked with you one at a time |
 | spend less, or check harder | `/product-team:level [light\|standard\|thorough]` | everyone, at that depth |
 | have code you wrote checked | `/product-team:check <what it's for>` | Tony writes criteria, then Mike, Adriana, Carmela |
+| know if your users' data is safe, or ask a security question | `/product-team:security [review \| your question]` | Mike, read-only: risks in plain words, one fix each |
 | save a point, or go back | `/product-team:checkpoint` · `/product-team:rollback` | git, nothing else |
 
 Kickoff never overwrites a file. A checkpoint is a git tag and leaves your
@@ -168,6 +169,11 @@ lists them; the best place to start:
   plants five wrong fixes and catches all five; Bobby designs an email feature
   with no account, key or cost; Carmela designs a data change and catches every
   structural problem planted in a build.
+- **[A security review](examples/v2.5-security-review/README.md):** Mike
+  reviews a small notes app with twelve planted problems, from one user
+  reading another's notes to a key left in the history, finds all twelve,
+  ignores the harmless look-alike key and tells the owner in plain words what
+  to fix first.
 
 ## What's inside
 
@@ -175,7 +181,7 @@ lists them; the best place to start:
 .claude-plugin/marketplace.json
 plugins/product-team/
   agents/      tony, may, bobby, carmela, christopher, mike, adriana
-  skills/      start, kickoff, ship, daily, connect, level, check, checkpoint, rollback
+  skills/      start, kickoff, ship, daily, connect, level, check, security, checkpoint, rollback
   scripts/     checkpoint.sh, rollback.sh
   templates/   PRODUCT, playbook, plan, gates, report and more
   evals/       cases that check the skills fire on owners' real words

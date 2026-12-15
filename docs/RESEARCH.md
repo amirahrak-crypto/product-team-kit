@@ -185,7 +185,7 @@ what the kit does about each.
   64), `description` (max 1024, what it does and when to use it), optional
   `license`, `compatibility`, `metadata`. Bodies stay short (under 500 lines),
   detail goes to `references/` one level deep, loaded only when needed
-  (progressive disclosure). The kit: all nine skills pass, checked by
+  (progressive disclosure). The kit: every skill passes, checked by
   `tools/check-skills.py`; the solo-mode detail sits in
   `skills/ship/references/`.
   https://agentskills.io/specification
@@ -218,3 +218,58 @@ what the kit does about each.
   (now under the Linux Foundation's Agentic AI Foundation), so kickoff adds the
   team's pointer there when a project has one. https://agents.md
 
+## Security and privacy (v2.5)
+
+What a careful reviewer checks today, and where it sits in Mike's file. The
+owner decided this is Mike's job, not a new agent's
+([ADR 0007](decisions/0007-security-in-mike.md)).
+
+- **OWASP Top 10:2025.** Broken access control stays first (server-side
+  request forgery is now part of it); software supply chain failures and
+  mishandling of exceptional conditions are new. Mike's eight areas cover all
+  ten; errors that fail open are area 5. https://owasp.org/Top10/2025/
+- **OWASP API Security Top 10 (2023).** The first risk is reading another
+  user's object by changing its id (BOLA). Hence area 1: every change touching
+  users' data is tried with two accounts, by id, list, search, export, link
+  and file. https://owasp.org/API-Security/
+- **OWASP ASVS 5.0 (2025).** Three levels of verification; the kit's light,
+  standard and thorough reviews follow the same idea of depth by risk, and AI
+  is left to a separate standard, as ASVS does.
+  https://owasp.org/www-project-application-security-verification-standard/
+- **OWASP Top 10 for Agentic Applications (December 2025).** Goal hijack
+  through injected text, tool misuse, too much agency. Area 6: send the model
+  only the fields it needs, retrieve per user, and give it the least power
+  that works. https://genai.owasp.org/
+- **Exposed databases in AI-built apps.** UpGuard's scan (September 2026)
+  found 16,326 Supabase databases with readable tables, 55.8% holding personal
+  data; tables created through the API don't switch row-level rules on by
+  default. Area 1 checks the rule on every table and tries the public key
+  without signing in.
+- **Invented package names ("slopsquatting").** A Cloud Security Alliance
+  note (May 2026) reports that models invent package names in about a fifth
+  of open-model answers and one in twenty commercial ones, and repeat many of
+  them, so attackers register them. Area 7: every new dependency must exist,
+  be the real one (not a look-alike), and have a history; installs wait for
+  the owner.
+- **Supply-chain worms.** GitHub's guidance after the Shai-Hulud attacks
+  (December 2025): multi-factor sign-in, short-lived tokens, trusted
+  publishing, pinned CI dependencies. Area 7 checks the lockfile and pinned CI
+  steps.
+- **Leaked secrets.** Rotate first, then clean the history: a key that was
+  ever pushed is exposed even after it is deleted. Area 3 searches the files
+  and the history, masks what it finds in the command itself, and sends
+  rotation to Bobby's steps.
+- **Data minimisation.** Keep what is adequate, relevant and limited, and
+  review it. Area 2 and the register's "personal data we keep" table, with
+  deletion of one person's data as a medium risk when missing.
+  https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/
+
+**Tested before release.** Mike reviewed a small notes app with twelve
+planted problems (one user reading another's notes by id, a list that trusted
+a user id from the address, a live key in the history, a committed `.env`,
+readable and logged passwords, the whole user record sent to the AI, script
+injection, internal errors shown, an old library, a look-alike package and no
+sign-in limit) plus one harmless look-alike key. He found all twelve, ignored
+the decoy, wrote a failing test for each high risk a test can prove and told the owner in plain
+Hebrew what to fix first. A second run answered a direct question in Hebrew
+from the product's own code. See `examples/v2.5-security-review/`.

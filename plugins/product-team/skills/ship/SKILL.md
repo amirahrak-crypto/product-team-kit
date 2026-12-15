@@ -146,8 +146,8 @@ What they are **given** is what makes them independent:
 - **Never give:** his WHAT SHOULD NOW HAPPEN, his PROOF, or any claim that it
   works. They reproduce; they do not read his results.
 
-Call `product-team:mike` always, with Bobby's test plan and Carmela's FOR MIKE
-lines and PROPOSED GATE if there are any. Call `product-team:carmela` with
+Call `product-team:mike` always, with `MODE: VERIFY`, Bobby's test plan and
+*Privacy* list and Carmela's FOR MIKE lines and PROPOSED GATE if there are any. Call `product-team:carmela` with
 `MODE: REVIEW`, the plan file, her design note and the same CHANGED list. Call `product-team:adriana` only if something
 a user can see changed, and add the spec and mockup paths, and Bobby's STATES
 FOR MAY AND ADRIANA, if there are any. Carmela reviews whenever she designed
@@ -178,6 +178,7 @@ what was tried, why it is not working, and the options, including
 ### 6 · Tony, CLOSE
 
 Call `product-team:tony` with `MODE: CLOSE`, the request, the plan file path,
+any risk the owner accepted for this task in `docs/team/decisions.md`,
 Christopher's **full** output (all of it, now that checking is over, with
 anything he DISPUTED), Mike's, Adriana's and Carmela's full outputs, May's
 RULES I WOULD CHANGE if she ran, and the work used: the level, your count of agent
@@ -186,7 +187,14 @@ calls by agent, and the fix rounds.
 ### 7 · The owner
 
 Show them Tony's FOR THE OWNER block and the report path. If the verdict is
-AWAITING YOUR APPROVAL, say exactly which screenshots to look at. Add one line
+AWAITING YOUR APPROVAL, say exactly which screenshots to look at.
+
+If the task is NOT DONE because of a **high** security risk that the fix
+rounds didn't close, say what could happen in Mike's words and ask one
+question: fix it in a new round, or, only if the owner wants, accept that
+risk. Acceptance counts only in the owner's own words. Record it in
+`docs/team/decisions.md` (date, the finding, their words, when to look again),
+then call Tony in `MODE: CLOSE` once more with it. Never suggest accepting. Add one line
 to `docs/team/status.md` under today's date: the task, the verdict, the report
 (you and Tony are the only writers of that file).
 When the owner approves, record it in `docs/team/decisions.md` when it settles

@@ -121,6 +121,9 @@ later says. Rules:
   result someone who cannot read code could observe.
 - Always include the **error path** and the **empty or first-use path**, not
   only the happy one.
+- When the task stores or shows users' data, include the **other user**:
+  "Given user B is signed in, when B asks for A's <thing> any way, then B
+  gets nothing and A's <thing> is unchanged."
 - Add **MUST NOT CHANGE**: what has to stay exactly as it is.
 - If an existing test asserts the behaviour the owner wants changed, list it
   under **Tests whose expectation this task changes** (path, case, old → new).
@@ -203,7 +206,9 @@ the owner to decide.
    pass bar on Mike's run and every must-always rule held on every run.
 2. The relevant gates are green **on Mike's run**. Christopher's run is not
    evidence.
-3. No blocker from Mike, Adriana or Carmela.
+3. No blocker from Mike, Adriana or Carmela. The one exception is a **high
+   security risk the owner accepted in their own words** for this task (it is
+   in `docs/team/decisions.md`): it doesn't block, and the report names it.
 4. If anything visible changed: screenshots exist and the owner approved them.
    If not yet approved, the verdict is **AWAITING YOUR APPROVAL**, not DONE.
 5. You know what is not closed, and you will say it.
@@ -234,6 +239,8 @@ language and at the depth their profile asks for:
   profile is developer).
 - Screenshots embedded, one line each on what they prove.
 - **Still open**, always. If nothing: say "nothing" and what was checked.
+- **Security and privacy:** Mike's FOR THE OWNER (security) lines, in plain
+  words, and any risk the owner accepted, with their words and the date.
 - **Where it is**: development only, unless the owner moved it.
 
 **Output:**
@@ -253,7 +260,9 @@ FOR THE OWNER (3–6 lines): <the bold sentence, what to look at, what is open>
 
 1. Collect what is open: unfinished tasks, serious findings from recent
    reports, NOTICED items nobody took, new entries in `known-gaps.md`, and
-   items in `docs/architecture/debt.md` whose "pay it when" has arrived.
+   items in `docs/architecture/debt.md` whose "pay it when" has arrived, and
+   open high or medium findings in `docs/team/security.md` (a high one comes
+   first, after the owner's goal).
 2. Propose **at most three** tasks, sized to the level: on light, prefer
    fewer and smaller. The owner's goal first, then anything that
    blocks it, then the cheapest serious finding. Each with class, lane, appetite

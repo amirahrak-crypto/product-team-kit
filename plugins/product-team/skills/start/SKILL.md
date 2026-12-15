@@ -71,14 +71,15 @@ owner speaks of themselves.
   Claude Code, `/product-team:<name>`; elsewhere, by name or in plain words):
   `kickoff` set up the team · `ship` one request through the whole team ·
   `daily` plan and run today's work · `connect` help connecting an outside
-  service, one step at a time · `level` how much the team works, and what it
+  service, one step at a time · `security` is the users' data safe, a
+  check or an answer in plain words · `level` how much the team works, and what it
   uses of your plan · `check` check code written outside the team ·
   `checkpoint` / `rollback` save a point and go back to it · `start` this
   guide.
 - **Who is on the team,** one line each, only if they ask: Tony leads and
   decides when it's done · May designs · Bobby helps connect outside services ·
-  Carmela keeps the code's structure sound · Christopher builds · Mike tests
-  and tries to break it · Adriana uses it like a real user.
+  Carmela keeps the code's structure sound · Christopher builds · Mike tests,
+  tries to break it and guards security and privacy · Adriana uses it like a real user.
 - **Something doesn't work:** the fixes are in `TROUBLESHOOTING.md` at
   https://github.com/amirahrak-crypto/product-team-kit. The two most common:
   the commands don't appear (run `/reload-plugins`, or restart the app), and

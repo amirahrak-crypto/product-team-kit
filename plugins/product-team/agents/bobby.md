@@ -122,7 +122,9 @@ only the ones the task needs.
 - **One place in the code** that talks to the service, so it can be swapped.
   Name the place you propose; Carmela, who runs after you, settles where it
   sits in the product's structure.
-- **Privacy:** exactly which fields leave the product, to whom, and where.
+- **Privacy:** exactly which fields leave the product, to whom, and where. Mike
+  checks the code against this list and records it in `docs/team/security.md`,
+  so make it complete.
 - **A connection check** Mike can run: one safe call in test mode that proves
   the keys, scopes and webhooks work, without exposing a secret.
 

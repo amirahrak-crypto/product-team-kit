@@ -1,7 +1,7 @@
 # v2 smoke test: the upgraded agents on a real task
 
 > Recorded with kit versions 2.0 to 2.3 (section by section). Today the plugin
-> installs 7 agents and 9 skills.
+> installs 7 agents and 10 skills.
 
 Run on 2026-12-14 against a copy of the `tip-split` demo app, with the v2 agent
 definitions. As in the v1 demo, the Claude Code CLI could not sign in inside the

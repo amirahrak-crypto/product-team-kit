@@ -1,5 +1,49 @@
 # Changelog
 
+## 2.5.0 · 2026-12-15
+
+**Mike is now the team's security and privacy expert.**
+
+- **Each user sees only their own.** On every task that touches sign-in,
+  permissions, money, users' data, files, an outside service, AI or a new
+  dependency, Mike runs a security and privacy pass and always tries the
+  change with two test accounts: by id, list, search, export, link and file.
+  On Supabase or Firebase he checks the rule on every table and tries the
+  public key without signing in.
+- **Eight areas, from current research:** who sees what; what is kept and what
+  never is; secrets; what each outside service sees; injection and errors; AI
+  (least data, least power); dependencies (real, not look-alike, pinned); logs,
+  backups and storage. Built on OWASP Top 10:2025, the API Top 10, ASVS 5.0,
+  the Top 10 for Agentic Applications, and 2025–2026 studies of exposed
+  databases and invented package names (`docs/RESEARCH.md`).
+- **Plain risk words.** Every finding is high, medium or low, with what could
+  happen and one fix. A high risk blocks DONE unless it is fixed, or the owner
+  accepts it in their own words, recorded in `docs/team/decisions.md`. The
+  team never suggests accepting; a leaked key must be rotated either way.
+- **`/product-team:security`.** A full review of the product (light, standard
+  or thorough), or a direct answer to a question like "can my users see each
+  other's data?", read-only, from the product's own code, in the owner's
+  language. A review ends with SAFE TO USE, FIX FIRST, or DO NOT USE WITH REAL
+  PEOPLE'S DATA, and offers to have the team fix the first finding.
+- **A security register,** `docs/team/security.md`, kept by Mike: personal data
+  and where it lives, what is never stored, secrets by name only, what each
+  outside service sees, who sees what and where it is enforced, and every
+  finding with its status.
+- **Nothing real is attacked.** The live product only with the owner's yes in
+  words, read-only, with test accounts. Mike never asks to see a password or
+  key, masks any he finds in the search command itself, and installs no
+  scanner without the owner's yes.
+- **One job each.** Carmela designs who sees what and where it is enforced,
+  Bobby decides keys and what leaves the product, Christopher builds it, Mike
+  proves it. Tony writes an "other user" criterion for every feature with
+  users' data. New playbook rule 16 and gate rows for secrets, dependencies and
+  who sees what. Why not an eighth agent: ADR 0007.
+- **Tested before release:** a review of a notes app with twelve planted
+  problems found all twelve and ignored a harmless decoy key; a Hebrew
+  question was answered from the code. Both runs and what they changed are in
+  `examples/v2.5-security-review/`. Two new evals check that security
+  questions reach the right skill.
+
 ## 2.4.1 · 2026-12-15
 
 **A clearer first run in an empty folder.**

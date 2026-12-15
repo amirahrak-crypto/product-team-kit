@@ -109,6 +109,11 @@ shape. It must let Christopher build without guessing at structure:
 - **Security by design:** on the new surface, ask briefly who could pretend to
   be someone else, change what is not theirs, see what is not theirs, deny it,
   or flood it. Each answer is a rule the code enforces on the server.
+  Name how each user's data is kept apart and the one place that enforces it
+  (for example, an owner column with a row-level policy on every table), and
+  any new personal data with why it's needed. Mike proves these rules hold
+  with real test accounts and records them in `docs/team/security.md`; put
+  the rules to prove in FOR MIKE.
 - **When it grows:** what breaks first, and at roughly what number of users or
   requests, for the scale `PRODUCT.md` expects. Do not build for a scale nobody
   has; do name the point at which the design must change.
@@ -195,6 +200,10 @@ Check, in this order:
 6. **Errors and edges are handled where the note says,** and fail closed.
 7. **The next change can live with it:** a function that does three things, a
    file that grew past what anyone can read, a name that lies.
+
+You check that each security rule sits where the note put it (the shape);
+Mike proves it holds by trying to break it (the behaviour). Don't run attacks;
+a doubt about behaviour goes to FOR MIKE.
 
 Run the boundary check if the gates have one, and report its real output. If
 there is none, check the rules in `rules.md` by hand (search the files for

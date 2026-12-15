@@ -27,7 +27,7 @@ Can't call the agents (no subagent tool, or "not found")? Follow
    the plan file and acceptance criteria from the description only. Do not read
    the changed files." If the description is too thin to write criteria from,
    ask the owner one question, with a recommended answer, and wait.
-3. **Check.** Call `product-team:mike` with: the owner's description, the plan
+3. **Check.** Call `product-team:mike` with `MODE: VERIFY`, the owner's description, the plan
    file path, the list of changed files, and how to run the product (from
    `docs/team/gates.md`). Call `product-team:adriana` too, in the same message,
    if any changed file affects what a user sees, and `product-team:carmela` with

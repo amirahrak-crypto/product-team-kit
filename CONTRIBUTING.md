@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for improving the kit. It is small on purpose: seven agents, nine
+Thank you for improving the kit. It is small on purpose: seven agents, ten
 skills, one playbook. Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) first;
 it says which file owns which fact, so a change lands in one place.
 

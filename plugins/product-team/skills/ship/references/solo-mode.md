@@ -62,6 +62,9 @@ that, and says plainly in the report that the checks weren't independent.
    you remember from building is not evidence. To plant a bug, work on a copy
    or use `git stash`, and confirm afterwards that the product files are
    exactly as Christopher left them (`git diff --stat` matches, or `cmp`).
+   When the task touches users' data, sign-in, keys, an outside service, AI or
+   a new dependency, run his security and privacy pass too, with two test
+   accounts, exactly as his file says.
 9. **Fix rounds** and **Tony, CLOSE** as usual. The team's own files
    (`docs/team/`, `docs/plans/`, `docs/reports/`, `docs/architecture/`) are not
    "outside the task".

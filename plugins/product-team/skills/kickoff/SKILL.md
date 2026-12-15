@@ -81,6 +81,7 @@ Never overwrite an existing file.
 | `docs/team/status.md` | `status.md` | what exists today, in a few lines |
 | `docs/team/known-gaps.md` | `known-gaps.md` | blind spots you already see (no e2e test, only the happy path…) |
 | `docs/team/user-view.md` | `user-view.md` | empty; Adriana fills it |
+| `docs/team/security.md` | `security.md` | as is; Mike fills it on his first check or review |
 | `docs/design/notebook.md` | `notebook.md` | only if the product has an interface |
 | `docs/architecture/overview.md` | `architecture/overview.md` | the parts you found in step 1 and what connects them, short |
 | `docs/architecture/rules.md` | `architecture/rules.md` | as is, plus any boundary the code already keeps |
@@ -122,6 +123,8 @@ next:
 - `/product-team:daily [goal]`: plan and run today's work
 - `/product-team:check <what it's for>`: have the team check work you wrote
 - `/product-team:connect <service>`: step-by-step help connecting a service
+- `/product-team:security [review | question]`: is the users' data safe? A
+  security and privacy check, or an answer, in plain words
 - `/product-team:level [light|standard|thorough]`: how much the team works, and
   how to see what it used (`/usage`)
 - `/product-team:checkpoint <name>` and `/product-team:rollback`: save and undo
