@@ -22,7 +22,9 @@ run kickoff or any other step from here unasked.
   `product-team:tony` is among them (Claude Code, Cowork). If not, the team runs
   in solo mode (`../ship/references/solo-mode.md` from this skill's folder).
 - **Is there a project to work on?** A folder with the product's files, and
-  whether it is a git repository. Checkpoints need git.
+  whether it is a git repository. Checkpoints need git. *Product files* means
+  anything besides `.git` and the team's own files: code, a README, designs,
+  notes. A folder with only `.git`, or nothing at all, is empty.
 
 ## 2 · Answer short
 
@@ -33,27 +35,35 @@ owner speaks of themselves.
 1. One sentence on what the team is: "Seven specialists who plan, design,
    build and check your product, and call nothing done until it's proved."
    Leave the role names for later.
-2. The one next step that fits where they are:
-   - **Not set up, in a product's folder:** "Say *set up the team* and I'll
-     start. It asks a few questions once, including how much the team should
-     work." In Claude Code, add that the same step is typed as
-     `/product-team:kickoff`.
-   - **Not set up, no git:** checkpoints need git, so the first step is to
-     turn it on. Offer to run `git init`, then kickoff. Don't run either
-     unasked.
-   - **The folder has no product files** (empty, or something else): ask
-     which folder the product is in, or offer to start a new one there.
-   - **Set up:** "Tell me what you want built or fixed, in your own words."
-     In Claude Code, add the example `/product-team:ship add a dark mode`.
+2. The one next step that fits where they are. Take the **first** case that
+   matches, in this order:
    - **No project folder** (a plain chat): the team works on a product's
      files, so it works best in Claude Code or Cowork with the folder open.
      Here it can plan and design: "Tell me what you want to build, and I'll
      plan it with the team."
+   - **The folder is empty:** ask whether the product is in another folder, or
+     whether to start a new product here. A new product starts with setting
+     up the team (in Claude Code, `/product-team:kickoff`); if there is no git
+     yet, say that turning it on comes first.
+   - **Product files, no git:** checkpoints need git, so the first step is to
+     turn it on. Offer to run `git init`, then kickoff. Don't run either
+     unasked.
+   - **Product files, not set up:** "Say *set up the team* and I'll start. It
+     asks a few questions once, including how much the team should work." In
+     Claude Code, add that the same step is typed as `/product-team:kickoff`.
+   - **Set up:** "Tell me what you want built or fixed, in your own words."
+     In Claude Code, add the example `/product-team:ship add a dark mode`.
 3. If the team's agents can't run here, one line: "In this app one assistant
    plays each role in turn."
-4. End with one question that leads to the next step. Not set up: "Shall I
-   start setting up the team now?" (their yes makes kickoff an asked step).
-   Set up: "What would you like the team to do first?"
+4. End with **one** question that leads to the next step, matching the case:
+   - No project folder: "What would you like to build?"
+   - Empty folder: "Is your product in another folder, or shall we start a
+     new one here?" (a yes to starting here is not yet a yes to kickoff: ask
+     that next).
+   - No git: "Shall I turn on git and then set up the team?"
+   - Not set up: "Shall I start setting up the team now?" (their yes makes
+     kickoff an asked step).
+   - Set up: "What would you like the team to do first?"
 
 ## 3 · If they ask for more
 

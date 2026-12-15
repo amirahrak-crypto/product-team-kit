@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.4.1 · 2026-12-15
+
+**A clearer first run in an empty folder.**
+
+- `start` now checks the cases in a fixed order (no project folder, empty
+  folder, no git, not set up, set up), defines what counts as an empty folder,
+  and ends every case with one question that fits it. In an empty folder it
+  asks whether the product is somewhere else or whether to start a new one.
+- `kickoff` handles a brand-new product with no files yet: it says so, asks
+  its questions and records the gates as "none yet".
+- The plugin's README links to the troubleshooting guide on GitHub, so the
+  link works in an installed copy too.
+
 ## 2.4.0 · 2026-12-15
 
 **Easy to install, start and use anywhere, to the market's standards.**

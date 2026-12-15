@@ -8,4 +8,4 @@ Install: `/plugin install product-team --marketplace amirahrak-crypto/product-te
 
 Quick start: `/product-team:start` shows the next step; usually `/product-team:kickoff`, then `/product-team:ship <what you want>`.
 
-Troubleshooting: [TROUBLESHOOTING.md](../../TROUBLESHOOTING.md).
+Troubleshooting: [TROUBLESHOOTING.md](https://github.com/amirahrak-crypto/product-team-kit/blob/main/TROUBLESHOOTING.md).

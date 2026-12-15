@@ -1,6 +1,6 @@
 # The team's playbook
 
-Playbook version: 2.4.0
+Playbook version: 2.4.1
 
 > This is the project's own copy. The owner may change it; **where it differs
 > from the plugin, this file wins.**

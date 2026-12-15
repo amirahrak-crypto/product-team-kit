@@ -38,6 +38,10 @@ Work out quietly as much as you can:
   a tested repo suggests `developer`; several committers or CODEOWNERS suggests
   `team`.
 - **Their language:** the one they write to you in.
+- **A brand-new product:** if the folder has no product files yet, there is
+  nothing to read and no gates to run. Say so in a line, ask the questions in
+  step 2, and record the gates as "none yet": Mike proposes them on the first
+  task.
 
 ## 2 · Ask once, everything together
 
